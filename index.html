@@ -1104,6 +1104,31 @@
   updateHeaderStats();
 }
 
+function finishReviewQuiz() {
+  state.isReviewMode = false;
+  document.getElementById('reviewModeBadge').classList.add('hidden');
+  document.getElementById('gameSessionScreen').classList.add('hidden');
+  document.getElementById('summaryScreen').classList.remove('hidden');
+
+  document.getElementById('summaryScore').textContent = String(state.score);
+  const listEl = document.getElementById('summaryMistakesList');
+  const reviewBtn = document.getElementById('startReviewQuizBtn');
+  const reviewBtnLabel = document.getElementById('startReviewQuizBtnLabel');
+
+  if (state.reviewAgainItems.length === 0) {
+    state.missedQuestionItems = [];
+    listEl.innerHTML = `<span class="px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-800 font-semibold">錯題已全部複習完成，太棒了！</span>`;
+    reviewBtn.classList.add('hidden');
+  } else {
+    state.missedQuestionItems = [...state.reviewAgainItems];
+    listEl.innerHTML = state.reviewAgainItems.map(item =>
+      `<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 font-medium">${item.label}</span>`
+    ).join('');
+    reviewBtnLabel.textContent = `再次複習未掌握題目 (${state.missedQuestionItems.length} 題)`;
+    reviewBtn.classList.remove('hidden');
+  }
+}
+
 function replayWithSameStudent() {
   startNewSession(null);
 }
