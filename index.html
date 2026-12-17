@@ -635,7 +635,7 @@ html[data-role=student] #teacherAreaBtn,html[data-role=student] #shareLinkModal{
     const EXTRA_PINYIN = {'沒有':'méi yǒu','什麼名字':'shénme míngzi','有':'yǒu','沒':'méi','個':'ge','嗎':'ma','一':'yī','兩':'liǎng','也':'yě','只':'zhǐ','我':'wǒ','他':'tā','她':'tā','你':'nǐ','妳':'nǐ','姓':'xìng','叫':'jiào','是':'shì','您':'nín','什麼':'shénme','貴姓':'guìxìng','您呢':'nín ne','哪國人':'nǎ guó rén','美國人':'Měiguó rén','臺灣人':'Táiwān rén','請問':'qǐngwèn','林':'Lín','陳':'Chén','黃':'Huáng','張':'Zhāng','李':'Lǐ','吳':'Wú','劉':'Liú','蔡':'Cài','楊':'Yáng','許':'Xǔ','雅婷':'Yǎtíng','柏翰':'Bǎihàn','子涵':'Zǐhán','宇軒':'Yǔxuān','佳穎':'Jiāyǐng','冠宇':'Guànyǔ','詩涵':'Shīhán','承翰':'Chénghàn','怡君':'Yíjūn','宥廷':'Yòutíng'};
     const LESSONS = {
       1: {
-        title: '您好', english: 'Hello!', exclude: [],
+        title: '您好', english: 'Hello!', exclude: [], listeningExclude: ['王明文'],
         vocabulary: [      { id: 'v1', zh: '您', pinyin: 'nín', en: 'you (polite)', cat: '生詞' },
       { id: 'v2', zh: '好', pinyin: 'hǎo', en: 'good, well', cat: '生詞' },
       { id: 'v3', zh: '我', pinyin: 'wǒ', en: 'I, me', cat: '生詞' },
@@ -1375,7 +1375,8 @@ html[data-role=student] #teacherAreaBtn,html[data-role=student] #shareLinkModal{
       const {cloze,sentences}=lesson.questions();
       const excluded=lesson.exclude ?? [];
       // 關卡 1 排除同音的「她」以及英文姓名（如 Gloria Lee）
-      const listeningVocabPool = VOCAB_DATA.filter(v => v.zh !== '她' && !/[A-Za-z]/.test(v.zh) && !excluded.includes(v.zh));
+      const listeningVocabPool = VOCAB_DATA.filter(v => v.zh !== '她' && !/[A-Za-z]/.test(v.zh)
+        && !excluded.includes(v.zh) && !lesson.listeningExclude?.includes(v.zh));
       state.s1Questions = shuffle(listeningVocabPool).slice(0, STAGE_COUNTS[0]).map(target => {
         const distractors = shuffle(listeningVocabPool.filter(v => v.id !== target.id)).slice(0, 3);
         return { target, options: shuffle([target, ...distractors]) };
