@@ -1,0 +1,1958 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>來！學華語 第一課「您好」精修版 — 聽音·挖空·拼音選字·重組與教師紀錄</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', '"Inter"', 'sans-serif'],
+            inter: ['"Inter"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f0fdf9',
+              100: '#ccfbef',
+              200: '#99f6e0',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+              800: '#115e59',
+              900: '#134e4a',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #f8fafc 0%, #eef6ff 52%, #f0fdf4 100%);
+      min-height: 100vh;
+    }
+
+    .word-tile {
+      transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .word-tile:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px -4px rgba(13, 148, 136, 0.16), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    }
+    .word-tile:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .tile-enter {
+      animation: popIn 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.88) translateY(6px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .shake-anim {
+      animation: shake 0.42s cubic-bezier(.36,.07,.19,.97) both;
+    }
+    @keyframes shake {
+      10%, 90% { transform: translate3d(-2px, 0, 0); }
+      20%, 80% { transform: translate3d(4px, 0, 0); }
+      30%, 50%, 70% { transform: translate3d(-6px, 0, 0); }
+      40%, 60% { transform: translate3d(6px, 0, 0); }
+    }
+
+    .drag-over-zone {
+      border-color: #0d9488 !important;
+      background-color: #f0fdf9 !important;
+    }
+
+    .drop-before {
+      position: relative;
+    }
+    .drop-before::before {
+      content: '';
+      position: absolute;
+      left: -7px;
+      top: 4px;
+      bottom: 4px;
+      width: 4px;
+      border-radius: 9999px;
+      background-color: #0d9488;
+      box-shadow: 0 0 8px rgba(13, 148, 136, 0.55);
+      pointer-events: none;
+    }
+
+    .drop-after {
+      position: relative;
+    }
+    .drop-after::after {
+      content: '';
+      position: absolute;
+      right: -7px;
+      top: 4px;
+      bottom: 4px;
+      width: 4px;
+      border-radius: 9999px;
+      background-color: #0d9488;
+      box-shadow: 0 0 8px rgba(13, 148, 136, 0.55);
+      pointer-events: none;
+    }
+
+    .touch-drag-ghost {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      opacity: 0.92;
+      transform: scale(1.06) rotate(2deg);
+      box-shadow: 0 16px 28px -6px rgba(13, 148, 136, 0.35), 0 6px 12px -3px rgba(0, 0, 0, 0.12);
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased flex flex-col">
+
+  <!-- Top Navigation Bar -->
+  <header class="bg-white/95 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30 shadow-xs">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 to-teal-500 text-white flex items-center justify-center font-bold text-xl shadow-sm shrink-0">
+          一
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-brand-100 text-brand-800">來！學華語 第一冊 · 第一課</span>
+            <span id="studentBadge" class="hidden text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800"></span>
+            <span id="reviewModeBadge" class="hidden text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800">
+              <i class="fa-solid fa-rotate-left mr-1"></i>錯題複習模式
+            </span>
+          </div>
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">
+            第一課：您好 <span class="font-normal text-slate-500 text-sm">/ Lesson 1: Hello! (精修版)</span>
+          </h1>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <button type="button" onclick="toggleHints()" id="toggleHintsBtn"
+          class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-indigo-50 text-indigo-700 border-indigo-200 hover:bg-indigo-100">
+          <i class="fa-solid fa-language"></i>
+          <span id="hintBtnLabel">提示：開</span>
+        </button>
+
+        <button type="button" onclick="openCheatSheetModal()"
+          class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-500 hover:bg-amber-600 text-white shadow-xs transition-all">
+          <i class="fa-solid fa-book-open"></i>
+          <span>生詞句型表</span>
+        </button>
+
+        <button type="button" onclick="openShareLinkModal()"
+          class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs transition-all"
+          title="設定 Google 試算表自動收分，並產生 Google Classroom 派發連結">
+          <i class="fa-solid fa-link"></i>
+          <span class="hidden sm:inline">Classroom 派發與收分</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-5 sm:py-6 flex flex-col gap-5">
+
+    <!-- SCREEN 0: Student Login & Flow Overview -->
+    <section id="loginScreen" class="bg-white rounded-3xl shadow-md border border-slate-200/80 p-6 sm:p-8 flex flex-col gap-6">
+      <div class="space-y-2">
+        <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-brand-100 text-brand-800">
+          課本資料來源：第一課「您好」生詞、短語、專有名詞、補充生詞、對話與語法 1–3
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+          歡迎來到第一課「您好」互動學習挑戰！
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+          每次遊玩都會重新隨機抽題與洗牌，並加入多樣化的中英文人名，幫助學生真正理解發音、詞彙、拼音與句型結構，不靠死記硬背過關。
+        </p>
+      </div>
+
+      <!-- 4-Step Learning Flow -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200/80">
+          <div class="text-xs font-bold text-sky-700 mb-1">關卡 1 · 5 題</div>
+          <div class="font-bold text-slate-900 flex items-center gap-1.5">
+            <i class="fa-solid fa-ear-listen text-sky-600"></i> 聽音選生詞
+          </div>
+          <div class="text-xs text-slate-600 mt-1">先聽發音，再選出對應生詞</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200/80">
+          <div class="text-xs font-bold text-emerald-700 mb-1">關卡 2 · 5 題</div>
+          <div class="font-bold text-slate-900 flex items-center gap-1.5">
+            <i class="fa-solid fa-pen-to-square text-emerald-600"></i> 句子挖空填詞
+          </div>
+          <div class="text-xs text-slate-600 mt-1">依語境與語法填入正確生詞</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200/80">
+          <div class="text-xs font-bold text-amber-800 mb-1">關卡 3 · 4 題</div>
+          <div class="font-bold text-slate-900 flex items-center gap-1.5">
+            <i class="fa-solid fa-spell-check text-amber-600"></i> 拼音選中文字
+          </div>
+          <div class="text-xs text-slate-600 mt-1">看漢語拼音，選出正確漢字</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200/80">
+          <div class="text-xs font-bold text-indigo-700 mb-1">關卡 4 · 4 題</div>
+          <div class="font-bold text-slate-900 flex items-center gap-1.5">
+            <i class="fa-solid fa-puzzle-piece text-indigo-600"></i> 組成完整句子
+          </div>
+          <div class="text-xs text-slate-600 mt-1">排列詞卡組成句子，可自由調換順序</div>
+        </div>
+      </div>
+
+      <!-- Student Name Form -->
+      <form onsubmit="startNewSession(event)" class="bg-slate-50 p-5 rounded-2xl border border-slate-200/80 flex flex-col sm:flex-row items-stretch sm:items-end gap-3">
+        <div class="flex-1">
+          <label for="studentNameInput" class="block text-sm font-bold text-slate-800 mb-1.5">
+            學生姓名 / 座號 <span class="text-rose-500">*</span>
+          </label>
+          <input id="studentNameInput" type="text" required maxlength="30"
+            placeholder="例如：01 王小明 或 05 陳雅婷"
+            class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 text-sm sm:text-base" />
+          <p id="loginErrorMsg" class="hidden text-xs text-rose-600 font-semibold mt-1"></p>
+        </div>
+        <button type="submit"
+          class="px-6 py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm sm:text-base shadow-md shadow-brand-600/20 transition-all flex items-center justify-center gap-2 shrink-0">
+          <i class="fa-solid fa-play"></i>
+          <span>開始隨機挑戰</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- SCREEN 1: Active Game Session -->
+    <section id="gameSessionScreen" class="hidden flex-col gap-5">
+
+      <!-- 4-Stage Stepper -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <div id="step-pill-0" class="p-3 rounded-2xl border-2 transition-all bg-white shadow-xs">
+          <div class="flex items-center justify-between text-xs font-bold mb-0.5">
+            <span class="text-sky-700">關卡 1</span>
+            <span id="step-stat-0" class="text-slate-400 font-inter">0/5</span>
+          </div>
+          <div class="font-bold text-sm text-slate-800 truncate">聽音選生詞</div>
+        </div>
+
+        <div id="step-pill-1" class="p-3 rounded-2xl border-2 transition-all bg-white shadow-xs">
+          <div class="flex items-center justify-between text-xs font-bold mb-0.5">
+            <span class="text-emerald-700">關卡 2</span>
+            <span id="step-stat-1" class="text-slate-400 font-inter">0/5</span>
+          </div>
+          <div class="font-bold text-sm text-slate-800 truncate">句子挖空填詞</div>
+        </div>
+
+        <div id="step-pill-2" class="p-3 rounded-2xl border-2 transition-all bg-white shadow-xs">
+          <div class="flex items-center justify-between text-xs font-bold mb-0.5">
+            <span class="text-amber-800">關卡 3</span>
+            <span id="step-stat-2" class="text-slate-400 font-inter">0/4</span>
+          </div>
+          <div class="font-bold text-sm text-slate-800 truncate">拼音選中文字</div>
+        </div>
+
+        <div id="step-pill-3" class="p-3 rounded-2xl border-2 transition-all bg-white shadow-xs">
+          <div class="flex items-center justify-between text-xs font-bold mb-0.5">
+            <span class="text-indigo-700">關卡 4</span>
+            <span id="step-stat-3" class="text-slate-400 font-inter">0/4</span>
+          </div>
+          <div class="font-bold text-sm text-slate-800 truncate">組成完整句子</div>
+        </div>
+      </div>
+
+      <!-- Score & Progress Bar -->
+      <div class="bg-white rounded-2xl p-4 shadow-xs border border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-4 w-full sm:w-auto justify-around sm:justify-start">
+          <div class="flex items-center gap-2">
+            <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center">
+              <i class="fa-solid fa-star"></i>
+            </div>
+            <div>
+              <div class="text-[11px] text-slate-500">目前得分</div>
+              <div id="scoreDisplay" class="text-lg font-bold text-slate-900 font-inter">0</div>
+            </div>
+          </div>
+          <div class="h-8 w-px bg-slate-200"></div>
+          <div class="flex items-center gap-2">
+            <div class="w-9 h-9 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center">
+              <i class="fa-solid fa-list-check"></i>
+            </div>
+            <div>
+              <div class="text-[11px] text-slate-500">總進度</div>
+              <div id="overallProgressText" class="text-lg font-bold text-slate-900 font-inter">1 / 18</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="w-full sm:w-60">
+          <div class="flex justify-between text-xs font-semibold mb-1">
+            <span id="stageQuestionLabel" class="text-slate-600">關卡 1 · 第 1/5 題</span>
+            <span id="overallPercentLabel" class="text-brand-700 font-inter">0%</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div id="overallProgressBar" class="h-full bg-gradient-to-r from-brand-500 to-emerald-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="bg-white rounded-3xl shadow-md border border-slate-200/80 p-5 sm:p-8 flex flex-col gap-6">
+
+        <!-- Stage 1: Listen & Pick Vocabulary -->
+        <div id="stage1View" class="hidden flex-col gap-6">
+          <div class="text-center space-y-3 bg-sky-50/80 p-6 rounded-2xl border border-sky-200/80">
+            <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 text-sky-800">
+              關卡 1：聽音選生詞 (Listen & Choose)
+            </span>
+            <p class="text-sm text-slate-600">請仔細聆聽發音，選出你聽到的第一課生詞或短語：</p>
+            <div class="flex items-center justify-center gap-3 pt-1">
+              <button type="button" onclick="playStage1Audio()"
+                class="px-6 py-3.5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-base shadow-md transition-all flex items-center gap-2.5">
+                <i class="fa-solid fa-volume-high text-lg"></i>
+                <span>播放生詞發音</span>
+              </button>
+            </div>
+            <p id="stage1AudioStatus" class="text-xs text-sky-700 font-medium">點擊上方按鈕聆聽發音（可重複播放）</p>
+          </div>
+          <div id="stage1OptionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+        </div>
+
+        <!-- Stage 2: Sentence Cloze / Fill-in-the-blank -->
+        <div id="stage2View" class="hidden flex-col gap-6">
+          <div class="bg-emerald-50/70 p-5 sm:p-6 rounded-2xl border border-emerald-200/80 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span id="stage2GrammarTag" class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-900">
+                關卡 2：句子挖空填詞
+              </span>
+              <button type="button" onclick="playStage2SentenceAudio()"
+                class="px-3 py-1 rounded-full bg-white border border-emerald-200 text-emerald-800 text-xs font-semibold hover:bg-emerald-100 transition-colors">
+                <i class="fa-solid fa-volume-high mr-1"></i>聽例句朗讀
+              </button>
+            </div>
+            <div id="stage2SentenceDisplay" class="text-xl sm:text-2xl font-bold text-slate-900 leading-relaxed pt-1"></div>
+            <p id="stage2EnTranslation" class="text-sm text-slate-600"></p>
+          </div>
+          <div id="stage2OptionsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+        </div>
+
+        <!-- Stage 3: Pinyin -> Chinese Characters -->
+        <div id="stage3PinyinView" class="hidden flex-col gap-6">
+          <div class="text-center space-y-2.5 bg-amber-50/80 p-6 rounded-2xl border border-amber-200/80">
+            <div class="flex items-center justify-center gap-2 flex-wrap">
+              <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-900">
+                關卡 3：看拼音選中文字 (Pinyin → Characters)
+              </span>
+              <button type="button" onclick="playStage3PinyinTargetAudio()"
+                class="px-3 py-1 rounded-full bg-white border border-amber-200 text-amber-800 text-xs font-semibold hover:bg-amber-100 transition-colors">
+                <i class="fa-solid fa-volume-high mr-1"></i>聽讀音
+              </button>
+            </div>
+            <p class="text-sm text-slate-600">請選出對應以下漢語拼音的中文字詞：</p>
+            <div id="s3PinyinPrompt" class="text-3xl sm:text-4xl font-bold font-inter text-amber-900 tracking-wide py-1"></div>
+            <p id="s3PinyinEnHint" class="text-xs text-slate-500"></p>
+          </div>
+          <div id="s3PinyinOptionsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3.5"></div>
+        </div>
+
+        <!-- Stage 4: Sentence Building -->
+        <div id="stage4View" class="hidden flex-col gap-6">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 bg-indigo-50/70 p-4 sm:p-5 rounded-2xl border border-indigo-200/80">
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="s4GrammarBadge" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-900"></span>
+                <span id="s4ContextTag" class="text-xs font-medium text-slate-500"></span>
+              </div>
+              <p class="text-xs font-semibold text-slate-400 pt-1">請將下方詞卡排成正確的華語句子：</p>
+              <h2 id="s4EnglishPrompt" class="text-lg sm:text-xl font-bold text-slate-900"></h2>
+            </div>
+            <button type="button" onclick="playStage4TargetAudio()"
+              class="self-start sm:self-center shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 font-semibold text-sm shadow-2xs transition-all">
+              <i class="fa-solid fa-volume-high"></i>
+              <span>聽整句</span>
+            </button>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-2 gap-2">
+              <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                你的句子區 <span class="font-normal text-slate-400">(放入後可拖曳左右調整順序，或點擊退回)</span>
+              </span>
+              <button type="button" onclick="clearStage4Answer()" id="s4ClearBtn"
+                class="text-xs font-semibold text-slate-500 hover:text-rose-600 transition-colors flex items-center gap-1">
+                <i class="fa-solid fa-eraser"></i>
+                <span>清空重排</span>
+              </button>
+            </div>
+            <div id="answerZone"
+              ondragover="handleAnswerZoneDragOver(event)"
+              ondragleave="handleDragLeave(event)"
+              ondrop="handleDropToAnswer(event)"
+              class="min-h-[96px] p-3.5 sm:p-4 rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50/70 flex flex-wrap items-center gap-2.5 transition-colors">
+            </div>
+          </div>
+
+          <div>
+            <div class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">
+              詞卡選擇區 <span class="font-normal text-slate-400">(點擊或拖曳加入句子)</span>
+            </div>
+            <div id="wordBankZone"
+              ondragover="handleDragOver(event)"
+              ondragleave="handleDragLeave(event)"
+              ondrop="handleDropToBank(event)"
+              class="min-h-[92px] p-3.5 sm:p-4 rounded-2xl bg-slate-100/75 border border-slate-200/80 flex flex-wrap items-center gap-2.5">
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <button type="button" onclick="showStage4NextTileHint()" id="s4HintBtn"
+              class="px-4 py-2.5 rounded-xl text-sm font-semibold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 transition-all flex items-center gap-2">
+              <i class="fa-regular fa-lightbulb"></i>
+              <span>提示下一個詞</span>
+            </button>
+
+            <button type="button" onclick="checkStage4Sentence()" id="s4CheckBtn"
+              class="px-6 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 disabled:opacity-40 text-white font-bold text-sm shadow-sm transition-all flex items-center gap-2">
+              <i class="fa-solid fa-check"></i>
+              <span>檢查句子</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Inline Feedback Banner -->
+        <div id="feedbackBanner" class="hidden rounded-2xl p-4 border transition-all">
+          <div class="flex items-start gap-3">
+            <div id="feedbackIcon" class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 text-sm mt-0.5"></div>
+            <div class="flex-1 space-y-1">
+              <div id="feedbackTitle" class="font-bold text-sm sm:text-base"></div>
+              <div id="feedbackDetail" class="text-xs sm:text-sm leading-relaxed"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Next Question Button -->
+        <div class="flex justify-end pt-2 border-t border-slate-100">
+          <button type="button" id="nextQuestionBtn" onclick="advanceQuestion()"
+            class="hidden px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm sm:text-base shadow-md transition-all flex items-center gap-2">
+            <span id="nextQuestionBtnText">下一題</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: Session Summary & Saved to Teacher Log -->
+    <section id="summaryScreen" class="hidden bg-white rounded-3xl shadow-md border border-slate-200/80 p-6 sm:p-8 flex flex-col gap-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+        <div class="flex items-center gap-4">
+          <div class="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl shrink-0">
+            <i class="fa-solid fa-award"></i>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                已完成本次挑戰
+              </span>
+              <span id="cloudSyncStatusBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">
+                準備自動傳送至教師試算表...
+              </span>
+            </div>
+            <h2 id="summaryTitle" class="text-2xl font-extrabold text-slate-900 mt-1">挑戰完成！</h2>
+            <p id="summaryMeta" class="text-sm text-slate-500"></p>
+          </div>
+        </div>
+        <div class="text-left sm:text-right bg-amber-50 px-4 py-3 rounded-2xl border border-amber-200">
+          <div class="text-xs text-amber-800 font-semibold">本局總分</div>
+          <div id="summaryScore" class="text-3xl font-extrabold text-amber-900 font-inter">0</div>
+        </div>
+      </div>
+
+      <!-- 4 Stage Breakdown -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="p-3.5 rounded-2xl bg-sky-50 border border-sky-200">
+          <div class="text-xs text-sky-700">聽音選生詞</div>
+          <div id="sumS1" class="text-2xl font-bold text-sky-900 font-inter">0/5</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200">
+          <div class="text-xs text-emerald-700">句子挖空</div>
+          <div id="sumS2" class="text-2xl font-bold text-emerald-900 font-inter">0/5</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200">
+          <div class="text-xs text-amber-800">拼音選字</div>
+          <div id="sumS3" class="text-2xl font-bold text-amber-900 font-inter">0/4</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-indigo-50 border border-indigo-200">
+          <div class="text-xs text-indigo-700">句子重組</div>
+          <div id="sumS4" class="text-2xl font-bold text-indigo-900 font-inter">0/4</div>
+        </div>
+      </div>
+
+      <!-- Mistakes Review -->
+      <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80">
+        <h3 class="text-sm font-bold text-slate-800 mb-2">
+          <i class="fa-solid fa-stethoscope text-rose-500 mr-1.5"></i>本次需加強項目（首次作答未一次答對）
+        </h3>
+        <div id="summaryMistakesList" class="flex flex-wrap gap-2 text-xs"></div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+        <button type="button" onclick="backToLoginScreen()"
+          class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold hover:bg-slate-50 transition-colors">
+          <i class="fa-solid fa-user-plus mr-1.5"></i>更換學生姓名
+        </button>
+        <div class="flex flex-wrap gap-3">
+          <button type="button" id="startReviewQuizBtn" onclick="startMistakeReviewQuiz()"
+            class="hidden px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold shadow-md transition-colors flex items-center gap-1.5">
+            <i class="fa-solid fa-pen-clip"></i>
+            <span id="startReviewQuizBtnLabel">開始錯題複習測驗</span>
+          </button>
+          <button type="button" onclick="replayWithSameStudent()"
+            class="px-6 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold shadow-md transition-colors">
+            <i class="fa-solid fa-shuffle mr-1.5"></i>再玩一次（全新隨機題目）
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL 1: Lesson 1 Vocabulary & Grammar Reference -->
+  <div id="cheatSheetModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-2xs flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-5 py-4 bg-gradient-to-r from-brand-700 to-teal-600 text-white flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-bold">第一課「您好」生詞與語法總表</h2>
+          <p class="text-xs text-brand-100">依據課本生詞、短語、專有名詞、補充生詞與語法 1–3 整理</p>
+        </div>
+        <button type="button" onclick="closeCheatSheetModal()" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-5 flex-1">
+        <div>
+          <h3 class="text-sm font-bold text-slate-700 mb-2.5">一、第一課詞彙（點擊喇叭可聽發音）</h3>
+          <div id="cheatVocabGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5"></div>
+        </div>
+        <div>
+          <h3 class="text-sm font-bold text-slate-700 mb-2.5">二、第一課核心語法</h3>
+          <div id="cheatGrammarList" class="space-y-3"></div>
+        </div>
+      </div>
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end">
+        <button type="button" onclick="closeCheatSheetModal()" class="px-5 py-2 rounded-xl bg-slate-800 text-white text-sm font-semibold">
+          關閉
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Teacher Auto-Setup & Shareable Link Generator -->
+  <div id="shareLinkModal" class="fixed inset-0 z-50 hidden bg-slate-900/55 backdrop-blur-2xs flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-white rounded-3xl max-w-xl w-full flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-5 py-4 bg-gradient-to-r from-emerald-700 to-teal-600 text-white flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-bold flex items-center gap-2">
+            <i class="fa-solid fa-chalkboard-user"></i> Google Classroom 派發＋試算表自動收分
+          </h2>
+          <p class="text-xs text-emerald-100">在 Classroom 派發專屬連結，學生作答後成績自動寫入您的 Google 試算表</p>
+        </div>
+        <button type="button" onclick="closeShareLinkModal()" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-4">
+        <div class="text-xs text-slate-600 bg-slate-50 p-3.5 rounded-2xl border border-slate-200 space-y-1">
+          <div class="font-bold text-slate-800">Classroom 派發＋試算表自動收分流程：</div>
+          <div>1. 將 <code class="px-1 py-0.5 rounded bg-slate-200">google_apps_script_receiver.gs</code> 部署到您的 Google 試算表網頁應用程式。</div>
+          <div>2. 將部署網址貼入下方，系統會自動產生帶參數的「<strong>學生作答連結</strong>」。</div>
+          <div>3. 把連結貼到 <strong>Google Classroom</strong> 發布作業或公告，全班作答完成後會自動匯入您的試算表！</div>
+        </div>
+
+        <div>
+          <label for="teacherScriptUrlInput" class="block text-sm font-bold text-slate-800 mb-1.5">
+            貼上您的 Google Apps Script 部署網址（試算表自動收分用）：
+          </label>
+          <input id="teacherScriptUrlInput" type="url" oninput="updateGeneratedShareLink()"
+            placeholder="https://script.google.com/macros/s/AKfycb.../exec"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+
+        <div>
+          <label for="generatedStudentLink" class="block text-sm font-bold text-slate-800 mb-1.5">
+            Google Classroom 派發連結（含自動收分參數）：
+          </label>
+          <div class="flex gap-2">
+            <input id="generatedStudentLink" type="text" readonly
+              class="flex-1 px-3.5 py-2.5 rounded-xl border border-emerald-200 bg-emerald-50/70 text-xs sm:text-sm text-emerald-950 font-inter" />
+            <button type="button" onclick="copyGeneratedShareLink()"
+              class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shrink-0 transition-colors">
+              <i class="fa-regular fa-copy mr-1"></i>複製連結
+            </button>
+          </div>
+          <p id="copyLinkToast" class="hidden text-xs font-bold text-emerald-700 mt-1.5">
+            <i class="fa-solid fa-check mr-1"></i>已複製 Google Classroom 派發連結！可直接貼到 Classroom 作業或課程串中。
+          </p>
+        </div>
+      </div>
+
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end">
+        <button type="button" onclick="closeShareLinkModal()" class="px-5 py-2 rounded-xl bg-slate-800 text-white text-sm font-semibold">
+          完成
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * 1. LESSON 1 DATA & DIVERSE NAMES POOL
+     * =========================================================================
+     */
+    const STAGE_COUNTS = [5, 5, 4, 4];
+
+    const DIVERSE_SURNAMES_ZH = ['林', '陳', '黃', '張', '李', '吳', '劉', '蔡', '楊', '許'];
+    const DIVERSE_GIVEN_ZH = ['雅婷', '柏翰', '子涵', '宇軒', '佳穎', '冠宇', '詩涵', '承翰', '怡君', '宥廷'];
+    const DIVERSE_NAMES_EN = ['Sophia', 'Lucas', 'Chloe', 'Ethan', 'Hannah', 'Noah', 'Mia', 'Liam'];
+
+    const VOCAB_DATA = [
+      { id: 'v1', zh: '您', pinyin: 'nín', en: 'you (polite)', cat: '生詞' },
+      { id: 'v2', zh: '好', pinyin: 'hǎo', en: 'good, well', cat: '生詞' },
+      { id: 'v3', zh: '我', pinyin: 'wǒ', en: 'I, me', cat: '生詞' },
+      { id: 'v4', zh: '姓', pinyin: 'xìng', en: 'to be surnamed', cat: '生詞' },
+      { id: 'v5', zh: '王', pinyin: 'Wáng', en: 'Wang (surname)', cat: '專有名詞' },
+      { id: 'v6', zh: '叫', pinyin: 'jiào', en: 'to be called', cat: '生詞' },
+      { id: 'v7', zh: '什麼', pinyin: 'shénme', en: 'what', cat: '生詞' },
+      { id: 'v8', zh: '名字', pinyin: 'míngzi', en: 'name', cat: '生詞' },
+      { id: 'v9', zh: '是', pinyin: 'shì', en: 'to be', cat: '生詞' },
+      { id: 'v10', zh: '人', pinyin: 'rén', en: 'person, people', cat: '生詞' },
+      { id: 'v11', zh: '請問', pinyin: 'qǐngwèn', en: 'excuse me, may I ask', cat: '短語' },
+      { id: 'v12', zh: '貴姓', pinyin: 'guìxìng', en: 'your honorable surname', cat: '短語' },
+      { id: 'v13', zh: '哪國人', pinyin: 'nǎ guó rén', en: 'which nationality', cat: '短語' },
+      { id: 'v14', zh: '美國人', pinyin: 'Měiguó rén', en: 'American', cat: '短語' },
+      { id: 'v15', zh: '您呢', pinyin: 'nín ne', en: 'and you? (polite)', cat: '短語' },
+      { id: 'v16', zh: '臺灣人', pinyin: 'Táiwān rén', en: 'Taiwanese', cat: '短語' },
+      { id: 'v17', zh: '王明文', pinyin: 'Wáng Míngwén', en: 'Wang Mingwen', cat: '專有名詞' },
+      { id: 'v18', zh: 'Gloria Lee', pinyin: 'Gloria Lee', en: 'Gloria Lee', cat: '專有名詞' },
+      { id: 'v19', zh: '他', pinyin: 'tā', en: 'he, him', cat: '補充生詞' },
+      { id: 'v20', zh: '她', pinyin: 'tā', en: 'she, her', cat: '補充生詞' },
+      { id: 'v21', zh: '呢', pinyin: 'ne', en: 'question particle (and you?)', cat: '補充生詞' }
+    ];
+
+    const GRAMMAR_NOTES = [
+      {
+        title: '語法 1：S + 姓 + 姓氏 / S + 叫 + 名字',
+        rule: '「姓」後面接姓氏（如：姓林、姓王）；「叫」後面接名字或全名。',
+        sample: '我姓林，叫雅婷。'
+      },
+      {
+        title: '語法 2：S + 是 + 國籍（國家 + 人）',
+        rule: '國籍通常用「國家名稱＋人」，搭配動詞「是」。',
+        sample: '我是臺灣人。Sophia 是美國人。'
+      },
+      {
+        title: '語法 3：禮貌提問與「呢」的反問',
+        rule: '「請問」放句首表禮貌；「您呢？」用來把相同的問題問回給對方。',
+        sample: '請問您貴姓？請問您叫什麼名字？請問您是哪國人？您呢？'
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * 2. APPLICATION STATE & UTILITIES
+     * =========================================================================
+     */
+    const state = {
+      studentName: '',
+      showHints: true,
+      stageIdx: 0,
+      qIndex: 0,
+      score: 0,
+      totalAnswered: 0,
+      firstTryCorrect: [0, 0, 0, 0],
+      mistakes: [],
+      missedQuestionItems: [],
+      isReviewMode: false,
+      reviewQuestions: [],
+      reviewCurrentIdx: 0,
+      reviewAgainItems: [],
+      currentAttemptWrong: false,
+      isQuestionLocked: false,
+      s1Questions: [],
+      s2Questions: [],
+      s3Questions: [],
+      s4Questions: [],
+      s4Bank: [],
+      s4Answer: [],
+      draggedItem: null,
+      dropTargetIndex: null,
+      touchDragState: null
+    };
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function speakMandarin(text) {
+      if (!('speechSynthesis' in window) || !text) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'zh-TW';
+        utterance.rate = 0.92;
+        const voices = window.speechSynthesis.getVoices();
+        const twVoice = voices.find(v => v.lang === 'zh-TW' || v.lang.includes('zh-TW')) ||
+                        voices.find(v => v.lang.startsWith('zh'));
+        if (twVoice) utterance.voice = twVoice;
+        window.speechSynthesis.speak(utterance);
+      } catch (err) {
+        console.warn('Speech synthesis error:', err);
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 3. GOOGLE SHEETS SYNC (雲端自動收分)
+     * =========================================================================
+     */
+    async function sendRecordToGoogleSheet(record) {
+      const badge = document.getElementById('cloudSyncStatusBadge');
+      const url = getActiveGoogleScriptUrl();
+
+      if (!url) {
+        if (badge) {
+          badge.className = 'text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800';
+          badge.textContent = '尚未設定老師試算表連結（無法自動傳送）';
+        }
+        return;
+      }
+
+      if (badge) {
+        badge.className = 'text-xs font-semibold px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800';
+        badge.textContent = '正在傳送至教師試算表...';
+      }
+
+      try {
+        await fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(record)
+        });
+
+        if (badge) {
+          badge.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+          badge.innerHTML = '<i class="fa-solid fa-cloud-check mr-1"></i>已送出至教師 Google 試算表';
+        }
+      } catch (err) {
+        console.warn('Google Sheet sync error:', err);
+        if (badge) {
+          badge.className = 'text-xs font-semibold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800';
+          badge.textContent = '雲端傳送失敗，請確認網路連線';
+        }
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 4. DYNAMIC RANDOM QUESTION BUILDERS (FRESH EVERY PLAY)
+     * =========================================================================
+     */
+    function buildDynamicClozePool() {
+      const [s1, s2] = shuffle(DIVERSE_SURNAMES_ZH);
+      const [g1, g2] = shuffle(DIVERSE_GIVEN_ZH);
+      const [e1, e2] = shuffle(DIVERSE_NAMES_EN);
+
+      return [
+        {
+          grammar: '語法 1：S + 姓 + 姓氏',
+          before: '我',
+          after: `${s1}，請問您貴姓？`,
+          answer: '姓',
+          distractors: ['叫', '是', '有'],
+          en: `My surname is ${s1}. May I ask your honorable surname?`,
+          explanation: '「姓」後面接姓氏（如：姓林、姓陳、姓張）。'
+        },
+        {
+          grammar: '語法 1：S + 叫 + 名字',
+          before: `我姓${s2}，`,
+          after: `${g1}。請問您叫什麼名字？`,
+          answer: '叫',
+          distractors: ['姓', '是', '您'],
+          en: `My surname is ${s2}, called ${g1}. May I ask your name?`,
+          explanation: '「叫」後面可以接名字（如：叫雅婷、叫柏翰）。'
+        },
+        {
+          grammar: '語法 2：S + 是 + 國籍',
+          before: '我',
+          after: '臺灣人，您呢？',
+          answer: '是',
+          distractors: ['姓', '叫', '什麼'],
+          en: 'I am Taiwanese. And you?',
+          explanation: '表示身分或國籍時，主語和國籍之間用動詞「是」。'
+        },
+        {
+          grammar: '語法 2：S + 是 + 美國人',
+          before: `${e1} `,
+          after: '美國人。',
+          answer: '是',
+          distractors: ['姓', '叫', '哪國人'],
+          en: `${e1} is American.`,
+          explanation: '「美國人」是國籍，搭配動詞「是」。'
+        },
+        {
+          grammar: '語法 3：S + 叫 + 什麼名字？',
+          before: `${e2} 叫`,
+          after: '名字？',
+          answer: '什麼',
+          distractors: ['貴姓', '您呢', '哪國人'],
+          en: `What is ${e2}'s name?`,
+          explanation: '詢問名字使用疑問詞組「什麼名字」，語序與直述句相同。'
+        },
+        {
+          grammar: '語法 3：請問您是哪國人？',
+          before: '請問您是',
+          after: '？',
+          answer: '哪國人',
+          distractors: ['貴姓', '什麼名字', '您呢'],
+          en: 'May I ask what nationality you are?',
+          explanation: '詢問國籍使用「哪國人」。'
+        },
+        {
+          grammar: '語法 3：禮貌提問「請問您貴姓？」',
+          before: '請問您',
+          after: '？',
+          answer: '貴姓',
+          distractors: ['什麼', '您呢', '美國人'],
+          en: 'May I ask your honorable surname?',
+          explanation: '禮貌詢問對方的姓氏用「請問您貴姓？」。'
+        },
+        {
+          grammar: '語法 3：反問句「您呢？」',
+          before: `我是${g2}，`,
+          after: '？',
+          answer: '您呢',
+          distractors: ['請問', '貴姓', '什麼'],
+          en: `I am ${g2}. How about you?`,
+          explanation: '用「您呢？」禮貌地把相同的問題問回給對方。'
+        }
+      ];
+    }
+
+    function buildDynamicSentencePool() {
+      const [s1, s2, s3] = shuffle(DIVERSE_SURNAMES_ZH);
+      const [g1, g2, g3] = shuffle(DIVERSE_GIVEN_ZH);
+      const [e1, e2] = shuffle(DIVERSE_NAMES_EN);
+
+      return [
+        {
+          grammar: '語法 1：S + 姓 + 姓氏',
+          context: '自我介紹姓氏',
+          english: `Hello! My surname is ${s1}.`,
+          explanation: '先問候「您好！」，再用「我 + 姓 + 姓氏」介紹自己。',
+          tiles: [
+            { text: '您好！', pinyin: 'nín hǎo!', en: 'Hello!' },
+            { text: '我', pinyin: 'wǒ', en: 'I' },
+            { text: '姓', pinyin: 'xìng', en: 'surnamed' },
+            { text: `${s1}。`, pinyin: 'xìng', en: s1 }
+          ]
+        },
+        {
+          grammar: '語法 1：S + 姓 + 姓氏，叫 + 名字',
+          context: '同時說出姓與名',
+          english: `My surname is ${s2}, and my name is ${g1}.`,
+          explanation: '「我姓……，叫……。」依序說出姓氏與名字。',
+          tiles: [
+            { text: '我', pinyin: 'wǒ', en: 'I' },
+            { text: '姓', pinyin: 'xìng', en: 'surnamed' },
+            { text: `${s2}，`, pinyin: 'xìng,', en: `${s2},` },
+            { text: '叫', pinyin: 'jiào', en: 'called' },
+            { text: `${g1}。`, pinyin: 'míngzi.', en: g1 }
+          ]
+        },
+        {
+          grammar: '語法 2：S + 是 + 臺灣人',
+          context: '說明自己是臺灣人',
+          english: 'I am Taiwanese.',
+          explanation: '主語「我」＋「是」＋「臺灣人」。',
+          tiles: [
+            { text: '我', pinyin: 'wǒ', en: 'I' },
+            { text: '是', pinyin: 'shì', en: 'am' },
+            { text: '臺灣人。', pinyin: 'Táiwān rén.', en: 'Taiwanese.' }
+          ]
+        },
+        {
+          grammar: '語法 2：S + 是 + 美國人',
+          context: '介紹外籍朋友的國籍',
+          english: `${e1} is American.`,
+          explanation: '主語＋「是」＋「美國人」。',
+          tiles: [
+            { text: e1, pinyin: 'míngzi', en: e1 },
+            { text: '是', pinyin: 'shì', en: 'is' },
+            { text: '美國人。', pinyin: 'Měiguó rén.', en: 'American.' }
+          ]
+        },
+        {
+          grammar: '語法 3：請問您貴姓？',
+          context: '禮貌詢問對方姓氏',
+          english: 'Excuse me, may I ask your surname?',
+          explanation: '「請問」放句首，「您貴姓？」放句尾。',
+          tiles: [
+            { text: '請問', pinyin: 'qǐngwèn', en: 'excuse me' },
+            { text: '您', pinyin: 'nín', en: 'you' },
+            { text: '貴姓？', pinyin: 'guìxìng?', en: 'surname?' }
+          ]
+        },
+        {
+          grammar: '語法 3：請問您叫什麼名字？',
+          context: '禮貌詢問對方名字',
+          english: 'May I ask what your name is?',
+          explanation: '「什麼」放在「名字」前面。',
+          tiles: [
+            { text: '請問', pinyin: 'qǐngwèn', en: 'may I ask' },
+            { text: '您', pinyin: 'nín', en: 'you' },
+            { text: '叫', pinyin: 'jiào', en: 'are called' },
+            { text: '什麼', pinyin: 'shénme', en: 'what' },
+            { text: '名字？', pinyin: 'míngzi?', en: 'name?' }
+          ]
+        },
+        {
+          grammar: '語法 3：請問您是哪國人？',
+          context: '禮貌詢問對方國籍',
+          english: 'May I ask what nationality you are?',
+          explanation: '詢問國籍使用「哪國人」。',
+          tiles: [
+            { text: '請問', pinyin: 'qǐngwèn', en: 'may I ask' },
+            { text: '您', pinyin: 'nín', en: 'you' },
+            { text: '是', pinyin: 'shì', en: 'are' },
+            { text: '哪國人？', pinyin: 'nǎ guó rén?', en: 'which nationality?' }
+          ]
+        },
+        {
+          grammar: '對話綜合：回答國籍並用「您呢？」反問',
+          context: '自然回應並反問對方',
+          english: `${g2} is Taiwanese. How about ${e2}?`,
+          explanation: '先說明身分，再用「呢？」反問對方。',
+          tiles: [
+            { text: g2, pinyin: 'míngzi', en: g2 },
+            { text: '是', pinyin: 'shì', en: 'is' },
+            { text: '臺灣人，', pinyin: 'Táiwān rén,', en: 'Taiwanese,' },
+            { text: `${e2}呢？`, pinyin: 'ne?', en: `and ${e2}?` }
+          ]
+        },
+        {
+          grammar: '補充生詞：他 + 姓 + 姓氏',
+          context: '介紹第三者的姓氏與名字',
+          english: `His surname is ${s3}, and his name is ${g3}.`,
+          explanation: '主語「他」搭配「姓」與「叫」。',
+          tiles: [
+            { text: '他', pinyin: 'tā', en: 'he' },
+            { text: '姓', pinyin: 'xìng', en: 'surnamed' },
+            { text: `${s3}，`, pinyin: 'xìng,', en: `${s3},` },
+            { text: '叫', pinyin: 'jiào', en: 'called' },
+            { text: `${g3}。`, pinyin: 'míngzi.', en: g3 }
+          ]
+        }
+      ];
+    }
+
+    function generateSessionQuestions() {
+      // 關卡 1 排除同音的「她」以及英文姓名（如 Gloria Lee）
+      const listeningVocabPool = VOCAB_DATA.filter(v => v.zh !== '她' && !/[A-Za-z]/.test(v.zh));
+      state.s1Questions = shuffle(listeningVocabPool).slice(0, STAGE_COUNTS[0]).map(target => {
+        const distractors = shuffle(listeningVocabPool.filter(v => v.id !== target.id)).slice(0, 3);
+        return { target, options: shuffle([target, ...distractors]) };
+      });
+
+      state.s2Questions = shuffle(buildDynamicClozePool()).slice(0, STAGE_COUNTS[1]).map(q => ({
+        ...q,
+        options: shuffle([q.answer, ...q.distractors])
+      }));
+
+      const pinyinVocabPool = VOCAB_DATA.filter(v => v.cat !== '專有名詞' && v.zh && v.zh !== '呢');
+      state.s3Questions = shuffle(pinyinVocabPool).slice(0, STAGE_COUNTS[2]).map(target => {
+        const distractors = shuffle(pinyinVocabPool.filter(v => v.id !== target.id)).slice(0, 3);
+        return { target, options: shuffle([target, ...distractors]) };
+      });
+
+      state.s4Questions = shuffle(buildDynamicSentencePool()).slice(0, STAGE_COUNTS[3]);
+    }
+
+    /**
+     * =========================================================================
+     * 5. SESSION FLOW & RENDERING
+     * =========================================================================
+     */
+    function startNewSession(event) {
+      if (event) event.preventDefault();
+      const input = document.getElementById('studentNameInput');
+      const errMsg = document.getElementById('loginErrorMsg');
+      const name = (input ? input.value : state.studentName).trim();
+
+      if (!name) {
+        if (errMsg) {
+          errMsg.textContent = '請先輸入學生姓名或座號再開始挑戰。';
+          errMsg.classList.remove('hidden');
+        }
+        return;
+      }
+      if (errMsg) errMsg.classList.add('hidden');
+
+      state.studentName = name;
+      state.stageIdx = 0;
+      state.qIndex = 0;
+      state.score = 0;
+      state.totalAnswered = 0;
+      state.firstTryCorrect = [0, 0, 0, 0];
+      state.mistakes = [];
+      state.missedQuestionItems = [];
+      state.isReviewMode = false;
+      state.reviewQuestions = [];
+      state.reviewCurrentIdx = 0;
+      state.reviewAgainItems = [];
+
+      generateSessionQuestions();
+
+      const badge = document.getElementById('studentBadge');
+      badge.textContent = `學生：${state.studentName}`;
+      badge.classList.remove('hidden');
+      document.getElementById('reviewModeBadge').classList.add('hidden');
+
+      document.getElementById('loginScreen').classList.add('hidden');
+      document.getElementById('summaryScreen').classList.add('hidden');
+      document.getElementById('gameSessionScreen').classList.remove('hidden');
+
+      loadQuestionAt(0, 0);
+    }
+
+    function recordMissedQuestion(stageIdx, label, data, key) {
+      if (state.isReviewMode) {
+        const currentReviewItem = state.reviewQuestions[state.reviewCurrentIdx];
+        if (currentReviewItem && !state.reviewAgainItems.some(item => item.key === currentReviewItem.key)) {
+          state.reviewAgainItems.push(currentReviewItem);
+        }
+        return;
+      }
+      if (!state.missedQuestionItems.some(item => item.key === key)) {
+        state.missedQuestionItems.push({ key, stageIdx, label, data });
+      }
+    }
+
+    function getActiveQuestionData(stageIdx) {
+      if (state.isReviewMode) {
+        const item = state.reviewQuestions[state.reviewCurrentIdx];
+        return item ? item.data : null;
+      }
+      if (stageIdx === 0) return state.s1Questions[state.qIndex];
+      if (stageIdx === 1) return state.s2Questions[state.qIndex];
+      if (stageIdx === 2) return state.s3Questions[state.qIndex];
+      return state.s4Questions[state.qIndex];
+    }
+
+    function startMistakeReviewQuiz() {
+      if (!state.missedQuestionItems || state.missedQuestionItems.length === 0) return;
+
+      state.isReviewMode = true;
+      state.reviewQuestions = shuffle(state.missedQuestionItems).map(item => ({ ...item }));
+      state.reviewCurrentIdx = 0;
+      state.reviewAgainItems = [];
+
+      document.getElementById('reviewModeBadge').classList.remove('hidden');
+      document.getElementById('summaryScreen').classList.add('hidden');
+      document.getElementById('gameSessionScreen').classList.remove('hidden');
+
+      loadReviewQuestionAt(0);
+    }
+
+    function loadReviewQuestionAt(reviewIdx) {
+  state.reviewCurrentIdx = reviewIdx;
+  const item = state.reviewQuestions[reviewIdx];
+  state.stageIdx = item.stageIdx;
+  state.qIndex = 0;
+  state.isQuestionLocked = false;
+  state.currentAttemptWrong = false;
+  state.draggedItem = null;
+  state.dropTargetIndex = null;
+  state.touchDragState = null;
+
+  document.getElementById('feedbackBanner').classList.add('hidden');
+  const nextBtn = document.getElementById('nextQuestionBtn');
+  nextBtn.classList.add('hidden');
+  const isLastReviewQ = (reviewIdx === state.reviewQuestions.length - 1);
+  document.getElementById('nextQuestionBtnText').textContent = isLastReviewQ ? '完成錯題複習' : '下一題複習';
+
+  renderCurrentQuestion();
+  updateHeaderStats();
+}
+
+function replayWithSameStudent() {
+  startNewSession(null);
+}
+
+function backToLoginScreen() {
+  document.getElementById('gameSessionScreen').classList.add('hidden');
+  document.getElementById('summaryScreen').classList.add('hidden');
+  document.getElementById('loginScreen').classList.remove('hidden');
+}
+
+function loadQuestionAt(stageIdx, qIndex) {
+  state.stageIdx = stageIdx;
+  state.qIndex = qIndex;
+  state.isQuestionLocked = false;
+  state.currentAttemptWrong = false;
+  state.draggedItem = null;
+  state.dropTargetIndex = null;
+  state.touchDragState = null;
+
+  document.getElementById('feedbackBanner').classList.add('hidden');
+  const nextBtn = document.getElementById('nextQuestionBtn');
+  nextBtn.classList.add('hidden');
+  const isLastQuestion = (stageIdx === 3 && qIndex === STAGE_COUNTS[3] - 1);
+  document.getElementById('nextQuestionBtnText').textContent = isLastQuestion ? '查看成績單' : '下一題';
+
+  renderCurrentQuestion();
+  updateHeaderStats();
+}
+
+function renderCurrentQuestion() {
+      document.getElementById('stage1View').classList.add('hidden');
+      document.getElementById('stage2View').classList.add('hidden');
+      document.getElementById('stage3PinyinView').classList.add('hidden');
+      document.getElementById('stage4View').classList.add('hidden');
+
+      if (state.stageIdx === 0) {
+        document.getElementById('stage1View').classList.remove('hidden');
+        renderStage1();
+      } else if (state.stageIdx === 1) {
+        document.getElementById('stage2View').classList.remove('hidden');
+        renderStage2();
+      } else if (state.stageIdx === 2) {
+        document.getElementById('stage3PinyinView').classList.remove('hidden');
+        renderStage3Pinyin();
+      } else {
+        document.getElementById('stage4View').classList.remove('hidden');
+        renderStage4();
+      }
+    }
+
+    function updateHeaderStats() {
+      document.getElementById('scoreDisplay').textContent = String(state.score);
+
+      for (let i = 0; i < 4; i++) {
+        const pill = document.getElementById(`step-pill-${i}`);
+        const stat = document.getElementById(`step-stat-${i}`);
+        stat.textContent = `${state.firstTryCorrect[i]}/${STAGE_COUNTS[i]}`;
+        if (i === state.stageIdx) {
+          pill.className = 'p-3 rounded-2xl border-2 transition-all bg-brand-50/40 border-brand-600 ring-2 ring-brand-500/20 shadow-xs';
+        } else {
+          pill.className = 'p-3 rounded-2xl border-2 transition-all bg-white border-slate-200 opacity-85 shadow-xs';
+        }
+      }
+
+      if (state.isReviewMode) {
+        const totalRev = state.reviewQuestions.length;
+        const currNum = state.reviewCurrentIdx + 1;
+        const pct = Math.round(((currNum - 1) / Math.max(1, totalRev)) * 100);
+        document.getElementById('overallProgressText').textContent = `${currNum} / ${totalRev}`;
+        document.getElementById('stageQuestionLabel').textContent = `錯題複習 · 第 ${currNum}/${totalRev} 題`;
+        document.getElementById('overallPercentLabel').textContent = `${pct}%`;
+        document.getElementById('overallProgressBar').style.width = `${pct}%`;
+        return;
+      }
+
+      const completedBefore = STAGE_COUNTS.slice(0, state.stageIdx).reduce((a, b) => a + b, 0);
+      const currentGlobalNum = completedBefore + state.qIndex + 1;
+      const totalQ = STAGE_COUNTS.reduce((a, b) => a + b, 0);
+      const pct = Math.round((state.totalAnswered / totalQ) * 100);
+
+      document.getElementById('overallProgressText').textContent = `${currentGlobalNum} / ${totalQ}`;
+      document.getElementById('stageQuestionLabel').textContent = `關卡 ${state.stageIdx + 1} · 第 ${state.qIndex + 1}/${STAGE_COUNTS[state.stageIdx]} 題`;
+      document.getElementById('overallPercentLabel').textContent = `${pct}%`;
+      document.getElementById('overallProgressBar').style.width = `${pct}%`;
+    }
+
+    function showFeedback(isCorrect, title, detail) {
+      const banner = document.getElementById('feedbackBanner');
+      const icon = document.getElementById('feedbackIcon');
+      const titleEl = document.getElementById('feedbackTitle');
+      const detailEl = document.getElementById('feedbackDetail');
+
+      banner.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'text-emerald-950', 'bg-rose-50', 'border-rose-300', 'text-rose-950');
+      if (isCorrect) {
+        banner.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-950');
+        icon.className = 'w-8 h-8 rounded-xl bg-emerald-500 text-white flex items-center justify-center shrink-0 text-sm mt-0.5';
+        icon.innerHTML = '<i class="fa-solid fa-check"></i>';
+      } else {
+        banner.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-950');
+        icon.className = 'w-8 h-8 rounded-xl bg-rose-500 text-white flex items-center justify-center shrink-0 text-sm mt-0.5';
+        icon.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+      }
+      titleEl.textContent = title;
+      detailEl.textContent = detail;
+    }
+
+    function advanceQuestion() {
+      if (state.isReviewMode) {
+        if (state.reviewCurrentIdx + 1 < state.reviewQuestions.length) {
+          loadReviewQuestionAt(state.reviewCurrentIdx + 1);
+        } else {
+          finishReviewQuiz();
+        }
+        return;
+      }
+
+      const maxInStage = STAGE_COUNTS[state.stageIdx];
+      if (state.qIndex + 1 < maxInStage) {
+        loadQuestionAt(state.stageIdx, state.qIndex + 1);
+      } else if (state.stageIdx + 1 < 4) {
+        loadQuestionAt(state.stageIdx + 1, 0);
+      } else {
+        finishSessionAndSave();
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 6. STAGE 1: LISTEN & PICK VOCABULARY
+     * =========================================================================
+     */
+    function playStage1Audio() {
+      const q = getActiveQuestionData(0);
+      if (!q) return;
+      speakMandarin(q.target.zh);
+      document.getElementById('stage1AudioStatus').textContent = '已播放發音，請選出對應的生詞或短語';
+    }
+
+    function renderStage1() {
+      const q = getActiveQuestionData(0);
+      const grid = document.getElementById('stage1OptionsGrid');
+      grid.innerHTML = '';
+
+      q.options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = state.isQuestionLocked;
+        btn.className = 'word-tile p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-sky-500 text-left flex items-center justify-between gap-3 shadow-2xs';
+        btn.innerHTML = `
+          <div>
+            <div class="text-xl font-bold text-slate-900">${opt.zh}</div>
+            ${state.showHints ? `<div class="text-xs font-inter text-indigo-600 mt-0.5">${opt.pinyin} · ${opt.en}</div>` : ''}
+          </div>
+          <span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 shrink-0">${opt.cat}</span>
+        `;
+        btn.onclick = () => checkStage1Choice(opt, btn);
+        grid.appendChild(btn);
+      });
+    }
+
+    function checkStage1Choice(opt, btn) {
+      if (state.isQuestionLocked) return;
+      const q = getActiveQuestionData(0);
+      if (opt.id === q.target.id) {
+        state.isQuestionLocked = true;
+        if (!state.isReviewMode) {
+          state.totalAnswered++;
+          if (!state.currentAttemptWrong) {
+            state.firstTryCorrect[0]++;
+            state.score += 100;
+          } else {
+            state.score += 40;
+          }
+        } else if (!state.currentAttemptWrong) {
+          state.score += 50;
+        }
+        btn.classList.remove('border-slate-200', 'bg-white');
+        btn.classList.add('border-emerald-500', 'bg-emerald-50');
+        showFeedback(true, '聽音辨詞正確！', `${q.target.zh}（${q.target.pinyin}）— ${q.target.en}`);
+        document.getElementById('nextQuestionBtn').classList.remove('hidden');
+        updateHeaderStats();
+      } else {
+        if (!state.currentAttemptWrong) {
+          state.currentAttemptWrong = true;
+          const label = `聽音選詞：${q.target.zh} (${q.target.pinyin})`;
+          if (!state.isReviewMode) {
+            state.mistakes.push(label);
+          }
+          recordMissedQuestion(0, label, q, `s1_${q.target.id}`);
+        }
+        btn.classList.remove('border-slate-200', 'bg-white');
+        btn.classList.add('border-rose-400', 'bg-rose-50', 'shake-anim');
+        showFeedback(false, '再聽一次看看喔！', `你選的是「${opt.zh}（${opt.pinyin}）」，請重新聆聽發音。`);
+        speakMandarin(q.target.zh);
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 7. STAGE 2: SENTENCE CLOZE / FILL-IN-THE-BLANK
+     * =========================================================================
+     */
+    function getStage2FullText(q) {
+      return `${q.before}${q.answer}${q.after}`;
+    }
+
+    function playStage2SentenceAudio() {
+      const q = getActiveQuestionData(1);
+      if (q) speakMandarin(getStage2FullText(q));
+    }
+
+    function renderStage2() {
+      const q = getActiveQuestionData(1);
+      document.getElementById('stage2GrammarTag').textContent = `關卡 2：${q.grammar}`;
+      document.getElementById('stage2EnTranslation').textContent = state.showHints ? `語意參考：${q.en}` : '請選出最適合填入空格的詞彙';
+
+      const blankSlot = state.isQuestionLocked
+        ? `<span class="inline-block px-3 py-0.5 mx-1 rounded-xl bg-emerald-600 text-white font-extrabold">${q.answer}</span>`
+        : `<span class="inline-block min-w-[76px] text-center px-3 py-0.5 mx-1 rounded-xl border-2 border-dashed border-emerald-500 bg-white text-emerald-700 font-bold">＿＿＿</span>`;
+
+      document.getElementById('stage2SentenceDisplay').innerHTML = `${q.before}${blankSlot}${q.after}`;
+
+      const grid = document.getElementById('stage2OptionsGrid');
+      grid.innerHTML = '';
+      q.options.forEach(optText => {
+        const vocabMatch = VOCAB_DATA.find(v => v.zh === optText);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = state.isQuestionLocked;
+        btn.className = 'word-tile p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-emerald-500 text-center flex flex-col items-center justify-center gap-0.5 shadow-2xs';
+        btn.innerHTML = `
+          <span class="text-lg font-bold text-slate-900">${optText}</span>
+          ${state.showHints && vocabMatch ? `<span class="text-[11px] font-inter text-indigo-600">${vocabMatch.pinyin}</span>` : ''}
+        `;
+        btn.onclick = () => checkStage2Choice(optText, btn);
+        grid.appendChild(btn);
+      });
+    }
+
+    function checkStage2Choice(choice, btn) {
+      if (state.isQuestionLocked) return;
+      const q = getActiveQuestionData(1);
+      if (choice === q.answer) {
+        state.isQuestionLocked = true;
+        if (!state.isReviewMode) {
+          state.totalAnswered++;
+          if (!state.currentAttemptWrong) {
+            state.firstTryCorrect[1]++;
+            state.score += 100;
+          } else {
+            state.score += 40;
+          }
+        } else if (!state.currentAttemptWrong) {
+          state.score += 50;
+        }
+        renderStage2();
+        btn.classList.remove('border-slate-200', 'bg-white');
+        btn.classList.add('border-emerald-500', 'bg-emerald-50');
+        showFeedback(true, '挖空填詞正確！', `完整句子：「${getStage2FullText(q)}」— ${q.explanation}`);
+        document.getElementById('nextQuestionBtn').classList.remove('hidden');
+        updateHeaderStats();
+        speakMandarin(getStage2FullText(q));
+      } else {
+        if (!state.currentAttemptWrong) {
+          state.currentAttemptWrong = true;
+          const label = `挖空填詞：${q.grammar} (${q.answer})`;
+          if (!state.isReviewMode) {
+            state.mistakes.push(label);
+          }
+          recordMissedQuestion(1, label, q, `s2_${q.grammar}_${q.answer}`);
+        }
+        btn.classList.remove('border-slate-200', 'bg-white');
+        btn.classList.add('border-rose-400', 'bg-rose-50', 'shake-anim');
+        showFeedback(false, '語法或詞義不太符合喔！', `提示：${q.explanation}`);
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 8. STAGE 3: PINYIN -> CHINESE CHARACTERS
+     * =========================================================================
+     */
+    function playStage3PinyinTargetAudio() {
+      const q = getActiveQuestionData(2);
+      if (q && q.target) speakMandarin(q.target.zh);
+    }
+
+    function renderStage3Pinyin() {
+      const q = getActiveQuestionData(2);
+      document.getElementById('s3PinyinPrompt').textContent = q.target.pinyin;
+      document.getElementById('s3PinyinEnHint').textContent = state.showHints ? `意思提示：${q.target.en}` : '請選出對應的中文字詞';
+
+      const grid = document.getElementById('s3PinyinOptionsGrid');
+      grid.innerHTML = '';
+      q.options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = state.isQuestionLocked;
+        btn.className = 'word-tile p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-amber-500 text-center flex flex-col items-center justify-center gap-1 shadow-2xs';
+        btn.innerHTML = `
+          <span class="text-2xl font-bold text-slate-900">${opt.zh}</span>
+          ${state.showHints ? `<span class="text-xs text-slate-500">${opt.en}</span>` : ''}
+        `;
+        btn.onclick = () => checkPinyinToZhChoice(opt, btn);
+        grid.appendChild(btn);
+      });
+    }
+
+    function checkPinyinToZhChoice(opt, btn) {
+      if (state.isQuestionLocked) return;
+      const q = getActiveQuestionData(2);
+      if (opt.id === q.target.id) {
+        state.isQuestionLocked = true;
+        if (!state.isReviewMode) {
+          state.totalAnswered++;
+          if (!state.currentAttemptWrong) {
+            state.firstTryCorrect[2]++;
+            state.score += 100;
+          } else {
+            state.score += 40;
+          }
+        } else if (!state.currentAttemptWrong) {
+          state.score += 50;
+        }
+        btn.classList.remove('border-slate-200', 'bg-white');
+        btn.classList.add('border-emerald-500', 'bg-emerald-50');
+        speakMandarin(q.target.zh);
+        showFeedback(true, '拼音配對正確！', `拼音 ${q.target.pinyin} ＝ ${q.target.zh}（${q.target.en}）`);
+        document.getElementById('nextQuestionBtn').classList.remove('hidden');
+        updateHeaderStats();
+      } else {
+        if (!state.currentAttemptWrong) {
+          state.currentAttemptWrong = true;
+          const label = `拼音選字：${q.target.pinyin}→${q.target.zh}`;
+          if (!state.isReviewMode) {
+            state.mistakes.push(label);
+          }
+          recordMissedQuestion(2, label, q, `s3_${q.target.id}`);
+        }
+        btn.classList.remove('border-slate-200', 'bg-white');
+        btn.classList.add('border-rose-400', 'bg-rose-50', 'shake-anim');
+        showFeedback(false, '再對照一下聲調與拼音喔！', `你選的是「${opt.zh}（${opt.pinyin}）」，目標拼音是「${q.target.pinyin}」。`);
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 9. STAGE 4: SENTENCE BUILDING (CLICK + DRAG/TOUCH REORDERING)
+     * =========================================================================
+     */
+    function playStage4TargetAudio() {
+      const q = getActiveQuestionData(3);
+      if (q) speakMandarin(q.tiles.map(t => t.text).join(''));
+    }
+
+    function renderStage4() {
+      const q = getActiveQuestionData(3);
+      document.getElementById('s4GrammarBadge').textContent = `關卡 4：${q.grammar}`;
+      document.getElementById('s4ContextTag').textContent = `情境：${q.context}`;
+      document.getElementById('s4EnglishPrompt').textContent = `"${q.english}"`;
+
+      const indexed = q.tiles.map((t, idx) => ({ ...t, id: idx }));
+      let shuffled = shuffle(indexed);
+      if (shuffled.length > 1 && shuffled.map(t => t.text).join('') === q.tiles.map(t => t.text).join('')) {
+        shuffled = [...shuffled.slice(1), shuffled[0]];
+      }
+      state.s4Bank = shuffled;
+      state.s4Answer = [];
+
+      document.getElementById('s4HintBtn').disabled = state.isQuestionLocked;
+      document.getElementById('s4ClearBtn').disabled = state.isQuestionLocked;
+      document.getElementById('s4CheckBtn').disabled = state.isQuestionLocked;
+      renderStage4Tiles();
+    }
+
+    function renderStage4Tiles() {
+      const ansZone = document.getElementById('answerZone');
+      const bankZone = document.getElementById('wordBankZone');
+      ansZone.innerHTML = '';
+      bankZone.innerHTML = '';
+
+      if (state.s4Answer.length === 0) {
+        ansZone.innerHTML = `<div class="w-full text-center text-slate-400 text-sm py-3 pointer-events-none">點擊或拖曳下方詞卡至此，放入後可自由左右拖曳調換位置</div>`;
+      } else {
+        state.s4Answer.forEach((tile, idx) => ansZone.appendChild(createS4TileEl(tile, 'answer', idx)));
+      }
+
+      if (state.s4Bank.length === 0) {
+        bankZone.innerHTML = `<div class="w-full text-center text-slate-400 text-xs py-2 pointer-events-none">詞卡皆已放入句子區，點擊「檢查句子」作答</div>`;
+      } else {
+        state.s4Bank.forEach((tile, idx) => bankZone.appendChild(createS4TileEl(tile, 'bank', idx)));
+      }
+
+      document.getElementById('s4CheckBtn').disabled = state.isQuestionLocked || state.s4Answer.length === 0;
+    }
+
+    function createS4TileEl(tile, source, index) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.draggable = !state.isQuestionLocked;
+      btn.disabled = state.isQuestionLocked;
+      btn.dataset.source = source;
+      btn.dataset.index = String(index);
+
+      const isAnswer = source === 'answer';
+      btn.className = `word-tile tile-enter px-3.5 py-2 rounded-xl border-2 flex flex-col items-center justify-center min-w-[62px] cursor-grab active:cursor-grabbing ${
+        isAnswer
+          ? 'bg-brand-50 border-brand-500 text-brand-950 shadow-2xs'
+          : 'bg-white border-slate-200 hover:border-brand-400 text-slate-800 shadow-2xs'
+      }`;
+
+      if (state.showHints) {
+        const py = document.createElement('span');
+        py.className = 'text-[11px] font-inter font-medium text-indigo-600 leading-none mb-1 pointer-events-none';
+        py.textContent = tile.pinyin;
+        btn.appendChild(py);
+      }
+
+      const zh = document.createElement('span');
+      zh.className = 'text-lg font-bold leading-tight pointer-events-none';
+      zh.textContent = tile.text;
+      btn.appendChild(zh);
+
+      if (state.showHints) {
+        const en = document.createElement('span');
+        en.className = 'text-[10px] font-inter text-slate-500 leading-none mt-1 pointer-events-none';
+        en.textContent = tile.en;
+        btn.appendChild(en);
+      }
+
+      btn.onclick = () => {
+        if (state.isQuestionLocked) return;
+        speakMandarin(tile.text.replace(/[。，！？!?、]/g, ''));
+        if (source === 'bank') {
+          moveS4BankToAnswer(index, state.s4Answer.length);
+        } else {
+          moveS4AnswerToBank(index);
+        }
+      };
+
+      btn.ondragstart = (e) => {
+        if (state.isQuestionLocked) return;
+        state.draggedItem = { source, index };
+        state.dropTargetIndex = null;
+        e.dataTransfer.effectAllowed = 'move';
+        e.dataTransfer.setData('text/plain', `${source}:${index}`);
+        setTimeout(() => btn.classList.add('opacity-40'), 0);
+      };
+
+      btn.ondragend = () => {
+        btn.classList.remove('opacity-40');
+        clearS4DropIndicators();
+        state.draggedItem = null;
+        state.dropTargetIndex = null;
+      };
+
+      if (isAnswer) {
+        btn.ondragover = (e) => {
+          if (state.isQuestionLocked || !state.draggedItem) return;
+          e.preventDefault();
+          e.stopPropagation();
+          const rect = btn.getBoundingClientRect();
+          const before = (e.clientX - rect.left) < rect.width / 2;
+          clearS4DropIndicators();
+          document.getElementById('answerZone').classList.add('drag-over-zone');
+          btn.classList.add(before ? 'drop-before' : 'drop-after');
+          state.dropTargetIndex = before ? index : index + 1;
+        };
+
+        btn.ondrop = (e) => {
+          if (state.isQuestionLocked || !state.draggedItem) return;
+          e.preventDefault();
+          e.stopPropagation();
+          const targetIdx = state.dropTargetIndex !== null ? state.dropTargetIndex : index;
+          executeS4DropToAnswer(targetIdx);
+        };
+      }
+
+      btn.addEventListener('touchstart', (e) => handleS4TouchStart(e, btn, source, index), { passive: true });
+      btn.addEventListener('touchmove', (e) => handleS4TouchMove(e), { passive: false });
+      btn.addEventListener('touchend', (e) => handleS4TouchEnd(e));
+
+      return btn;
+    }
+
+    function clearS4DropIndicators() {
+      document.querySelectorAll('#answerZone .drop-before, #answerZone .drop-after').forEach(el => {
+        el.classList.remove('drop-before', 'drop-after');
+      });
+      document.getElementById('answerZone')?.classList.remove('drag-over-zone');
+      document.getElementById('wordBankZone')?.classList.remove('drag-over-zone');
+    }
+
+    function moveS4BankToAnswer(bankIdx, insertIdx = state.s4Answer.length) {
+      const [tile] = state.s4Bank.splice(bankIdx, 1);
+      if (tile) {
+        const clamped = Math.max(0, Math.min(insertIdx, state.s4Answer.length));
+        state.s4Answer.splice(clamped, 0, tile);
+        renderStage4Tiles();
+      }
+    }
+
+    function reorderS4Answer(fromIdx, toIdx) {
+      if (fromIdx < 0 || fromIdx >= state.s4Answer.length) return;
+      const [moved] = state.s4Answer.splice(fromIdx, 1);
+      const adj = Math.max(0, Math.min(toIdx > fromIdx ? toIdx - 1 : toIdx, state.s4Answer.length));
+      state.s4Answer.splice(adj, 0, moved);
+      renderStage4Tiles();
+    }
+
+    function moveS4AnswerToBank(ansIdx) {
+      const [tile] = state.s4Answer.splice(ansIdx, 1);
+      if (tile) {
+        state.s4Bank.push(tile);
+        renderStage4Tiles();
+      }
+    }
+
+    function clearStage4Answer() {
+      if (state.isQuestionLocked || state.s4Answer.length === 0) return;
+      state.s4Bank.push(...state.s4Answer);
+      state.s4Answer = [];
+      renderStage4Tiles();
+    }
+
+    function computeS4InsertIndex(clientX, clientY) {
+      const zone = document.getElementById('answerZone');
+      const els = Array.from(zone.querySelectorAll('button[data-source="answer"]'));
+      if (els.length === 0) return 0;
+
+      const rows = [];
+      els.forEach((el, idx) => {
+        const rect = el.getBoundingClientRect();
+        const cy = rect.top + rect.height / 2;
+        let row = rows.find(r => Math.abs(r.cy - cy) < rect.height * 0.6);
+        if (!row) {
+          row = { cy, items: [] };
+          rows.push(row);
+        }
+        row.items.push({ idx, rect });
+      });
+
+      let bestRow = rows[0];
+      let minDist = Infinity;
+      rows.forEach(r => {
+        const d = Math.abs(clientY - r.cy);
+        if (d < minDist) {
+          minDist = d;
+          bestRow = r;
+        }
+      });
+
+      let insertIdx = els.length;
+      if (bestRow) {
+        for (const item of bestRow.items) {
+          if (clientX < item.rect.left + item.rect.width / 2) {
+            return item.idx;
+          }
+          insertIdx = item.idx + 1;
+        }
+      }
+      return insertIdx;
+    }
+
+    function highlightS4Insert(insertIdx) {
+      clearS4DropIndicators();
+      const zone = document.getElementById('answerZone');
+      zone.classList.add('drag-over-zone');
+      const els = Array.from(zone.querySelectorAll('button[data-source="answer"]'));
+      if (els.length === 0) return;
+      if (insertIdx <= 0) els[0].classList.add('drop-before');
+      else if (insertIdx >= els.length) els[els.length - 1].classList.add('drop-after');
+      else els[insertIdx].classList.add('drop-before');
+    }
+
+    function handleAnswerZoneDragOver(e) {
+      if (state.isQuestionLocked || !state.draggedItem) return;
+      e.preventDefault();
+      const idx = computeS4InsertIndex(e.clientX, e.clientY);
+      state.dropTargetIndex = idx;
+      highlightS4Insert(idx);
+    }
+
+    function handleDragOver(e) {
+      e.preventDefault();
+      e.currentTarget.classList.add('drag-over-zone');
+    }
+
+    function handleDragLeave(e) {
+      if (!e.currentTarget.contains(e.relatedTarget)) {
+        e.currentTarget.classList.remove('drag-over-zone');
+      }
+    }
+
+    function executeS4DropToAnswer(insertIdx) {
+      const dragged = state.draggedItem;
+      clearS4DropIndicators();
+      state.draggedItem = null;
+      state.dropTargetIndex = null;
+      if (!dragged || state.isQuestionLocked) return;
+      if (dragged.source === 'bank') moveS4BankToAnswer(dragged.index, insertIdx);
+      else if (dragged.source === 'answer') reorderS4Answer(dragged.index, insertIdx);
+    }
+
+    function handleDropToAnswer(e) {
+      e.preventDefault();
+      if (!state.draggedItem || state.isQuestionLocked) return;
+      const idx = state.dropTargetIndex !== null ? state.dropTargetIndex : computeS4InsertIndex(e.clientX, e.clientY);
+      executeS4DropToAnswer(idx);
+    }
+
+    function handleDropToBank(e) {
+      e.preventDefault();
+      clearS4DropIndicators();
+      if (!state.draggedItem || state.isQuestionLocked) return;
+      if (state.draggedItem.source === 'answer') moveS4AnswerToBank(state.draggedItem.index);
+      state.draggedItem = null;
+      state.dropTargetIndex = null;
+    }
+
+    function handleS4TouchStart(e, btn, source, index) {
+      if (state.isQuestionLocked || e.touches.length !== 1) return;
+      const t = e.touches[0];
+      state.touchDragState = {
+        source, index, originBtn: btn,
+        startX: t.clientX, startY: t.clientY,
+        isDragging: false, ghostEl: null, targetZone: null, insertIdx: null
+      };
+    }
+
+    function handleS4TouchMove(e) {
+      const td = state.touchDragState;
+      if (!td || state.isQuestionLocked || e.touches.length !== 1) return;
+      const t = e.touches[0];
+      if (!td.isDragging && Math.hypot(t.clientX - td.startX, t.clientY - td.startY) > 10) {
+        td.isDragging = true;
+        td.originBtn.classList.add('opacity-40');
+        const rect = td.originBtn.getBoundingClientRect();
+        const ghost = td.originBtn.cloneNode(true);
+        ghost.classList.remove('opacity-40', 'tile-enter');
+        ghost.classList.add('touch-drag-ghost');
+        ghost.style.width = `${rect.width}px`;
+        ghost.style.height = `${rect.height}px`;
+        document.body.appendChild(ghost);
+        td.ghostEl = ghost;
+      }
+      if (td.isDragging) {
+        e.preventDefault();
+        if (td.ghostEl) {
+          const r = td.ghostEl.getBoundingClientRect();
+          td.ghostEl.style.left = `${t.clientX - r.width / 2}px`;
+          td.ghostEl.style.top = `${t.clientY - r.height / 2}px`;
+        }
+        const ansR = document.getElementById('answerZone').getBoundingClientRect();
+        const bankR = document.getElementById('wordBankZone').getBoundingClientRect();
+        if (t.clientX >= ansR.left - 12 && t.clientX <= ansR.right + 12 && t.clientY >= ansR.top - 16 && t.clientY <= ansR.bottom + 16) {
+          td.targetZone = 'answer';
+          td.insertIdx = computeS4InsertIndex(t.clientX, t.clientY);
+          highlightS4Insert(td.insertIdx);
+        } else if (t.clientX >= bankR.left - 12 && t.clientX <= bankR.right + 12 && t.clientY >= bankR.top - 16 && t.clientY <= bankR.bottom + 16) {
+          clearS4DropIndicators();
+          document.getElementById('wordBankZone').classList.add('drag-over-zone');
+          td.targetZone = 'bank';
+          td.insertIdx = null;
+        } else {
+          clearS4DropIndicators();
+          td.targetZone = null;
+          td.insertIdx = null;
+        }
+      }
+    }
+
+    function handleS4TouchEnd(e) {
+      const td = state.touchDragState;
+      if (!td) return;
+      if (td.isDragging) {
+        e.preventDefault();
+        if (td.ghostEl) td.ghostEl.remove();
+        td.originBtn.classList.remove('opacity-40');
+        clearS4DropIndicators();
+        if (td.targetZone === 'answer') {
+          const idx = td.insertIdx !== null ? td.insertIdx : state.s4Answer.length;
+          if (td.source === 'bank') moveS4BankToAnswer(td.index, idx);
+          else if (td.source === 'answer') reorderS4Answer(td.index, idx);
+        } else if (td.targetZone === 'bank' && td.source === 'answer') {
+          moveS4AnswerToBank(td.index);
+        }
+      }
+      state.touchDragState = null;
+    }
+
+    function showStage4NextTileHint() {
+      if (state.isQuestionLocked) return;
+      const q = getActiveQuestionData(3);
+      let idx = 0;
+      while (idx < state.s4Answer.length && idx < q.tiles.length && state.s4Answer[idx].text === q.tiles[idx].text) {
+        idx++;
+      }
+      if (idx < state.s4Answer.length) {
+        const extra = state.s4Answer.splice(idx);
+        state.s4Bank.push(...extra);
+      }
+      if (idx < q.tiles.length) {
+        const needed = q.tiles[idx].text;
+        const bIdx = state.s4Bank.findIndex(t => t.text === needed);
+        if (bIdx !== -1) {
+          const [tile] = state.s4Bank.splice(bIdx, 1);
+          state.s4Answer.push(tile);
+          speakMandarin(tile.text.replace(/[。，！？!?、]/g, ''));
+        }
+      }
+      renderStage4Tiles();
+    }
+
+    function checkStage4Sentence() {
+      if (state.isQuestionLocked || state.s4Answer.length === 0) return;
+      const q = getActiveQuestionData(3);
+      const userStr = state.s4Answer.map(t => t.text).join('');
+      const targetStr = q.tiles.map(t => t.text).join('');
+
+      if (userStr === targetStr) {
+        state.isQuestionLocked = true;
+        if (!state.isReviewMode) {
+          state.totalAnswered++;
+          if (!state.currentAttemptWrong) {
+            state.firstTryCorrect[3]++;
+            state.score += 100;
+          } else {
+            state.score += 40;
+          }
+        } else if (!state.currentAttemptWrong) {
+          state.score += 50;
+        }
+        document.getElementById('s4HintBtn').disabled = true;
+        document.getElementById('s4ClearBtn').disabled = true;
+        document.getElementById('s4CheckBtn').disabled = true;
+        renderStage4Tiles();
+        showFeedback(true, '句子重組正確！', `${targetStr} — ${q.explanation}`);
+        document.getElementById('nextQuestionBtn').classList.remove('hidden');
+        updateHeaderStats();
+        speakMandarin(targetStr);
+      } else {
+        if (!state.currentAttemptWrong) {
+          state.currentAttemptWrong = true;
+          const label = `句子重組：${targetStr}`;
+          if (!state.isReviewMode) {
+            state.mistakes.push(label);
+          }
+          recordMissedQuestion(3, label, q, `s4_${targetStr}`);
+        }
+        const zone = document.getElementById('answerZone');
+        zone.classList.remove('shake-anim');
+        void zone.offsetWidth;
+        zone.classList.add('shake-anim');
+        showFeedback(false, '詞卡順序還需要調整喔！', `你的排列：「${userStr}」。提示：${q.explanation}`);
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 10. COMPLETION SUMMARY & CHEAT SHEET MODAL
+     * =========================================================================
+     */
+    function finishSessionAndSave() {
+      document.getElementById('gameSessionScreen').classList.add('hidden');
+      document.getElementById('summaryScreen').classList.remove('hidden');
+      document.getElementById('reviewModeBadge').classList.add('hidden');
+
+      const now = new Date();
+      const timeStr = `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      const uniqueMistakes = [...new Set(state.mistakes)];
+
+      const record = {
+        id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+        timestamp: timeStr,
+        studentName: state.studentName,
+        score: state.score,
+        s1: `${state.firstTryCorrect[0]}/${STAGE_COUNTS[0]}`,
+        s2: `${state.firstTryCorrect[1]}/${STAGE_COUNTS[1]}`,
+        s3: `${state.firstTryCorrect[2]}/${STAGE_COUNTS[2]}`,
+        s4: `${state.firstTryCorrect[3]}/${STAGE_COUNTS[3]}`,
+        mistakes: uniqueMistakes
+      };
+
+      sendRecordToGoogleSheet(record);
+
+      document.getElementById('summaryTitle').textContent = `${state.studentName}，恭喜完成第一課挑戰！`;
+      document.getElementById('summaryMeta').textContent = `遊玩時間：${timeStr}`;
+      document.getElementById('summaryScore').textContent = String(state.score);
+      document.getElementById('sumS1').textContent = record.s1;
+      document.getElementById('sumS2').textContent = record.s2;
+      document.getElementById('sumS3').textContent = record.s3;
+      document.getElementById('sumS4').textContent = record.s4;
+
+      const listEl = document.getElementById('summaryMistakesList');
+      const reviewBtn = document.getElementById('startReviewQuizBtn');
+      const reviewBtnLabel = document.getElementById('startReviewQuizBtnLabel');
+
+      if (uniqueMistakes.length === 0 || state.missedQuestionItems.length === 0) {
+        listEl.innerHTML = `<span class="px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-800 font-semibold">全數一次答對，表現非常優秀！</span>`;
+        reviewBtn.classList.add('hidden');
+      } else {
+        listEl.innerHTML = uniqueMistakes.map(m =>
+          `<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 font-medium">${m}</span>`
+        ).join('');
+        reviewBtnLabel.textContent = `開始錯題複習測驗 (${state.missedQuestionItems.length} 題)`;
+        reviewBtn.classList.remove('hidden');
+      }
+    }
+
+    function openCheatSheetModal() {
+      const vGrid = document.getElementById('cheatVocabGrid');
+      vGrid.innerHTML = VOCAB_DATA.map(v => `
+        <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/70 flex items-center justify-between gap-2">
+          <div>
+            <div class="font-bold text-slate-900">${v.zh} <span class="text-xs font-inter text-indigo-600 font-semibold">${v.pinyin}</span></div>
+            <div class="text-xs text-slate-500">${v.en}</div>
+          </div>
+          <button type="button" onclick="speakMandarin('${v.zh}')" class="w-8 h-8 rounded-lg bg-white border border-slate-200 text-brand-700 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-volume-high text-xs"></i>
+          </button>
+        </div>
+      `).join('');
+
+      const gList = document.getElementById('cheatGrammarList');
+      gList.innerHTML = GRAMMAR_NOTES.map(g => `
+        <div class="p-3.5 rounded-xl border border-slate-200 bg-brand-50/30 space-y-1">
+          <div class="font-bold text-sm text-brand-900">${g.title}</div>
+          <div class="text-xs text-slate-700">${g.rule}</div>
+          <div class="text-xs text-slate-500">例句：${g.sample}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('cheatSheetModal').classList.remove('hidden');
+    }
+
+    function closeCheatSheetModal() {
+      document.getElementById('cheatSheetModal').classList.add('hidden');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.getVoices();
+        }
+      } catch (e) {
+        console.error('Init error:', e);
+      }
+    });
+  </script>
+</body>
+</html>
