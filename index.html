@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>來！學華語 第一課「您好」— 聽音·挖空·拼音選字·重組與教師紀錄</title>
+  <title>來！學華語 第一冊</title>
+  <meta property="og:title" content="來！學華語 第一冊">
+  <meta name="twitter:title" content="來！學華語 第一冊">
 <script>(function(){const p=new URLSearchParams(location.search),assigned=['api','teacher','class'].some(k=>p.has(k)),role=assigned||p.get('mode')==='student'?'student':'teacher';let page=p.get('page');if(!['home','courses','lesson'].includes(page))page=assigned?'lesson':p.has('mode')?'courses':'home';if(assigned&&page==='home')page='lesson';document.documentElement.dataset.page=page;document.documentElement.dataset.role=role;document.documentElement.dataset.class=assigned?'yes':'no';})();</script>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -127,26 +129,26 @@ html[data-role=student] #teacherAreaBtn,html[data-role=student] #shareLinkModal{
 #portal *{box-sizing:border-box}#portal a{text-decoration:none;color:inherit}#portal a:focus-visible{outline:3px solid #d97706;outline-offset:4px}#portal header{max-width:1100px;margin:auto;padding:24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}#portal .brand{font-size:22px;font-weight:900}#portal main{max-width:1100px;margin:auto;padding:12px 24px 40px}#portal .hero{background:#075e58;color:white;padding:36px 30px;border-radius:24px}html[data-role=student][data-page=courses] #portal .hero{background:#235d9e}#portal h1{font-size:clamp(30px,5vw,48px);font-weight:900;margin:8px 0}#portal h2{font-size:24px;font-weight:800;margin:0}#portal h3{font-size:22px;font-weight:800;margin:0}#portal p{line-height:1.65;margin:8px 0}#portal .roles,#portal .lesson-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0}#portal .lesson-grid{grid-template-columns:repeat(3,minmax(0,1fr))}#portal .role,#portal .lesson{background:white;border:1px solid #d5e7e5;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px}#portal .role:hover,#portal a.lesson:hover{border-color:#0d9488;background:#f0fdfa}#portal .symbol{font-size:34px}#portal .action{background:#087d70;color:white;padding:12px;border-radius:10px;text-align:center;font-weight:800}#portal .student .action,html[data-role=student] #portal .lesson .action{background:#235d9e}#portal .notice{background:white;padding:16px;border:1px solid #d5e7e5;border-radius:14px;margin:20px 0}#portal .pending{background:#f8fafc;color:#64748b}#portal .number{font-size:13px;font-weight:700;color:#55716d}#portal footer{text-align:center;padding:16px;color:#587571;font-size:13px}#portal .summary{display:flex;justify-content:space-between;align-items:center;gap:10px}#portal .back{font-weight:700;color:#176d65}@media(max-width:700px){#portal .lesson-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){#portal .roles,#portal .lesson-grid{grid-template-columns:1fr}#portal main{padding:8px 16px 24px}#portal .hero{padding:24px 20px}}
 </style></head>
 <body class="text-slate-800 antialiased flex flex-col">
-<div id="portal"><header><div class="brand">來！學華語</div><a id="portal-home-link" class="back" href="?page=home">← 返回身分選擇</a><span>第一冊 · Book 1</span></header><main><section id="portal-home"><div class="hero"><div>互動華語學習平台 · MANDARIN LEARNING</div><h1>一起來學華語！</h1><p>從第一冊開始，透過聽音、詞彙、拼音與句型挑戰學習華語。</p><p>請選擇你的身分。Choose your role.</p></div><div class="roles"><a class="role" href="?page=courses&amp;mode=teacher"><span class="symbol">👩‍🏫</span><h2>我是老師 · Teacher</h2><p>選擇課程、設定試算表、派發作業。</p><span class="action">進入教師版 →</span></a><a class="role student" href="?page=courses&amp;mode=student"><span class="symbol">🎒</span><h2>我是學生 · Student</h2><p>選擇課程、互動練習、錯題複習。</p><span class="action">進入學生版 →</span></a></div><div class="notice">正式作業請使用老師分享的班級專屬連結；從首頁進入學生版為自由練習。</div></section><section id="portal-courses"><div class="hero"><div class="teacher-only">教師版 · TEACHER</div><div class="student-only">學生版 · STUDENT</div><h1>第一冊｜Book 1</h1><p>選擇課程，開始互動學習。</p></div><div id="portal-notice" class="notice"><span class="teacher-only">進入課程後，使用教師專區設定收分及派發。</span><span class="student-only">自由練習不會傳送成績；正式作業請使用班級連結。</span></div><div class="summary"><h2>選擇課程 · Lessons</h2><span>已開放 2 / 10 課</span></div><div class="lesson-grid"><a id="portal-lesson1" class="lesson" href="?page=lesson&amp;mode=teacher"><span class="number">LESSON 01 · 第一課</span><h3>您好</h3><p>聽音・挖空・拼音・句子重組</p><span class="action">進入課程 →</span></a><a id="portal-lesson2" class="lesson" href="?page=lesson&amp;lesson=2&amp;mode=teacher"><span class="number">LESSON 02 · 第二課</span><h3>我有兩個弟弟</h3><p>聽音・挖空・拼音・句子重組</p><span class="action">進入課程 →</span></a><article class="lesson pending" aria-disabled="true"><span class="number">LESSON 03 · 第三課</span><h3>課程準備中</h3><p>教材尚未開放 · Coming soon</p></article><article class="lesson pending" aria-disabled="true"><span class="number">LESSON 04 · 第四課</span><h3>課程準備中</h3><p>教材尚未開放 · Coming soon</p></article><article class="lesson pending" aria-disabled="true"><span class="number">LESSON 05 · 第五課</span><h3>課程準備中</h3><p>教材尚未開放 · Coming soon</p></article><article class="lesson pending" aria-disabled="true"><span class="number">LESSON 06 · 第六課</span><h3>課程準備中</h3><p>教材尚未開放 · Coming soon</p></article><article class="lesson pending" aria-disabled="true"><span class="number">LESSON 07 · 第七課</span><h3>課程準備中</h3><p>教材尚未開放 · Coming soon</p></article><article class="lesson pending" aria-disabled="true"><span class="number">LESSON 08 · 第八課</span><h3>課程準備中</h3><p>教材尚未開放 · Coming soon</p></article><article class="lesson pending" aria-disabled="true"><span class="number">LESSON 09 · 第九課</span><h3>課程準備中</h3><p>教材尚未開放 · Coming soon</p></article><article class="lesson pending" aria-disabled="true"><span class="number">LESSON 10 · 第十課</span><h3>課程準備中</h3><p>教材尚未開放 · Coming soon</p></article></div></section></main><footer>來！學華語 · 第一冊互動教材</footer></div><script>(function(){const p=new URLSearchParams(location.search),u=new URL(location.href);u.search='';u.hash='';u.searchParams.set('page','lesson');u.searchParams.set('mode',document.documentElement.dataset.role);document.getElementById('portal-lesson1').href=u.href;u.searchParams.set('lesson','2');document.getElementById('portal-lesson2').href=u.href;if(document.documentElement.dataset.class==='yes')document.getElementById('portal-notice').textContent='班級：'+(p.get('class')||'未提供')+'｜教師：'+(p.get('teacher')||'未提供')+'。請使用老師指定課程。';})();</script>
+<div id="portal"><header><div class="brand">來！學華語</div><a id="portal-home-link" class="back" href="?page=home">← 返回身分選擇</a><span>第一冊 · Book 1</span></header><main><section id="portal-home"><div class="hero"><div>互動華語學習平台 · MANDARIN LEARNING</div><h1>一起來學華語！</h1><p>從第一冊開始，透過聽音、詞彙、拼音與句型挑戰學習華語。</p><p>請選擇你的身分。Choose your role.</p></div><div class="roles"><a class="role" href="?page=courses&amp;mode=teacher"><span class="symbol">👩‍🏫</span><h2>我是老師 · Teacher</h2><p>選擇課程、設定試算表、派發作業。</p><span class="action">進入教師版 →</span></a><a class="role student" href="?page=courses&amp;mode=student"><span class="symbol">🎒</span><h2>我是學生 · Student</h2><p>選擇課程、互動練習、錯題複習。</p><span class="action">進入學生版 →</span></a></div><div class="notice">正式作業請使用老師分享的班級專屬連結；從首頁進入學生版為自由練習。</div></section><section id="portal-courses"><div class="hero"><div class="teacher-only">教師版 · TEACHER</div><div class="student-only">學生版 · STUDENT</div><h1>第一冊｜Book 1</h1><p>選擇課程，開始互動學習。</p></div><div id="portal-notice" class="notice"><span class="teacher-only">進入課程後，使用教師專區設定收件及派發。</span><span class="student-only">自由練習不會傳送成績；正式作業請使用班級連結。</span></div><div class="summary"><h2>選擇課程 · Lessons</h2><span id="openCount"></span></div><div class="lesson-grid" id="courseGrid"></div></section></main><footer>來！學華語 · 第一冊互動教材</footer></div>
 
   <!-- Top Navigation Bar -->
   <header class="bg-white/95 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30 shadow-xs">
     <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 to-teal-500 text-white flex items-center justify-center font-bold text-xl shadow-sm shrink-0">
-          一
+<span data-course="number"></span>
         </div>
         <div>
           <div class="flex items-center gap-2 flex-wrap">
         <a id="courseBackLink" href="?page=courses&amp;mode=teacher" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 bg-white text-slate-700"><i class="fa-solid fa-arrow-left"></i> 返回選課</a>
-            <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-brand-100 text-brand-800">來！學華語 第一冊 · 第一課</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-brand-100 text-brand-800">來！學華語 第一冊 · <span data-course="label"></span></span>
             <span id="studentBadge" class="hidden text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800"></span>
             <span id="reviewModeBadge" class="hidden text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800">
               <i class="fa-solid fa-rotate-left mr-1"></i>錯題複習模式
             </span>
           </div>
           <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">
-            第一課：您好 <span class="font-normal text-slate-500 text-sm">/ Lesson 1: Hello!</span>
+            <span data-course="label"></span>：<span data-course="title"></span> <span class="font-normal text-slate-500 text-sm">/ <span data-course="english"></span></span>
           </h1>
         </div>
       </div>
@@ -166,7 +168,7 @@ html[data-role=student] #teacherAreaBtn,html[data-role=student] #shareLinkModal{
 
         <button id="teacherAreaBtn" hidden style="display:none" type="button" onclick="openShareLinkModal()"
           class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs transition-all"
-          title="設定 Google 試算表自動收分，並產生 Google Classroom 派發連結">
+          title="設定 Google 試算表自動收件，並產生 Google Classroom 派發連結">
           <i class="fa-solid fa-link"></i>
           <span>教師專區</span>
         </button>
@@ -181,10 +183,10 @@ html[data-role=student] #teacherAreaBtn,html[data-role=student] #shareLinkModal{
     <section id="loginScreen" class="bg-white rounded-3xl shadow-md border border-slate-200/80 p-6 sm:p-8 flex flex-col gap-6">
       <div class="space-y-2">
         <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-brand-100 text-brand-800">
-          課本資料來源：第一課「您好」生詞、短語、專有名詞、補充生詞、對話與語法 1–3
+          課本資料來源：<span data-course="label"></span>「<span data-course="title"></span>」詞彙、對話與語法 1–<span data-course="grammar"></span>
         </span>
         <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
-          歡迎來到第一課「您好」互動學習挑戰！
+          歡迎來到<span data-course="label"></span>「<span data-course="title"></span>」互動學習挑戰！
         </h2>
         <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
           每次遊玩都會重新隨機抽題與洗牌，並加入多樣化的中英文人名，幫助學生真正理解發音、詞彙、拼音與句型結構，不靠死記硬背過關。
@@ -281,16 +283,16 @@ html[data-role=student] #teacherAreaBtn,html[data-role=student] #shareLinkModal{
         </div>
       </div>
 
-      <!-- Score & Progress Bar -->
+      <!-- Accuracy & Progress Bar -->
       <div class="bg-white rounded-2xl p-4 shadow-xs border border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div class="flex items-center gap-4 w-full sm:w-auto justify-around sm:justify-start">
           <div class="flex items-center gap-2">
             <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center">
-              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-check"></i>
             </div>
             <div>
-              <div class="text-[11px] text-slate-500">目前得分</div>
-              <div id="scoreDisplay" class="text-lg font-bold text-slate-900 font-inter">0</div>
+              <div class="text-[11px] text-slate-500">首次答對／已完成 · 正確率</div>
+              <div id="accuracyDisplay" class="text-lg font-bold text-slate-900 font-inter">0</div>
             </div>
           </div>
           <div class="h-8 w-px bg-slate-200"></div>
@@ -325,7 +327,7 @@ html[data-role=student] #teacherAreaBtn,html[data-role=student] #shareLinkModal{
             <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 text-sky-800">
               關卡 1：聽音選生詞 (Listen & Choose)
             </span>
-            <p class="text-sm text-slate-600">請仔細聆聽發音，選出你聽到的第一課生詞或短語：</p>
+            <p class="text-sm text-slate-600">請仔細聆聽發音，選出你聽到的<span data-course="label"></span>生詞或短語：</p>
             <div class="flex items-center justify-center gap-3 pt-1">
               <button type="button" onclick="playStage1Audio()"
                 class="px-6 py-3.5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-base shadow-md transition-all flex items-center gap-2.5">
@@ -482,8 +484,8 @@ html[data-role=student] #teacherAreaBtn,html[data-role=student] #shareLinkModal{
           </div>
         </div>
         <div class="text-left sm:text-right bg-amber-50 px-4 py-3 rounded-2xl border border-amber-200">
-          <div class="text-xs text-amber-800 font-semibold">本局總分</div>
-          <div id="summaryScore" class="text-3xl font-extrabold text-amber-900 font-inter">0</div>
+          <div class="text-xs text-amber-800 font-semibold">首次答對／總題數 · 正確率</div>
+          <div id="summaryAccuracy" class="text-3xl font-extrabold text-amber-900 font-inter">0</div>
         </div>
       </div>
 
@@ -495,26 +497,26 @@ html[data-role=student] #teacherAreaBtn,html[data-role=student] #shareLinkModal{
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div class="p-3.5 rounded-2xl bg-sky-50 border border-sky-200">
           <div class="text-xs text-sky-700">聽音選生詞</div>
-          <div id="sumS1" class="text-2xl font-bold text-sky-900 font-inter">0/5</div>
+          <div id="sumS1" class="text-lg font-bold text-sky-900 font-inter">0/5</div>
         </div>
         <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200">
           <div class="text-xs text-emerald-700">句子挖空</div>
-          <div id="sumS2" class="text-2xl font-bold text-emerald-900 font-inter">0/5</div>
+          <div id="sumS2" class="text-lg font-bold text-emerald-900 font-inter">0/5</div>
         </div>
         <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200">
           <div class="text-xs text-amber-800">拼音選字</div>
-          <div id="sumS3" class="text-2xl font-bold text-amber-900 font-inter">0/4</div>
+          <div id="sumS3" class="text-lg font-bold text-amber-900 font-inter">0/4</div>
         </div>
         <div class="p-3.5 rounded-2xl bg-indigo-50 border border-indigo-200">
           <div class="text-xs text-indigo-700">句子重組</div>
-          <div id="sumS4" class="text-2xl font-bold text-indigo-900 font-inter">0/4</div>
+          <div id="sumS4" class="text-lg font-bold text-indigo-900 font-inter">0/4</div>
         </div>
       </div>
 
       <!-- Mistakes Review -->
       <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80">
         <h3 class="text-sm font-bold text-slate-800 mb-2">
-          <i class="fa-solid fa-stethoscope text-rose-500 mr-1.5"></i>本次需加強項目（首次作答未一次答對）
+          <i class="fa-solid fa-stethoscope text-rose-500 mr-1.5"></i>本次需加強項目（首次答錯）
         </h3>
         <div id="summaryMistakesList" class="flex flex-wrap gap-2 text-xs"></div>
       </div>
@@ -545,7 +547,7 @@ html[data-role=student] #teacherAreaBtn,html[data-role=student] #shareLinkModal{
     <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
       <div class="px-5 py-4 bg-gradient-to-r from-brand-700 to-teal-600 text-white flex items-center justify-between">
         <div>
-          <h2 class="text-lg font-bold">第一課「您好」生詞與語法總表</h2>
+          <h2 class="text-lg font-bold"><span data-course="label"></span>「<span data-course="title"></span>」生詞與語法總表</h2>
           <p class="text-xs text-brand-100">依據課本生詞、短語、專有名詞、補充生詞與語法 1–3 整理</p>
         </div>
         <button type="button" onclick="closeCheatSheetModal()" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center">
@@ -554,11 +556,11 @@ html[data-role=student] #teacherAreaBtn,html[data-role=student] #shareLinkModal{
       </div>
       <div class="p-5 overflow-y-auto space-y-5 flex-1">
         <div>
-          <h3 class="text-sm font-bold text-slate-700 mb-2.5">一、第一課詞彙（點擊喇叭可聽發音）</h3>
+          <h3 class="text-sm font-bold text-slate-700 mb-2.5">一、<span data-course="label"></span>詞彙（點擊喇叭可聽發音）</h3>
           <div id="cheatVocabGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5"></div>
         </div>
         <div>
-          <h3 class="text-sm font-bold text-slate-700 mb-2.5">二、第一課核心語法</h3>
+          <h3 class="text-sm font-bold text-slate-700 mb-2.5">二、<span data-course="label"></span>核心語法</h3>
           <div id="cheatGrammarList" class="space-y-3"></div>
         </div>
       </div>
@@ -576,7 +578,7 @@ html[data-role=student] #teacherAreaBtn,html[data-role=student] #shareLinkModal{
       <div class="px-5 py-4 bg-gradient-to-r from-emerald-700 to-teal-600 text-white flex items-center justify-between">
         <div>
           <h2 class="text-lg font-bold flex items-center gap-2">
-            <i class="fa-solid fa-chalkboard-user"></i> Google Classroom 派發＋試算表自動收分
+            <i class="fa-solid fa-chalkboard-user"></i> Google Classroom 派發＋試算表自動收件
           </h2>
           <p class="text-xs text-emerald-100">在 Classroom 派發專屬連結，學生作答後成績自動寫入您的 Google 試算表</p>
         </div>
@@ -587,8 +589,8 @@ html[data-role=student] #teacherAreaBtn,html[data-role=student] #shareLinkModal{
 
       <div class="p-5 sm:p-6 space-y-4 overflow-y-auto">
         <div class="text-sm bg-emerald-50 rounded-xl p-3 space-y-2">
-          <strong>① 首次設定（每位老師只需做一次）</strong>
-          <p>建立主辦者提供的 Google 試算表範本副本，重新整理後點選「來學華語 → 首次設定／重新綁定本試算表」，完成授權。</p>
+          <strong>① 首次設定或從計分版升級</strong>
+          <p>建立主辦者提供的 Google 試算表範本副本，重新整理後點選「來學華語 → 首次設定／升級 V3」，完成授權。既有試算表請先更新 Apps Script，再執行同一選單並更新部署。</p>
           <p>進入擴充功能 → Apps Script → 部署 → 新增部署 → 網頁應用程式；執行身分選「我」，存取權選「任何人」，複製以 /exec 結尾的網址。</p>
           <p id="templateUnavailable">若尚未取得範本，請向教材提供者索取。無須修改程式碼。</p>
           <a id="templateCopyLink" class="hidden block font-bold text-emerald-800 underline" target="_blank" rel="noopener noreferrer">建立我的 Google 試算表副本</a>
@@ -623,24 +625,18 @@ html[data-role=student] #teacherAreaBtn,html[data-role=student] #shareLinkModal{
   </div>
 
   <script>
-    /**
-     * =========================================================================
-     * 1. LESSON 1 DATA & DIVERSE NAMES POOL
-     * =========================================================================
-     */
-    const CURRENT_LESSON = new URLSearchParams(location.search).get('lesson')==='2'?2:1;
-    const LESSON2_VOCAB=[{"id": "l2v0", "zh": "有", "pinyin": "yǒu", "en": "to have", "cat": "生詞"}, {"id": "l2v1", "zh": "兩", "pinyin": "liǎng", "en": "two (quantity)", "cat": "生詞"}, {"id": "l2v2", "zh": "個", "pinyin": "ge", "en": "measure word", "cat": "生詞"}, {"id": "l2v3", "zh": "弟弟", "pinyin": "dìdi", "en": "younger brother", "cat": "生詞"}, {"id": "l2v4", "zh": "你", "pinyin": "nǐ", "en": "you", "cat": "生詞"}, {"id": "l2v5", "zh": "妳", "pinyin": "nǐ", "en": "you (female)", "cat": "生詞"}, {"id": "l2v6", "zh": "嗎", "pinyin": "ma", "en": "question particle", "cat": "生詞"}, {"id": "l2v7", "zh": "一", "pinyin": "yī / yí / yì", "en": "one", "cat": "生詞"}, {"id": "l2v8", "zh": "姊姊", "pinyin": "jiějie", "en": "older sister", "cat": "生詞"}, {"id": "l2v9", "zh": "姐姐", "pinyin": "jiějie", "en": "older sister (variant)", "cat": "生詞"}, {"id": "l2v10", "zh": "也", "pinyin": "yě", "en": "also", "cat": "生詞"}, {"id": "l2v11", "zh": "哥哥", "pinyin": "gēge", "en": "older brother", "cat": "生詞"}, {"id": "l2v12", "zh": "沒", "pinyin": "méi", "en": "not", "cat": "生詞"}, {"id": "l2v13", "zh": "只", "pinyin": "zhǐ", "en": "only", "cat": "生詞"}, {"id": "l2v14", "zh": "兄弟姊妹", "pinyin": "xiōngdì jiěmèi", "en": "siblings", "cat": "短語"}, {"id": "l2v15", "zh": "妹妹", "pinyin": "mèimei", "en": "younger sister", "cat": "補充生詞"}];
-    const LESSON2_GRAMMAR=[{"title": "語法 1：有／沒有", "rule": "「沒」放在「有」之前，表示沒有。", "sample": "我沒有弟弟。"}, {"title": "語法 2：嗎", "rule": "陳述句句尾加「嗎」，變成是非問句。", "sample": "你有哥哥嗎？"}, {"title": "語法 3：個", "rule": "數字＋量詞「個」＋名詞；表示兩個人時用「兩」。", "sample": "我有兩個弟弟。"}, {"title": "語法 4：也", "rule": "「也」放在主語後、動詞前，表示相同情況。", "sample": "我也有一個姊姊。"}, {"title": "對話補充：只", "rule": "「只」表示 only，放在動詞前。", "sample": "我只有一個姊姊。"}];
-    const LESSON2_CLOZE=[{"grammar": "有／沒有", "before": "我", "after": "哥哥。", "answer": "有", "distractors": ["嗎", "個", "兩"], "en": "I have an older brother.", "explanation": "主語＋有＋名詞。"}, {"grammar": "有／沒有", "before": "我", "after": "有弟弟。", "answer": "沒", "distractors": ["個", "嗎", "兩"], "en": "I do not have any younger brothers.", "explanation": "「沒」放在「有」前。"}, {"grammar": "有／沒有", "before": "Gloria ", "after": "哥哥。", "answer": "沒有", "distractors": ["個", "嗎", "兩"], "en": "Gloria has no older brothers.", "explanation": "否定「有」使用「沒有」。"}, {"grammar": "嗎", "before": "你有妹妹", "after": "？", "answer": "嗎", "distractors": ["個", "兩", "沒"], "en": "Do you have a younger sister?", "explanation": "是非問句句末加「嗎」。"}, {"grammar": "嗎", "before": "你是美國人", "after": "？", "answer": "嗎", "distractors": ["有", "個", "也"], "en": "Are you American?", "explanation": "陳述句＋嗎？"}, {"grammar": "嗎", "before": "你有兄弟姊妹", "after": "？", "answer": "嗎", "distractors": ["兩", "個", "有"], "en": "Do you have siblings?", "explanation": "「嗎」放在句尾。"}, {"grammar": "個", "before": "我有兩", "after": "弟弟。", "answer": "個", "distractors": ["有", "嗎", "沒"], "en": "I have two younger brothers.", "explanation": "兩＋個＋弟弟。"}, {"grammar": "個", "before": "我有", "after": "個妹妹。", "answer": "一", "distractors": ["嗎", "沒", "也"], "en": "I have one younger sister.", "explanation": "一個表示 one。"}, {"grammar": "個", "before": "我有", "after": "個哥哥。", "answer": "兩", "distractors": ["有", "也", "嗎"], "en": "I have two older brothers.", "explanation": "表示數量 two 時用「兩」。"}, {"grammar": "也", "before": "他有姊姊，我", "after": "有姊姊。", "answer": "也", "distractors": ["個", "嗎", "兩"], "en": "He has an older sister, and I also have one.", "explanation": "「也」放在動詞「有」前。"}, {"grammar": "也", "before": "我是臺灣人，他", "after": "是臺灣人。", "answer": "也", "distractors": ["個", "兩", "嗎"], "en": "I am Taiwanese. He is Taiwanese too.", "explanation": "「也」放在「是」前。"}, {"grammar": "也", "before": "我沒有哥哥，", "after": "沒有弟弟。", "answer": "也", "distractors": ["個", "兩", "嗎"], "en": "I have neither older nor younger brothers.", "explanation": "「也」放在「沒有」前。"}, {"grammar": "只", "before": "我", "after": "有一個姊姊。", "answer": "只", "distractors": ["嗎", "個", "兩"], "en": "I only have one older sister.", "explanation": "「只」表示 only。"}];
-    const LESSON2_SENTENCES=[{"grammar": "有／沒有", "context": "介紹家人", "english": "I have a older brother.", "explanation": "主語＋有＋名詞。", "tiles": [{"text": "我", "pinyin": "wǒ", "en": "I"}, {"text": "有", "pinyin": "yǒu", "en": "have"}, {"text": "哥哥。", "pinyin": "gēge。", "en": "older brother"}]}, {"grammar": "嗎", "context": "詢問對方的家人", "english": "Do you have a older brother?", "explanation": "主語＋有＋名詞＋嗎？", "tiles": [{"text": "你", "pinyin": "nǐ", "en": "you"}, {"text": "有", "pinyin": "yǒu", "en": "have"}, {"text": "哥哥", "pinyin": "gēge", "en": "older brother"}, {"text": "嗎？", "pinyin": "ma?", "en": "question particle"}]}, {"grammar": "個", "context": "說明家人的數量", "english": "I have two older brothers.", "explanation": "主語＋有＋兩＋個＋名詞。", "tiles": [{"text": "我", "pinyin": "wǒ", "en": "I"}, {"text": "有", "pinyin": "yǒu", "en": "have"}, {"text": "兩", "pinyin": "liǎng", "en": "two"}, {"text": "個", "pinyin": "ge", "en": "measure word"}, {"text": "哥哥。", "pinyin": "gēge。", "en": "older brother"}]}, {"grammar": "有／沒有", "context": "介紹家人", "english": "I have a younger brother.", "explanation": "主語＋有＋名詞。", "tiles": [{"text": "我", "pinyin": "wǒ", "en": "I"}, {"text": "有", "pinyin": "yǒu", "en": "have"}, {"text": "弟弟。", "pinyin": "dìdi。", "en": "younger brother"}]}, {"grammar": "嗎", "context": "詢問對方的家人", "english": "Do you have a younger brother?", "explanation": "主語＋有＋名詞＋嗎？", "tiles": [{"text": "你", "pinyin": "nǐ", "en": "you"}, {"text": "有", "pinyin": "yǒu", "en": "have"}, {"text": "弟弟", "pinyin": "dìdi", "en": "younger brother"}, {"text": "嗎？", "pinyin": "ma?", "en": "question particle"}]}, {"grammar": "個", "context": "說明家人的數量", "english": "I have two younger brothers.", "explanation": "主語＋有＋兩＋個＋名詞。", "tiles": [{"text": "我", "pinyin": "wǒ", "en": "I"}, {"text": "有", "pinyin": "yǒu", "en": "have"}, {"text": "兩", "pinyin": "liǎng", "en": "two"}, {"text": "個", "pinyin": "ge", "en": "measure word"}, {"text": "弟弟。", "pinyin": "dìdi。", "en": "younger brother"}]}, {"grammar": "有／沒有", "context": "介紹家人", "english": "I have a younger sister.", "explanation": "主語＋有＋名詞。", "tiles": [{"text": "我", "pinyin": "wǒ", "en": "I"}, {"text": "有", "pinyin": "yǒu", "en": "have"}, {"text": "妹妹。", "pinyin": "mèimei。", "en": "younger sister"}]}, {"grammar": "嗎", "context": "詢問對方的家人", "english": "Do you have a younger sister?", "explanation": "主語＋有＋名詞＋嗎？", "tiles": [{"text": "你", "pinyin": "nǐ", "en": "you"}, {"text": "有", "pinyin": "yǒu", "en": "have"}, {"text": "妹妹", "pinyin": "mèimei", "en": "younger sister"}, {"text": "嗎？", "pinyin": "ma?", "en": "question particle"}]}, {"grammar": "個", "context": "說明家人的數量", "english": "I have two younger sisters.", "explanation": "主語＋有＋兩＋個＋名詞。", "tiles": [{"text": "我", "pinyin": "wǒ", "en": "I"}, {"text": "有", "pinyin": "yǒu", "en": "have"}, {"text": "兩", "pinyin": "liǎng", "en": "two"}, {"text": "個", "pinyin": "ge", "en": "measure word"}, {"text": "妹妹。", "pinyin": "mèimei。", "en": "younger sister"}]}, {"grammar": "有／沒有", "context": "介紹家人", "english": "I have a older sister.", "explanation": "主語＋有＋名詞。", "tiles": [{"text": "我", "pinyin": "wǒ", "en": "I"}, {"text": "有", "pinyin": "yǒu", "en": "have"}, {"text": "姊姊。", "pinyin": "jiějie。", "en": "older sister"}]}, {"grammar": "嗎", "context": "詢問對方的家人", "english": "Do you have a older sister?", "explanation": "主語＋有＋名詞＋嗎？", "tiles": [{"text": "你", "pinyin": "nǐ", "en": "you"}, {"text": "有", "pinyin": "yǒu", "en": "have"}, {"text": "姊姊", "pinyin": "jiějie", "en": "older sister"}, {"text": "嗎？", "pinyin": "ma?", "en": "question particle"}]}, {"grammar": "個", "context": "說明家人的數量", "english": "I have two older sisters.", "explanation": "主語＋有＋兩＋個＋名詞。", "tiles": [{"text": "我", "pinyin": "wǒ", "en": "I"}, {"text": "有", "pinyin": "yǒu", "en": "have"}, {"text": "兩", "pinyin": "liǎng", "en": "two"}, {"text": "個", "pinyin": "ge", "en": "measure word"}, {"text": "姊姊。", "pinyin": "jiějie。", "en": "older sister"}]}, {"grammar": "有／沒有", "context": "說明沒有弟弟", "english": "I do not have any younger brothers.", "explanation": "主語＋沒有＋名詞。", "tiles": [{"text": "我", "pinyin": "wǒ", "en": "I"}, {"text": "沒有", "pinyin": "méi yǒu", "en": "do not have"}, {"text": "弟弟。", "pinyin": "dìdi。", "en": "younger brother"}]}, {"grammar": "也", "context": "說明相同的情況", "english": "I also have one older sister.", "explanation": "主語＋也＋有＋數字＋個＋名詞。", "tiles": [{"text": "我", "pinyin": "wǒ", "en": "I"}, {"text": "也", "pinyin": "yě", "en": "also"}, {"text": "有", "pinyin": "yǒu", "en": "have"}, {"text": "一", "pinyin": "yí", "en": "one"}, {"text": "個", "pinyin": "ge", "en": "measure word"}, {"text": "姊姊。", "pinyin": "jiějie。", "en": "older sister"}]}, {"grammar": "只", "context": "說明只有一位姊姊", "english": "I only have one older sister.", "explanation": "主語＋只＋有＋數字＋個＋名詞。", "tiles": [{"text": "我", "pinyin": "wǒ", "en": "I"}, {"text": "只", "pinyin": "zhǐ", "en": "only"}, {"text": "有", "pinyin": "yǒu", "en": "have"}, {"text": "一", "pinyin": "yí", "en": "one"}, {"text": "個", "pinyin": "ge", "en": "measure word"}, {"text": "姊姊。", "pinyin": "jiějie。", "en": "older sister"}]}, {"grammar": "嗎", "context": "詢問是否有兄弟姊妹", "english": "Do you have siblings?", "explanation": "主語＋有＋兄弟姊妹＋嗎？", "tiles": [{"text": "你", "pinyin": "nǐ", "en": "you"}, {"text": "有", "pinyin": "yǒu", "en": "have"}, {"text": "兄弟姊妹", "pinyin": "xiōngdì jiěmèi", "en": "siblings"}, {"text": "嗎？", "pinyin": "ma?", "en": "question particle"}]}];
+
+    // 第一冊教材。每課提供詞彙、語法及回傳 {cloze, sentences} 的出題函式。
     const STAGE_COUNTS = [5, 5, 4, 4];
 
     const DIVERSE_SURNAMES_ZH = ['林', '陳', '黃', '張', '李', '吳', '劉', '蔡', '楊', '許'];
     const DIVERSE_GIVEN_ZH = ['雅婷', '柏翰', '子涵', '宇軒', '佳穎', '冠宇', '詩涵', '承翰', '怡君', '宥廷'];
     const DIVERSE_NAMES_EN = ['Sophia', 'Lucas', 'Chloe', 'Ethan', 'Hannah', 'Noah', 'Mia', 'Liam'];
-
-    const VOCAB_DATA = CURRENT_LESSON===2 ? LESSON2_VOCAB : [
-      { id: 'v1', zh: '您', pinyin: 'nín', en: 'you (polite)', cat: '生詞' },
+    const EXTRA_PINYIN = {'沒有':'méi yǒu','什麼名字':'shénme míngzi','有':'yǒu','沒':'méi','個':'ge','嗎':'ma','一':'yī','兩':'liǎng','也':'yě','只':'zhǐ','我':'wǒ','他':'tā','她':'tā','你':'nǐ','妳':'nǐ','姓':'xìng','叫':'jiào','是':'shì','您':'nín','什麼':'shénme','貴姓':'guìxìng','您呢':'nín ne','哪國人':'nǎ guó rén','美國人':'Měiguó rén','臺灣人':'Táiwān rén','請問':'qǐngwèn','林':'Lín','陳':'Chén','黃':'Huáng','張':'Zhāng','李':'Lǐ','吳':'Wú','劉':'Liú','蔡':'Cài','楊':'Yáng','許':'Xǔ','雅婷':'Yǎtíng','柏翰':'Bǎihàn','子涵':'Zǐhán','宇軒':'Yǔxuān','佳穎':'Jiāyǐng','冠宇':'Guànyǔ','詩涵':'Shīhán','承翰':'Chénghàn','怡君':'Yíjūn','宥廷':'Yòutíng'};
+    const LESSONS = {
+      1: {
+        title: '您好', english: 'Hello!', exclude: [],
+        vocabulary: [      { id: 'v1', zh: '您', pinyin: 'nín', en: 'you (polite)', cat: '生詞' },
       { id: 'v2', zh: '好', pinyin: 'hǎo', en: 'good, well', cat: '生詞' },
       { id: 'v3', zh: '我', pinyin: 'wǒ', en: 'I, me', cat: '生詞' },
       { id: 'v4', zh: '姓', pinyin: 'xìng', en: 'to be surnamed', cat: '生詞' },
@@ -661,10 +657,8 @@ html[data-role=student] #teacherAreaBtn,html[data-role=student] #shareLinkModal{
       { id: 'v19', zh: '他', pinyin: 'tā', en: 'he, him', cat: '補充生詞' },
       { id: 'v20', zh: '她', pinyin: 'tā', en: 'she, her', cat: '補充生詞' },
       { id: 'v21', zh: '呢', pinyin: 'ne', en: 'question particle (and you?)', cat: '補充生詞' }
-    ];
-
-    const GRAMMAR_NOTES = CURRENT_LESSON===2 ? LESSON2_GRAMMAR : [
-      {
+    ],
+        grammar: [      {
         title: '語法 1：S + 姓 + 姓氏 / S + 叫 + 名字',
         rule: '「姓」後面接姓氏（如：姓林、姓王）；「叫」後面接名字或全名。',
         sample: '我姓林，叫雅婷。'
@@ -679,232 +673,195 @@ html[data-role=student] #teacherAreaBtn,html[data-role=student] #shareLinkModal{
         rule: '「請問」放句首表禮貌；「您呢？」用來把相同的問題問回給對方。',
         sample: '請問您貴姓？請問您叫什麼名字？請問您是哪國人？您呢？'
       }
-    ];
-
-    /**
-     * =========================================================================
-     * 2. APPLICATION STATE & UTILITIES
-     * =========================================================================
-     */
-    const state = {
-      studentName: '',
-      showHints: true,
-      stageIdx: 0,
-      qIndex: 0,
-      score: 0,
-      totalAnswered: 0,
-      firstTryCorrect: [0, 0, 0, 0],
-      mistakes: [],
-      missedQuestionItems: [],
-      isReviewMode: false,
-      reviewQuestions: [],
-      reviewCurrentIdx: 0,
-      reviewAgainItems: [],
-      currentAttemptWrong: false,
-      isQuestionLocked: false,
-      s1Questions: [],
-      s2Questions: [],
-      s3Questions: [],
-      s4Questions: [],
-      s4Bank: [],
-      s4Answer: [],
-      draggedItem: null,
-      dropTargetIndex: null,
-      touchDragState: null
+    ],
+        questions: () => ({cloze: greetingCloze(), sentences: greetingSentences()})
+      },
+      2: {
+        title: '我有兩個弟弟', english: 'I Have Two Younger Brothers', exclude: ['妳','姐姐'],
+        vocabulary: [
+  {
+    "id": "l2v0",
+    "zh": "有",
+    "pinyin": "yǒu",
+    "en": "to have",
+    "cat": "生詞"
+  },
+  {
+    "id": "l2v1",
+    "zh": "兩",
+    "pinyin": "liǎng",
+    "en": "two (quantity)",
+    "cat": "生詞"
+  },
+  {
+    "id": "l2v2",
+    "zh": "個",
+    "pinyin": "ge",
+    "en": "measure word",
+    "cat": "生詞"
+  },
+  {
+    "id": "l2v3",
+    "zh": "弟弟",
+    "pinyin": "dìdi",
+    "en": "younger brother",
+    "cat": "生詞"
+  },
+  {
+    "id": "l2v4",
+    "zh": "你",
+    "pinyin": "nǐ",
+    "en": "you",
+    "cat": "生詞"
+  },
+  {
+    "id": "l2v5",
+    "zh": "妳",
+    "pinyin": "nǐ",
+    "en": "you (female)",
+    "cat": "生詞"
+  },
+  {
+    "id": "l2v6",
+    "zh": "嗎",
+    "pinyin": "ma",
+    "en": "question particle",
+    "cat": "生詞"
+  },
+  {
+    "id": "l2v7",
+    "zh": "一",
+    "pinyin": "yī / yí / yì",
+    "en": "one",
+    "cat": "生詞"
+  },
+  {
+    "id": "l2v8",
+    "zh": "姊姊",
+    "pinyin": "jiějie",
+    "en": "older sister",
+    "cat": "生詞"
+  },
+  {
+    "id": "l2v9",
+    "zh": "姐姐",
+    "pinyin": "jiějie",
+    "en": "older sister (variant)",
+    "cat": "生詞"
+  },
+  {
+    "id": "l2v10",
+    "zh": "也",
+    "pinyin": "yě",
+    "en": "also",
+    "cat": "生詞"
+  },
+  {
+    "id": "l2v11",
+    "zh": "哥哥",
+    "pinyin": "gēge",
+    "en": "older brother",
+    "cat": "生詞"
+  },
+  {
+    "id": "l2v12",
+    "zh": "沒",
+    "pinyin": "méi",
+    "en": "not",
+    "cat": "生詞"
+  },
+  {
+    "id": "l2v13",
+    "zh": "只",
+    "pinyin": "zhǐ",
+    "en": "only",
+    "cat": "生詞"
+  },
+  {
+    "id": "l2v14",
+    "zh": "兄弟姊妹",
+    "pinyin": "xiōngdì jiěmèi",
+    "en": "siblings",
+    "cat": "短語"
+  },
+  {
+    "id": "l2v15",
+    "zh": "妹妹",
+    "pinyin": "mèimei",
+    "en": "younger sister",
+    "cat": "補充生詞"
+  }
+],
+        grammar: [
+  {
+    "title": "語法 1：有／沒有",
+    "rule": "「沒」放在「有」之前，表示沒有。",
+    "sample": "我沒有弟弟。"
+  },
+  {
+    "title": "語法 2：嗎",
+    "rule": "陳述句句尾加「嗎」，變成是非問句。",
+    "sample": "你有哥哥嗎？"
+  },
+  {
+    "title": "語法 3：個",
+    "rule": "數字＋量詞「個」＋名詞；表示兩個人時用「兩」。",
+    "sample": "我有兩個弟弟。"
+  },
+  {
+    "title": "語法 4：也",
+    "rule": "「也」放在主語後、動詞前，表示相同情況。",
+    "sample": "我也有一個姊姊。"
+  },
+  {
+    "title": "對話補充：只",
+    "rule": "「只」表示 only，放在動詞前。",
+    "sample": "我只有一個姊姊。"
+  }
+],
+        questions: familyPool
+      }
     };
 
-    function shuffle(arr) {
-      const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
+    function familyPool() {
+      const nouns=[['哥哥','gēge','older brother'],['弟弟','dìdi','younger brother'],['姊姊','jiějie','older sister'],['妹妹','mèimei','younger sister']];
+      const people=[['我','wǒ','I','have','do'],['他','tā','He','has','does'],['她','tā','She','has','does'],['明文','Míngwén','Mingwen','has','does'],['Gloria','Gloria','Gloria','has','does']];
+      const cloze=[], sentences=[];
+      const add=(grammar,before,after,answer,distractors,en,explanation)=>cloze.push({grammar,before,after,answer,distractors,en,explanation});
+      const tile=(text,pinyin,en)=>({text,pinyin,en});
+      const sent=(grammar,english,explanation,tiles)=>sentences.push({grammar,context:'家庭成員與數量',english,explanation,tiles});
+      for(const [n,np,ne] of nouns) {
+        const a=/^[aeiou]/.test(ne)?'an':'a';
+        for(const [p,pp,pe,have,doo] of people) {
+          const subj=tile(p,pp,pe), obj=tile(n+'。',np+'.',ne), verb=tile('有','yǒu','have');
+          const pos=`${pe} ${have} ${a} ${ne}.`, neg=`${pe} ${doo} not have any ${ne}s.`;
+          add('有／沒有',p,n+'。','有',['沒有','個','嗎'],pos,'主語＋有＋名詞。');
+          add('有／沒有',p,n+'。','沒有',['有','個','嗎'],neg,'否定「有」用「沒有」。');
+          sent('有／沒有',pos,'主語＋有＋名詞。',[subj,verb,obj]);
+          sent('有／沒有',neg,'主語＋沒有＋名詞。',[subj,tile('沒有','méi yǒu','do not have'),obj]);
+          for(const [num,py,eng] of [['一','yí','one'],['兩','liǎng','two']]) {
+            const qty=`${eng} ${ne}${num==='兩'?'s':''}`, e=`${pe} ${have} ${qty}.`;
+            const nt=tile(num,py,eng), mt=tile('個','ge','measure word');
+            add('個',p+'有'+num,n+'。','個',['有','嗎','沒'],e,'數字＋個＋名詞。');
+            add('個',p+'有','個'+n+'。',num,[num==='一'?'兩':'一','也','沒'],e,'依語意選擇數量。');
+            sent('個',e,'主語＋有＋數字＋個＋名詞。',[subj,verb,nt,mt,obj]);
+            for(const [adv,ap,ae] of [['也','yě','also'],['只','zhǐ','only']]) {
+              const text=`${pe} ${ae} ${have} ${qty}.`;
+              add(adv,p,'有'+num+'個'+n+'。',adv,[adv==='也'?'只':'也','嗎','個'],text,`「${adv}」放在動詞前。`);
+              sent(adv,text,`主語＋${adv}＋有＋數字＋個＋名詞。`,[subj,tile(adv,ap,ae),verb,nt,mt,obj]);
+            }
+          }
+        }
+        for(const [p,pp] of [['你','nǐ'],['妳','nǐ']]) {
+          const e=`Do you have ${a} ${ne}?`;
+          add('嗎',p+'有'+n,'？','嗎',['個','也','沒'],e,'陳述句＋嗎？');
+          sent('嗎',e,'主語＋有＋名詞＋嗎？',[tile(p,pp,'you'),tile('有','yǒu','have'),tile(n,np,ne),tile('嗎？','ma?','question particle')]);
+        }
       }
-      return copy;
+      // In hint-off mode, semantic alternatives must not compete without a cue.
+      return {cloze,sentences};
     }
-
-    function speakMandarin(text) {
-      if (!('speechSynthesis' in window) || !text) return;
-      try {
-        window.speechSynthesis.cancel();
-        const utterance = new SpeechSynthesisUtterance(text);
-        utterance.lang = 'zh-TW';
-        utterance.rate = 0.92;
-        const voices = window.speechSynthesis.getVoices();
-        const twVoice = voices.find(v => v.lang === 'zh-TW' || v.lang.includes('zh-TW')) ||
-                        voices.find(v => v.lang.startsWith('zh'));
-        if (twVoice) utterance.voice = twVoice;
-        window.speechSynthesis.speak(utterance);
-      } catch (err) {
-        console.warn('Speech synthesis error:', err);
-      }
-    }
-
-    /**
-     * =========================================================================
-     * 3. GOOGLE SHEETS SYNC & CLASSROOM LINK GENERATOR (雲端自動收分與派發連結)
-     * =========================================================================
-     */
-    // 教材提供者可選填一次：公開可檢視的空白 Google 試算表範本 /copy 網址。老師不須改此處。
-    const TEMPLATE_COPY_URL = '';
-    const BOOK_ID=1, LESSON_ID=CURRENT_LESSON; // 每課教材的固定識別，第二至十課完成後再配置
-    const CLASS_LIST_KEY='mandarin_v3_classes';
-    const TEACHER_SETTINGS_KEY = 'mandarin_l1_teacher_B_settings';
-    function normalizeScriptUrl(raw) {
-      try {
-        const u=new URL(String(raw||'').trim());
-        if(u.protocol!=='https:' || u.hostname!=='script.google.com' || u.port || u.username || u.password)return '';
-        const m=u.pathname.match(/^\/macros\/s\/([A-Za-z0-9_-]+)\/exec\/?$/);
-        return m?'https://script.google.com/macros/s/'+m[1]+'/exec':'';
-      } catch(e){return '';}
-    }
-    const validScriptUrl = u => !!normalizeScriptUrl(u);
-    function readClassLink() {
-      const p = new URLSearchParams(location.search);
-      const api = normalizeScriptUrl(p.get('api')), teacherName = (p.get('teacher') || '').trim(), className = (p.get('class') || '').trim();
-      return (!p.has('book')||p.get('book')==='1') && (!p.has('lesson')||p.get('lesson')===String(LESSON_ID)) && validScriptUrl(api) && teacherName && className && teacherName.length<=60 && className.length<=60 ? {api,teacherName,className}:null;
-    }
-    // Only the actual student link controls the destination. Never use teacher localStorage for submission.
-    const ACTIVE_CLASS = readClassLink();
-    const roleParams = new URLSearchParams(location.search);
-    const IS_STUDENT_VIEW = roleParams.get('mode') === 'student' || ['api','teacher','class'].some(key => roleParams.has(key));
-    let currentRecord = null, cloudBusy = false, testRecord = null;
-    function newReceipt() { return Array.from(crypto.getRandomValues(new Uint8Array(16)), b=>b.toString(16).padStart(2,'0')).join(''); }
-    function storedClasses(){try{return JSON.parse(localStorage.getItem(CLASS_LIST_KEY)||'[]').filter(x=>x&&typeof x.className==='string'&&typeof x.api==='string');}catch(e){return [];}}
-    function refreshClassChoices(){const el=document.getElementById('savedClassSelect');el.replaceChildren(new Option('選擇已儲存班級／或直接輸入',''));storedClasses().forEach((c,i)=>el.add(new Option(c.className+'｜'+c.teacherName,String(i))));}
-    function saveClassChoice(){const f=teacherFields(), msg=document.getElementById('classStorageStatus');if(!f.api||!f.teacherName||!f.className){msg.textContent='請先填妥教師、班級及部署網址。';return;}try{const list=storedClasses().filter(c=>!(c.api===f.api&&c.className===f.className));list.push(f);localStorage.setItem(CLASS_LIST_KEY,JSON.stringify(list));refreshClassChoices();document.getElementById('savedClassSelect').value=String(list.length-1);msg.textContent='班級已儲存在此瀏覽器。';}catch(e){msg.textContent='無法儲存，仍可手動輸入班級。';}}
-    function chooseSavedClass(){const v=document.getElementById('savedClassSelect').value;if(v==='')return;const f=storedClasses()[Number(v)];if(!f)return;document.getElementById('teacherScriptUrlInput').value=f.api;document.getElementById('teacherNameInput').value=f.teacherName;document.getElementById('classNameInput').value=f.className;updateGeneratedShareLink();}
-    function teacherFields() {
-      return {api:normalizeScriptUrl(document.getElementById('teacherScriptUrlInput').value),teacherName:document.getElementById('teacherNameInput').value.trim(),className:document.getElementById('classNameInput').value.trim()};
-    }
-    function openShareLinkModal() {
-      if (IS_STUDENT_VIEW) return;
-      let saved={}; try { saved=JSON.parse(localStorage.getItem(TEACHER_SETTINGS_KEY)||'{}')||{}; } catch(e) {}
-      const f=ACTIVE_CLASS||saved; refreshClassChoices();
-      document.getElementById('teacherScriptUrlInput').value=f.api||'';
-      document.getElementById('teacherNameInput').value=f.teacherName||'';
-      document.getElementById('classNameInput').value=f.className||'';
-      document.getElementById('shareLinkModal').classList.remove('hidden'); updateGeneratedShareLink();
-    }
-    function closeShareLinkModal() { document.getElementById('shareLinkModal').classList.add('hidden'); }
-    function updateGeneratedShareLink() {
-      if (IS_STUDENT_VIEW) return;
-      const f=teacherFields(), valid=validScriptUrl(f.api)&&f.teacherName&&f.className;
-      const hosted=location.protocol==='https:' || location.protocol==='http:';
-      const u=new URL(location.href); u.search=''; u.hash='';
-      if(valid) { u.searchParams.set('page','lesson'); u.searchParams.set('mode','student'); u.searchParams.set('api',f.api); u.searchParams.set('teacher',f.teacherName); u.searchParams.set('class',f.className); u.searchParams.set('book',String(BOOK_ID)); u.searchParams.set('lesson',String(LESSON_ID)); }
-      document.getElementById('generatedStudentLink').value=valid?u.href:'';
-      document.getElementById('classDestination').textContent=f.className?'收分分類：'+f.className+'｜第 1 冊・第 '+String(LESSON_ID).padStart(2,'0')+' 課（工作表自動建立）':'';
-      document.getElementById('copyStudentBtn').disabled=!valid;
-      document.getElementById('openStudentBtn').disabled=!valid;
-      document.getElementById('teacherTestBtn').disabled=false;
-      const raw=document.getElementById('teacherScriptUrlInput').value.trim();
-      const hint=!raw?'請貼上部署網址（不是試算表網址）。':!f.api?(raw.includes('/dev')?'目前是 /dev 測試網址，請改用正式部署的 /exec 網址。':'網址格式不符：請從管理部署複製完整的 https://script.google.com/macros/s/…/exec 網址。'):!f.teacherName||!f.className?'網址格式正確，請填寫教師與班級名稱。':'網址格式正確，可以測試寫入；尚未確認伺服器收件。';
-      const status=document.getElementById('teacherInputStatus');status.textContent=hint;status.className='text-sm font-semibold '+(valid?'text-emerald-800':'text-red-700');
-      document.getElementById('teacherLinkNotice').textContent=!hosted?'目前是本機檔案：可以複製連結及預覽，僅供本機測試。學生無法從其他裝置開啟此 file:/// 連結；正式派發前請將 HTML 發布至公開 HTTPS 網站，再重新產生連結。':!valid?'請填寫教師、班級及正確的 /exec 網址。':'請使用測試功能確認收件；不要直接分享不含班級參數的首頁。';
-      document.getElementById('teacherTestStatus').textContent='';
-      document.getElementById('copyLinkToast').classList.add('hidden');
-      try { localStorage.setItem(TEACHER_SETTINGS_KEY,JSON.stringify(f)); } catch(e) {}
-    }
-    async function copyGeneratedShareLink() {
-      const o=document.getElementById('generatedStudentLink'); if(!o.value)return;
-      const toast=document.getElementById('copyLinkToast');
-      let copied=false;
-      try { if(navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(o.value); copied=true; } } catch(e) {}
-      if(!copied) {
-        try { o.focus(); o.select(); o.setSelectionRange(0,o.value.length); copied=document.execCommand('copy'); } catch(e) {}
-      }
-      if(copied) {
-        toast.textContent=location.protocol==='file:'?'已複製本機測試連結（僅限本機使用）。':'已複製學生連結！';
-        toast.className='text-xs text-emerald-700';
-      } else {
-        o.focus(); o.select(); o.setSelectionRange(0,o.value.length);
-        toast.textContent='瀏覽器限制自動複製。已選取完整連結，請按 Ctrl+C（Mac：Command+C），手機可長按複製。';
-        toast.className='text-xs text-amber-800';
-      }
-    }
-    function openStudentLink() { const u=document.getElementById('generatedStudentLink').value; if(u)window.open(u,'_blank','noopener,noreferrer'); }
-    async function requestWithTimeout(url,options,ms=15000) {
-      const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),ms);
-      try { const res=await fetch(url,{...options,signal:controller.signal}); return options.mode==='no-cors'?null:await res.json(); } finally { clearTimeout(timer); }
-    }
-    async function confirmReceipt(api,id) {
-      const u=new URL(api); u.searchParams.set('receipt',id); u.searchParams.set('v','3'); u.searchParams.set('nonce',String(Date.now()));
-      try { const result=await requestWithTimeout(u.href,{mode:'cors',credentials:'omit',cache:'no-store'},10000); return result.version==='V3'&&result.status==='received'; } catch(e) { return false; }
-    }
-    async function submitRecord(api,record) {
-      // Prevent the older receiver from silently filing V3 records in the legacy tab.
-      try { const check=await requestWithTimeout(api,{mode:'cors',credentials:'omit',cache:'no-store'},10000); if(check.version==='B1'||(check.version==='V3'&&check.status!=='ready'))return 'rejected'; } catch(e) {}
-      const opts={method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(record),credentials:'omit'};
-      // A CORS failure can occur after the write; retry with the SAME receipt ID, deduplicated on the server.
-      try { const result=await requestWithTimeout(api,{...opts,mode:'cors'}); if(result.version==='V3'&&result.status==='ok')return 'confirmed'; if(result.version==='V3'&&result.status==='error')return 'rejected'; } catch(e) {}
-      if(await confirmReceipt(api,record.id))return 'confirmed';
-      try { await requestWithTimeout(api,{...opts,mode:'no-cors',keepalive:true}); } catch(e) {return 'unknown';}
-      for(let i=0;i<2;i++){ if(i)await new Promise(r=>setTimeout(r,1200)); if(await confirmReceipt(api,record.id))return 'confirmed'; }
-      return 'unknown';
-    }
-    function openReceiverCheck(){const f=teacherFields();if(!f.api){document.getElementById('teacherTestStatus').textContent='請先貼上正確的 /exec 網址。';return;}window.open(f.api,'_blank','noopener,noreferrer');}
-    async function testTeacherConnection() {
-      if (IS_STUDENT_VIEW) return;
-      const f=teacherFields(); if(!validScriptUrl(f.api)||!f.teacherName||!f.className){document.getElementById('teacherTestStatus').textContent=document.getElementById('teacherInputStatus').textContent;return;}
-      const btn=document.getElementById('teacherTestBtn'), msg=document.getElementById('teacherTestStatus');
-      btn.disabled=true; msg.textContent='正在測試寫入，請勿關閉頁面…';
-      const key=JSON.stringify(f);
-      if(!testRecord||testRecord.key!==key) testRecord={key,record:{id:newReceipt(),timestamp:new Date().toISOString(),studentName:'【連線測試】',score:1800,s1:'5/5',s2:'5/5',s3:'4/4',s4:'4/4',mistakes:[],teacherName:f.teacherName,className:f.className,type:'test',book:BOOK_ID,lesson:LESSON_ID}};
-      try {const result=await submitRecord(f.api,testRecord.record); if(JSON.stringify(teacherFields())!==key)return;
-        msg.textContent=result==='confirmed'?'測試成功：伺服器已確認寫入。請查看班級課程工作表的測試列及「教學統計總覽」。':result==='rejected'?'伺服器拒絕寫入：請確認初始化、版本及部署權限。':'無法自動確認收件。請到試算表查找【連線測試】，收件編號 '+testRecord.record.id+'；若沒有該列，請檢查部署及 Apps Script 執行紀錄。';
-      } catch(e){msg.textContent='測試無法完成，請檢查網路與部署。';} finally {btn.disabled=false;}
-    }
-
-    function toggleHints() {
-      state.showHints = !state.showHints;
-      const btn = document.getElementById('toggleHintsBtn');
-      const label = document.getElementById('hintBtnLabel');
-
-      if (state.showHints) {
-        btn.className = 'flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-indigo-50 text-indigo-700 border-indigo-200 hover:bg-indigo-100';
-        label.textContent = '提示：開';
-      } else {
-        btn.className = 'flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200';
-        label.textContent = '提示：關';
-      }
-
-      // 若目前正在遊戲畫面中，立即重新渲染當前題目以套用提示開關
-      const gameScreen = document.getElementById('gameSessionScreen');
-      if (gameScreen && !gameScreen.classList.contains('hidden')) {
-        if (state.stageIdx === 0) renderStage1();
-        else if (state.stageIdx === 1) renderStage2();
-        else if (state.stageIdx === 2) renderStage3Pinyin();
-        else if (state.stageIdx === 3) renderStage4Tiles();
-      }
-    }
-
-    async function sendRecordToGoogleSheet(record) {
-      const badge=document.getElementById('cloudSyncStatusBadge'), retry=document.getElementById('retryCloudBtn');
-      currentRecord=record;
-      if(!ACTIVE_CLASS){badge.textContent='自由練習：未連接教師試算表，可下載成績';retry.classList.add('hidden');return;}
-      cloudBusy=true;retry.classList.add('hidden');badge.textContent='正在傳送及確認收件…';
-      try {
-        const result=await submitRecord(ACTIVE_CLASS.api,record);
-        if(currentRecord!==record)return;
-        badge.textContent=result==='confirmed'?'教師試算表已確認收件':result==='rejected'?'伺服器拒絕寫入，請聯絡老師':'尚未確認收件，請重試或下載備份';
-        badge.className='text-xs font-semibold px-2.5 py-0.5 rounded-full '+(result==='confirmed'?'bg-emerald-100 text-emerald-800':'bg-amber-100 text-amber-800');
-        retry.classList.toggle('hidden',result==='confirmed');
-      } catch(e){if(currentRecord===record){badge.textContent='傳送未確認，請重試或下載備份';retry.classList.remove('hidden');}} finally {if(currentRecord===record)cloudBusy=false;}
-    }
-    function retryCloudRecord(){if(currentRecord&&!cloudBusy)sendRecordToGoogleSheet(currentRecord);}
-    function downloadCurrentRecord(){
-      if(!currentRecord)return;
-      const a=document.createElement('a'), url=URL.createObjectURL(new Blob([JSON.stringify(currentRecord,null,2)],{type:'application/json'}));
-      a.href=url;a.download='mandarin-lesson'+LESSON_ID+'-'+currentRecord.id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
-    }
-
-    /**
-     * =========================================================================
-     * 4. DYNAMIC RANDOM QUESTION BUILDERS (FRESH EVERY PLAY)
-     * =========================================================================
-     */
-    function buildDynamicClozePool() {
-      if(CURRENT_LESSON===2)return LESSON2_CLOZE;
+    function greetingCloze() {
       const [s1, s2] = shuffle(DIVERSE_SURNAMES_ZH);
       const [g1, g2] = shuffle(DIVERSE_GIVEN_ZH);
       const [e1, e2] = shuffle(DIVERSE_NAMES_EN);
@@ -985,8 +942,7 @@ html[data-role=student] #teacherAreaBtn,html[data-role=student] #shareLinkModal{
       ];
     }
 
-    function buildDynamicSentencePool() {
-      if(CURRENT_LESSON===2)return LESSON2_SENTENCES;
+    function greetingSentences() {
       const [s1, s2, s3] = shuffle(DIVERSE_SURNAMES_ZH);
       const [g1, g2, g3] = shuffle(DIVERSE_GIVEN_ZH);
       const [e1, e2] = shuffle(DIVERSE_NAMES_EN);
@@ -1001,7 +957,7 @@ html[data-role=student] #teacherAreaBtn,html[data-role=student] #shareLinkModal{
             { text: '您好！', pinyin: 'nín hǎo!', en: 'Hello!' },
             { text: '我', pinyin: 'wǒ', en: 'I' },
             { text: '姓', pinyin: 'xìng', en: 'surnamed' },
-            { text: `${s1}。`, pinyin: 'xìng', en: s1 }
+            { text: `${s1}。`, pinyin: EXTRA_PINYIN[s1], en: s1 }
           ]
         },
         {
@@ -1012,9 +968,9 @@ html[data-role=student] #teacherAreaBtn,html[data-role=student] #shareLinkModal{
           tiles: [
             { text: '我', pinyin: 'wǒ', en: 'I' },
             { text: '姓', pinyin: 'xìng', en: 'surnamed' },
-            { text: `${s2}，`, pinyin: 'xìng,', en: `${s2},` },
+            { text: `${s2}，`, pinyin: EXTRA_PINYIN[s2], en: `${s2},` },
             { text: '叫', pinyin: 'jiào', en: 'called' },
-            { text: `${g1}。`, pinyin: 'míngzi.', en: g1 }
+            { text: `${g1}。`, pinyin: EXTRA_PINYIN[g1], en: g1 }
           ]
         },
         {
@@ -1034,7 +990,7 @@ html[data-role=student] #teacherAreaBtn,html[data-role=student] #shareLinkModal{
           english: `${e1} is American.`,
           explanation: '主語＋「是」＋「美國人」。',
           tiles: [
-            { text: e1, pinyin: 'míngzi', en: e1 },
+            { text: e1, pinyin: e1, en: e1 },
             { text: '是', pinyin: 'shì', en: 'is' },
             { text: '美國人。', pinyin: 'Měiguó rén.', en: 'American.' }
           ]
@@ -1081,10 +1037,10 @@ html[data-role=student] #teacherAreaBtn,html[data-role=student] #shareLinkModal{
           english: `${g2} is Taiwanese. How about ${e2}?`,
           explanation: '先說明身分，再用「呢？」反問對方。',
           tiles: [
-            { text: g2, pinyin: 'míngzi', en: g2 },
+            { text: g2, pinyin: EXTRA_PINYIN[g2], en: g2 },
             { text: '是', pinyin: 'shì', en: 'is' },
             { text: '臺灣人，', pinyin: 'Táiwān rén,', en: 'Taiwanese,' },
-            { text: `${e2}呢？`, pinyin: 'ne?', en: `and ${e2}?` }
+            { text: `${e2}呢？`, pinyin: `${e2} ne?`, en: `and ${e2}?` }
           ]
         },
         {
@@ -1095,35 +1051,349 @@ html[data-role=student] #teacherAreaBtn,html[data-role=student] #shareLinkModal{
           tiles: [
             { text: '他', pinyin: 'tā', en: 'he' },
             { text: '姓', pinyin: 'xìng', en: 'surnamed' },
-            { text: `${s3}，`, pinyin: 'xìng,', en: `${s3},` },
+            { text: `${s3}，`, pinyin: EXTRA_PINYIN[s3], en: `${s3},` },
             { text: '叫', pinyin: 'jiào', en: 'called' },
-            { text: `${g3}。`, pinyin: 'míngzi.', en: g3 }
+            { text: `${g3}。`, pinyin: EXTRA_PINYIN[g3], en: g3 }
           ]
         }
       ];
     }
+    // 共用選課與課程初始化
+    const numerals = '一二三四五六七八九十';
+    const lessonLabel = id => '第'+numerals[id-1]+'課';
+    const params = new URLSearchParams(location.search);
+    const requested = params.get('lesson') ?? '1';
+    const rootData = document.documentElement.dataset;
+    if (!Object.hasOwn(LESSONS,requested) || (params.has('book') && params.get('book')!=='1')) {
+      rootData.page='courses';
+      document.getElementById('portal-notice').textContent='此課程尚未開放，請重新選課或向老師確認連結。';
+    } else if(rootData.class==='yes') {
+      document.getElementById('portal-notice').textContent='請使用老師指定的班級連結完成正式作業。';
+    }
+    const BOOK_ID=1, LESSON_ID=Object.hasOwn(LESSONS,requested)?Number(requested):1;
+    const lesson=LESSONS[LESSON_ID];
+    const {vocabulary:VOCAB_DATA, grammar:GRAMMAR_NOTES}=lesson;
+    document.getElementById('openCount').textContent='已開放 '+Object.keys(LESSONS).length+' / 10 課';
+    const grid=document.getElementById('courseGrid');
+    for(let id=1; id<=10; id++){
+      const item=LESSONS[id], card=document.createElement(item?'a':'article');
+      card.className=item?'lesson':'lesson pending';
+      if(item){
+        card.id='portal-lesson'+id;
+        card.href='?page=lesson&mode='+rootData.role+'&lesson='+id;
+      } else card.setAttribute('aria-disabled','true');
+      card.innerHTML='<span class="number"></span><h3></h3><p></p>'+(item?'<span class="action">進入課程 →</span>':'');
+      card.querySelector('.number').textContent='LESSON '+String(id).padStart(2,'0')+' · '+lessonLabel(id);
+      card.querySelector('h3').textContent=item?.title || '課程準備中';
+      card.querySelector('p').textContent=item?'聽音・挖空・拼音・句子重組':'教材尚未開放 · Coming soon';
+      grid.appendChild(card);
+    }
+    if(rootData.page==='lesson'){
+      const label=lessonLabel(LESSON_ID);
+      document.title='來！學華語 第一冊 · '+label+' '+lesson.title;
+      const labels={label,title:lesson.title,number:numerals[LESSON_ID-1],english:'Lesson '+LESSON_ID+': '+lesson.english,grammar:GRAMMAR_NOTES.length};
+      document.querySelectorAll('[data-course]').forEach(el=>el.textContent=labels[el.dataset.course]);
+    }
+
+    /**
+     * =========================================================================
+     * 2. APPLICATION STATE & UTILITIES
+     * =========================================================================
+     */
+    const state = {
+      studentName: '',
+      showHints: true,
+      stageIdx: 0,
+      qIndex: 0,
+
+      totalAnswered: 0,
+      firstTryCorrect: [0, 0, 0, 0],
+      mistakes: [],
+      missedQuestionItems: [],
+      isReviewMode: false,
+      reviewQuestions: [],
+      reviewCurrentIdx: 0,
+      reviewAgainItems: [],
+      currentAttemptWrong: false,
+      isQuestionLocked: false,
+      s1Questions: [],
+      s2Questions: [],
+      s3Questions: [],
+      s4Questions: [],
+      s4Bank: [],
+      s4Answer: [],
+      draggedItem: null,
+      dropTargetIndex: null,
+      touchDragState: null
+    };
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Prefer a natural Taiwanese Mandarin voice; never send text to an external TTS API.
+    let mandarinSpeechToken = 0;
+    let mandarinSpeechTimer = null;
+    let mandarinUtterance = null;
+    function selectMandarinVoice(voices) {
+      const rank = v => {
+        const lang = (v.lang || '').toLowerCase().replace(/_/g, '-');
+        const name = (v.name || '').toLowerCase();
+        const taiwan = /^zh-(?:hant-)?tw(?:-|$)/.test(lang) || /^cmn-(?:hant-)?tw(?:-|$)/.test(lang) || /taiwan|臺灣|台灣|國語/.test(name);
+        const mandarin = /^(zh|cmn)(-|$)/.test(lang) && !/hk|yue|cantonese|粵語|廣東話/.test(lang+' '+name);
+        if (!taiwan && !mandarin) return -1;
+        return (taiwan ? 100 : 10) + (/natural|neural|premium|enhanced|高品質|自然/.test(name) ? 20 : 0) + (v.default ? 2 : 0);
+      };
+      return voices.filter(v => rank(v) >= 0).sort((a,b) => rank(b)-rank(a))[0];
+    }
+    function speakMandarin(text) {
+      if (!('speechSynthesis' in window) || !text) return;
+      const synth = window.speechSynthesis;
+      const spoken = String(text).trim();
+      if (!spoken) return;
+      const token = ++mandarinSpeechToken;
+      clearTimeout(mandarinSpeechTimer);
+      const wasSpeaking = synth.speaking || synth.pending;
+      if (wasSpeaking) synth.cancel();
+      const short = /^[\u3400-\u9fff]{1,2}$/.test(spoken);
+      const single = /^[\u3400-\u9fff]$/.test(spoken);
+      const play = (repeat = false) => {
+        if (token !== mandarinSpeechToken) return;
+        try {
+          const utterance = new SpeechSynthesisUtterance(spoken);
+          mandarinUtterance = utterance; // keep a strong reference until playback ends
+          const voice = selectMandarinVoice(synth.getVoices());
+          utterance.lang = voice ? voice.lang : 'zh-TW';
+          if (voice) utterance.voice = voice;
+          utterance.rate = short ? 0.82 : 0.90;
+          utterance.pitch = 1;
+          utterance.volume = 1;
+          utterance.onend = () => {
+            if (token !== mandarinSpeechToken) return;
+            mandarinUtterance = null;
+            // Repeat isolated one-character words once, with a clear listening gap.
+            if (single && !repeat) mandarinSpeechTimer = setTimeout(() => play(true), 420);
+          };
+          utterance.onerror = e => {
+            if (token !== mandarinSpeechToken) return;
+            mandarinUtterance = null;
+            console.warn('Speech synthesis error:', e.error);
+          };
+          if (synth.paused) synth.resume();
+          synth.speak(utterance);
+        } catch (err) { console.warn('Speech synthesis error:', err); }
+      };
+      // Some browser engines drop the first syllable when cancel and speak run together.
+      if (wasSpeaking) mandarinSpeechTimer = setTimeout(() => play(), 150);
+      else play();
+    }
+
+    /**
+     * =========================================================================
+     * 3. GOOGLE SHEETS SYNC & CLASSROOM LINK GENERATOR (雲端自動收件與派發連結)
+     * =========================================================================
+     */
+    // 教材提供者可選填一次：公開可檢視的空白 Google 試算表範本 /copy 網址。老師不須改此處。
+    const TEMPLATE_COPY_URL = '';
+
+    const CLASS_LIST_KEY='mandarin_v3_classes';
+    const TEACHER_SETTINGS_KEY = 'mandarin_l1_teacher_B_settings';
+    function normalizeScriptUrl(raw) {
+      try {
+        const u=new URL(String(raw||'').trim());
+        if(u.protocol!=='https:' || u.hostname!=='script.google.com' || u.port || u.username || u.password)return '';
+        const m=u.pathname.match(/^\/macros\/s\/([A-Za-z0-9_-]+)\/exec\/?$/);
+        return m?'https://script.google.com/macros/s/'+m[1]+'/exec':'';
+      } catch(e){return '';}
+    }
+    const validScriptUrl = u => !!normalizeScriptUrl(u);
+    function readClassLink() {
+      const p = new URLSearchParams(location.search);
+      const api = normalizeScriptUrl(p.get('api')), teacherName = (p.get('teacher') || '').trim(), className = (p.get('class') || '').trim();
+      return (!p.has('book')||p.get('book')==='1') && (!p.has('lesson')||p.get('lesson')===String(LESSON_ID)) && validScriptUrl(api) && teacherName && className && teacherName.length<=60 && className.length<=60 ? {api,teacherName,className}:null;
+    }
+    // Only the actual student link controls the destination. Never use teacher localStorage for submission.
+    const ACTIVE_CLASS = readClassLink();
+    const roleParams = new URLSearchParams(location.search);
+    const IS_STUDENT_VIEW = roleParams.get('mode') === 'student' || ['api','teacher','class'].some(key => roleParams.has(key));
+    let currentRecord = null, cloudBusy = false, testRecord = null;
+    function newReceipt() { return Array.from(crypto.getRandomValues(new Uint8Array(16)), b=>b.toString(16).padStart(2,'0')).join(''); }
+    function storedClasses(){try{return JSON.parse(localStorage.getItem(CLASS_LIST_KEY)||'[]').filter(x=>x&&typeof x.className==='string'&&typeof x.api==='string');}catch(e){return [];}}
+    function refreshClassChoices(){const el=document.getElementById('savedClassSelect');el.replaceChildren(new Option('選擇已儲存班級／或直接輸入',''));storedClasses().forEach((c,i)=>el.add(new Option(c.className+'｜'+c.teacherName,String(i))));}
+    function saveClassChoice(){const f=teacherFields(), msg=document.getElementById('classStorageStatus');if(!f.api||!f.teacherName||!f.className){msg.textContent='請先填妥教師、班級及部署網址。';return;}try{const list=storedClasses().filter(c=>!(c.api===f.api&&c.className===f.className));list.push(f);localStorage.setItem(CLASS_LIST_KEY,JSON.stringify(list));refreshClassChoices();document.getElementById('savedClassSelect').value=String(list.length-1);msg.textContent='班級已儲存在此瀏覽器。';}catch(e){msg.textContent='無法儲存，仍可手動輸入班級。';}}
+    function chooseSavedClass(){const v=document.getElementById('savedClassSelect').value;if(v==='')return;const f=storedClasses()[Number(v)];if(!f)return;document.getElementById('teacherScriptUrlInput').value=f.api;document.getElementById('teacherNameInput').value=f.teacherName;document.getElementById('classNameInput').value=f.className;updateGeneratedShareLink();}
+    function teacherFields() {
+      return {api:normalizeScriptUrl(document.getElementById('teacherScriptUrlInput').value),teacherName:document.getElementById('teacherNameInput').value.trim(),className:document.getElementById('classNameInput').value.trim()};
+    }
+    function openShareLinkModal() {
+      if (IS_STUDENT_VIEW) return;
+      let saved={}; try { saved=JSON.parse(localStorage.getItem(TEACHER_SETTINGS_KEY)||'{}')||{}; } catch(e) {}
+      const f=ACTIVE_CLASS||saved; refreshClassChoices();
+      document.getElementById('teacherScriptUrlInput').value=f.api||'';
+      document.getElementById('teacherNameInput').value=f.teacherName||'';
+      document.getElementById('classNameInput').value=f.className||'';
+      document.getElementById('shareLinkModal').classList.remove('hidden'); updateGeneratedShareLink();
+    }
+    function closeShareLinkModal() { document.getElementById('shareLinkModal').classList.add('hidden'); }
+    function updateGeneratedShareLink() {
+      if (IS_STUDENT_VIEW) return;
+      const f=teacherFields(), valid=validScriptUrl(f.api)&&f.teacherName&&f.className;
+      const hosted=location.protocol==='https:' || location.protocol==='http:';
+      const u=new URL(location.href); u.search=''; u.hash='';
+      if(valid) { u.searchParams.set('page','lesson'); u.searchParams.set('mode','student'); u.searchParams.set('api',f.api); u.searchParams.set('teacher',f.teacherName); u.searchParams.set('class',f.className); u.searchParams.set('book',String(BOOK_ID)); u.searchParams.set('lesson',String(LESSON_ID)); }
+      document.getElementById('generatedStudentLink').value=valid?u.href:'';
+      document.getElementById('classDestination').textContent=f.className?'紀錄分類：'+f.className+'｜第 1 冊・第 '+String(LESSON_ID).padStart(2,'0')+' 課（工作表自動建立）':'';
+      document.getElementById('copyStudentBtn').disabled=!valid;
+      document.getElementById('openStudentBtn').disabled=!valid;
+      document.getElementById('teacherTestBtn').disabled=false;
+      const raw=document.getElementById('teacherScriptUrlInput').value.trim();
+      const hint=!raw?'請貼上部署網址（不是試算表網址）。':!f.api?(raw.includes('/dev')?'目前是 /dev 測試網址，請改用正式部署的 /exec 網址。':'網址格式不符：請從管理部署複製完整的 https://script.google.com/macros/s/…/exec 網址。'):!f.teacherName||!f.className?'網址格式正確，請填寫教師與班級名稱。':'網址格式正確，可以測試寫入；尚未確認伺服器收件。';
+      const status=document.getElementById('teacherInputStatus');status.textContent=hint;status.className='text-sm font-semibold '+(valid?'text-emerald-800':'text-red-700');
+      document.getElementById('teacherLinkNotice').textContent=!hosted?'目前是本機檔案：可以複製連結及預覽，僅供本機測試。學生無法從其他裝置開啟此 file:/// 連結；正式派發前請將 HTML 發布至公開 HTTPS 網站，再重新產生連結。':!valid?'請填寫教師、班級及正確的 /exec 網址。':'請使用測試功能確認收件；不要直接分享不含班級參數的首頁。';
+      document.getElementById('teacherTestStatus').textContent='';
+      document.getElementById('copyLinkToast').classList.add('hidden');
+      try { localStorage.setItem(TEACHER_SETTINGS_KEY,JSON.stringify(f)); } catch(e) {}
+    }
+    async function copyGeneratedShareLink() {
+      const o=document.getElementById('generatedStudentLink'); if(!o.value)return;
+      const toast=document.getElementById('copyLinkToast');
+      let copied=false;
+      try { if(navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(o.value); copied=true; } } catch(e) {}
+      if(!copied) {
+        try { o.focus(); o.select(); o.setSelectionRange(0,o.value.length); copied=document.execCommand('copy'); } catch(e) {}
+      }
+      if(copied) {
+        toast.textContent=location.protocol==='file:'?'已複製本機測試連結（僅限本機使用）。':'已複製學生連結！';
+        toast.className='text-xs text-emerald-700';
+      } else {
+        o.focus(); o.select(); o.setSelectionRange(0,o.value.length);
+        toast.textContent='瀏覽器限制自動複製。已選取完整連結，請按 Ctrl+C（Mac：Command+C），手機可長按複製。';
+        toast.className='text-xs text-amber-800';
+      }
+    }
+    function openStudentLink() { const u=document.getElementById('generatedStudentLink').value; if(u)window.open(u,'_blank','noopener,noreferrer'); }
+    async function requestWithTimeout(url,options,ms=15000) {
+      const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),ms);
+      try { const res=await fetch(url,{...options,signal:controller.signal}); return options.mode==='no-cors'?null:await res.json(); } finally { clearTimeout(timer); }
+    }
+    async function confirmReceipt(api,id) {
+      const u=new URL(api); u.searchParams.set('receipt',id); u.searchParams.set('v','3'); u.searchParams.set('nonce',String(Date.now()));
+      try { const result=await requestWithTimeout(u.href,{mode:'cors',credentials:'omit',cache:'no-store'},10000); return result.version==='V3'&&result.status==='received'; } catch(e) { return false; }
+    }
+    async function submitRecord(api,record) {
+      // Prevent the older receiver from silently filing V3 records in the legacy tab.
+      try { const check=await requestWithTimeout(api,{mode:'cors',credentials:'omit',cache:'no-store'},10000); if(check.version==='B1'||(check.version==='V3'&&check.status!=='ready'))return 'rejected'; } catch(e) {}
+      const opts={method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(record),credentials:'omit'};
+      // A CORS failure can occur after the write; retry with the SAME receipt ID, deduplicated on the server.
+      try { const result=await requestWithTimeout(api,{...opts,mode:'cors'}); if(result.version==='V3'&&result.status==='ok')return 'confirmed'; if(result.version==='V3'&&result.status==='error')return 'rejected'; } catch(e) {}
+      if(await confirmReceipt(api,record.id))return 'confirmed';
+      try { await requestWithTimeout(api,{...opts,mode:'no-cors',keepalive:true}); } catch(e) {return 'unknown';}
+      for(let i=0;i<2;i++){ if(i)await new Promise(r=>setTimeout(r,1200)); if(await confirmReceipt(api,record.id))return 'confirmed'; }
+      return 'unknown';
+    }
+    function openReceiverCheck(){const f=teacherFields();if(!f.api){document.getElementById('teacherTestStatus').textContent='請先貼上正確的 /exec 網址。';return;}window.open(f.api,'_blank','noopener,noreferrer');}
+    async function testTeacherConnection() {
+      if (IS_STUDENT_VIEW) return;
+      const f=teacherFields(); if(!validScriptUrl(f.api)||!f.teacherName||!f.className){document.getElementById('teacherTestStatus').textContent=document.getElementById('teacherInputStatus').textContent;return;}
+      const btn=document.getElementById('teacherTestBtn'), msg=document.getElementById('teacherTestStatus');
+      btn.disabled=true; msg.textContent='正在測試寫入，請勿關閉頁面…';
+      const key=JSON.stringify(f);
+      testRecord={key,record:{id:newReceipt(),timestamp:new Date().toISOString(),studentName:'【連線測試】',...Object.fromEntries(STAGE_COUNTS.map((n,i)=>['s'+(i+1),n+'/'+n])),mistakes:[],teacherName:f.teacherName,className:f.className,type:'test',book:BOOK_ID,lesson:LESSON_ID}};
+      try {const result=await submitRecord(f.api,testRecord.record); if(JSON.stringify(teacherFields())!==key)return;
+        msg.textContent=result==='confirmed'?'測試成功：伺服器已確認寫入。請查看班級課程工作表的測試列及「教學統計總覽」。':result==='rejected'?'伺服器拒絕寫入：請確認初始化、版本及部署權限。':'無法自動確認收件。請到試算表查找【連線測試】，收件編號 '+testRecord.record.id+'；若沒有該列，請檢查部署及 Apps Script 執行紀錄。';
+      } catch(e){msg.textContent='測試無法完成，請檢查網路與部署。';} finally {btn.disabled=false;}
+    }
+
+    function toggleHints() {
+      state.showHints = !state.showHints;
+      const btn = document.getElementById('toggleHintsBtn');
+      const label = document.getElementById('hintBtnLabel');
+
+      if (state.showHints) {
+        btn.className = 'flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-indigo-50 text-indigo-700 border-indigo-200 hover:bg-indigo-100';
+        label.textContent = '提示：開';
+      } else {
+        btn.className = 'flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200';
+        label.textContent = '提示：關';
+      }
+
+      // 若目前正在遊戲畫面中，立即重新渲染當前題目以套用提示開關
+      const gameScreen = document.getElementById('gameSessionScreen');
+      if (gameScreen && !gameScreen.classList.contains('hidden')) {
+        if (state.stageIdx === 0) renderStage1();
+        else if (state.stageIdx === 1) renderStage2();
+        else if (state.stageIdx === 2) renderStage3Pinyin();
+        else if (state.stageIdx === 3) renderStage4Tiles();
+      }
+    }
+
+    async function sendRecordToGoogleSheet(record) {
+      const badge=document.getElementById('cloudSyncStatusBadge'), retry=document.getElementById('retryCloudBtn');
+      currentRecord=record;
+      if(!ACTIVE_CLASS){badge.textContent='自由練習：未連接教師試算表，可下載成績';retry.classList.add('hidden');return;}
+      cloudBusy=true;retry.classList.add('hidden');badge.textContent='正在傳送及確認收件…';
+      try {
+        const result=await submitRecord(ACTIVE_CLASS.api,record);
+        if(currentRecord!==record)return;
+        badge.textContent=result==='confirmed'?'教師試算表已確認收件':result==='rejected'?'伺服器拒絕寫入，請聯絡老師':'尚未確認收件，請重試或下載備份';
+        badge.className='text-xs font-semibold px-2.5 py-0.5 rounded-full '+(result==='confirmed'?'bg-emerald-100 text-emerald-800':'bg-amber-100 text-amber-800');
+        retry.classList.toggle('hidden',result==='confirmed');
+      } catch(e){if(currentRecord===record){badge.textContent='傳送未確認，請重試或下載備份';retry.classList.remove('hidden');}} finally {if(currentRecord===record)cloudBusy=false;}
+    }
+    function retryCloudRecord(){if(currentRecord&&!cloudBusy)sendRecordToGoogleSheet(currentRecord);}
+    function downloadCurrentRecord(){
+      if(!currentRecord)return;
+      const a=document.createElement('a'), url=URL.createObjectURL(new Blob([JSON.stringify(currentRecord,null,2)],{type:'application/json'}));
+      a.href=url;a.download='mandarin-lesson'+LESSON_ID+'-'+currentRecord.id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    }
+
+    /**
+     * =========================================================================
+     * 4. DYNAMIC RANDOM QUESTION BUILDERS (FRESH EVERY PLAY)
+     * =========================================================================
+     */
+
+    function optionPinyin(word,q) {
+      if(word==='一' && q && q.after.startsWith('個')) return 'yí';
+      return EXTRA_PINYIN[word] || VOCAB_DATA.find(v=>v.zh===word)?.pinyin || '';
+    }
+
+    function balancedSample(pool,count) {
+      const groups=new Map();
+      for(const q of shuffle(pool)) {if(!groups.has(q.grammar))groups.set(q.grammar,[]);groups.get(q.grammar).push(q);}
+      const result=[];
+      while(result.length<count){const available=shuffle([...groups.values()].filter(g=>g.length));if(!available.length)break;for(const g of available){result.push(g.pop());if(result.length===count)break;}}
+      return shuffle(result);
+    }
 
     function generateSessionQuestions() {
+      const {cloze,sentences}=lesson.questions();
+      const excluded=lesson.exclude ?? [];
       // 關卡 1 排除同音的「她」以及英文姓名（如 Gloria Lee）
-      const listeningVocabPool = VOCAB_DATA.filter(v => v.zh !== '她' && !/[A-Za-z]/.test(v.zh) && (CURRENT_LESSON!==2 || !['妳','姐姐'].includes(v.zh)));
+      const listeningVocabPool = VOCAB_DATA.filter(v => v.zh !== '她' && !/[A-Za-z]/.test(v.zh) && !excluded.includes(v.zh));
       state.s1Questions = shuffle(listeningVocabPool).slice(0, STAGE_COUNTS[0]).map(target => {
         const distractors = shuffle(listeningVocabPool.filter(v => v.id !== target.id)).slice(0, 3);
         return { target, options: shuffle([target, ...distractors]) };
       });
 
-      state.s2Questions = shuffle(buildDynamicClozePool()).slice(0, STAGE_COUNTS[1]).map(q => ({
+      state.s2Questions = balancedSample(cloze, STAGE_COUNTS[1]).map(q => ({
         ...q,
         options: shuffle([q.answer, ...q.distractors])
       }));
 
       // 關卡 3 排除專有名詞、「呢」以及與「他」同音同拼的「她」
-      const pinyinVocabPool = VOCAB_DATA.filter(v => v.cat !== '專有名詞' && v.zh && v.zh !== '呢' && v.zh !== '她' && (CURRENT_LESSON!==2 || !['妳','姐姐'].includes(v.zh)));
+      const pinyinVocabPool = VOCAB_DATA.filter(v => v.cat !== '專有名詞' && v.zh && v.zh !== '呢' && v.zh !== '她' && !excluded.includes(v.zh));
       state.s3Questions = shuffle(pinyinVocabPool).slice(0, STAGE_COUNTS[2]).map(target => {
         const distractors = shuffle(pinyinVocabPool.filter(v => v.id !== target.id)).slice(0, 3);
         return { target, options: shuffle([target, ...distractors]) };
       });
 
-      state.s4Questions = shuffle(buildDynamicSentencePool()).slice(0, STAGE_COUNTS[3]);
+      state.s4Questions = balancedSample(sentences, STAGE_COUNTS[3]);
     }
 
     /**
@@ -1149,7 +1419,7 @@ html[data-role=student] #teacherAreaBtn,html[data-role=student] #shareLinkModal{
       state.studentName = name;
       state.stageIdx = 0;
       state.qIndex = 0;
-      state.score = 0;
+
       state.totalAnswered = 0;
       state.firstTryCorrect = [0, 0, 0, 0];
       state.mistakes = [];
@@ -1239,7 +1509,7 @@ function finishReviewQuiz() {
   document.getElementById('gameSessionScreen').classList.add('hidden');
   document.getElementById('summaryScreen').classList.remove('hidden');
 
-  document.getElementById('summaryScore').textContent = String(state.score);
+
   const listEl = document.getElementById('summaryMistakesList');
   const reviewBtn = document.getElementById('startReviewQuizBtn');
   const reviewBtnLabel = document.getElementById('startReviewQuizBtnLabel');
@@ -1308,8 +1578,24 @@ function renderCurrentQuestion() {
       }
     }
 
+
+    function accuracyText(correct,total){
+      return correct+'/'+total+' · '+(total?(100*correct/total).toFixed(1)+'%':'—');
+    }
+    function results(){
+      const correct=state.firstTryCorrect.reduce((a,b)=>a+b,0);
+      const total=state.totalAnswered;
+      return {correct,total,accuracy:total?correct/total:0,
+        stageAccuracy:state.firstTryCorrect.map((n,i)=>n/STAGE_COUNTS[i])};
+    }
+    function recordCorrect(stage){
+      if(state.isReviewMode)return;
+      state.totalAnswered++;
+      if(!state.currentAttemptWrong)state.firstTryCorrect[stage]++;
+    }
     function updateHeaderStats() {
-      document.getElementById('scoreDisplay').textContent = String(state.score);
+      const {correct,total}=results();
+      document.getElementById('accuracyDisplay').textContent = accuracyText(correct,total);
 
       for (let i = 0; i < 4; i++) {
         const pill = document.getElementById(`step-pill-${i}`);
@@ -1423,17 +1709,7 @@ function renderCurrentQuestion() {
       const q = getActiveQuestionData(0);
       if (opt.id === q.target.id) {
         state.isQuestionLocked = true;
-        if (!state.isReviewMode) {
-          state.totalAnswered++;
-          if (!state.currentAttemptWrong) {
-            state.firstTryCorrect[0]++;
-            state.score += 100;
-          } else {
-            state.score += 40;
-          }
-        } else if (!state.currentAttemptWrong) {
-          state.score += 50;
-        }
+        recordCorrect(0);
         btn.classList.remove('border-slate-200', 'bg-white');
         btn.classList.add('border-emerald-500', 'bg-emerald-50');
         showFeedback(true, '聽音辨詞正確！', `${q.target.zh}（${q.target.pinyin}）— ${q.target.en}`);
@@ -1472,7 +1748,7 @@ function renderCurrentQuestion() {
     function renderStage2() {
       const q = getActiveQuestionData(1);
       document.getElementById('stage2GrammarTag').textContent = `關卡 2：${q.grammar}`;
-      document.getElementById('stage2EnTranslation').textContent = state.showHints ? `語意參考：${q.en}` : '請選出最適合填入空格的詞彙';
+      document.getElementById('stage2EnTranslation').textContent = `語意參考：${q.en}`;
 
       const blankSlot = state.isQuestionLocked
         ? `<span class="inline-block px-3 py-0.5 mx-1 rounded-xl bg-emerald-600 text-white font-extrabold">${q.answer}</span>`
@@ -1483,14 +1759,14 @@ function renderCurrentQuestion() {
       const grid = document.getElementById('stage2OptionsGrid');
       grid.innerHTML = '';
       q.options.forEach(optText => {
-        const vocabMatch = VOCAB_DATA.find(v => v.zh === optText);
+        const reading = optionPinyin(optText,q);
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.disabled = state.isQuestionLocked;
         btn.className = 'word-tile p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-emerald-500 text-center flex flex-col items-center justify-center gap-0.5 shadow-2xs';
         btn.innerHTML = `
           <span class="text-lg font-bold text-slate-900">${optText}</span>
-          ${state.showHints && vocabMatch ? `<span class="text-[11px] font-inter text-indigo-600">${vocabMatch.pinyin}</span>` : ''}
+          ${state.showHints && reading ? `<span class="text-[11px] font-inter text-indigo-600">${reading}</span>` : ''}
         `;
         btn.onclick = () => checkStage2Choice(optText, btn);
         grid.appendChild(btn);
@@ -1502,17 +1778,7 @@ function renderCurrentQuestion() {
       const q = getActiveQuestionData(1);
       if (choice === q.answer) {
         state.isQuestionLocked = true;
-        if (!state.isReviewMode) {
-          state.totalAnswered++;
-          if (!state.currentAttemptWrong) {
-            state.firstTryCorrect[1]++;
-            state.score += 100;
-          } else {
-            state.score += 40;
-          }
-        } else if (!state.currentAttemptWrong) {
-          state.score += 50;
-        }
+        recordCorrect(1);
         renderStage2();
         btn.classList.remove('border-slate-200', 'bg-white');
         btn.classList.add('border-emerald-500', 'bg-emerald-50');
@@ -1560,6 +1826,7 @@ function renderCurrentQuestion() {
         btn.innerHTML = `
           <span class="text-2xl font-bold text-slate-900">${opt.zh}</span>
           ${state.showHints ? `<span class="text-xs text-slate-500">${opt.en}</span>` : ''}
+          ${state.isQuestionLocked && state.showHints ? `<span class="text-xs font-inter text-indigo-600">${opt.pinyin}</span>` : ''}
         `;
         btn.onclick = () => checkPinyinToZhChoice(opt, btn);
         grid.appendChild(btn);
@@ -1571,17 +1838,7 @@ function renderCurrentQuestion() {
       const q = getActiveQuestionData(2);
       if (opt.id === q.target.id) {
         state.isQuestionLocked = true;
-        if (!state.isReviewMode) {
-          state.totalAnswered++;
-          if (!state.currentAttemptWrong) {
-            state.firstTryCorrect[2]++;
-            state.score += 100;
-          } else {
-            state.score += 40;
-          }
-        } else if (!state.currentAttemptWrong) {
-          state.score += 50;
-        }
+        recordCorrect(2);
         btn.classList.remove('border-slate-200', 'bg-white');
         btn.classList.add('border-emerald-500', 'bg-emerald-50');
         speakMandarin(q.target.zh);
@@ -1980,17 +2237,7 @@ function renderCurrentQuestion() {
 
       if (userStr === targetStr) {
         state.isQuestionLocked = true;
-        if (!state.isReviewMode) {
-          state.totalAnswered++;
-          if (!state.currentAttemptWrong) {
-            state.firstTryCorrect[3]++;
-            state.score += 100;
-          } else {
-            state.score += 40;
-          }
-        } else if (!state.currentAttemptWrong) {
-          state.score += 50;
-        }
+        recordCorrect(3);
         document.getElementById('s4HintBtn').disabled = true;
         document.getElementById('s4ClearBtn').disabled = true;
         document.getElementById('s4CheckBtn').disabled = true;
@@ -2038,23 +2285,20 @@ function renderCurrentQuestion() {
         book: BOOK_ID, lesson: LESSON_ID,
         timestamp: timeStr,
         studentName: state.studentName,
-        score: state.score,
-        s1: `${state.firstTryCorrect[0]}/${STAGE_COUNTS[0]}`,
-        s2: `${state.firstTryCorrect[1]}/${STAGE_COUNTS[1]}`,
-        s3: `${state.firstTryCorrect[2]}/${STAGE_COUNTS[2]}`,
-        s4: `${state.firstTryCorrect[3]}/${STAGE_COUNTS[3]}`,
+        ...results(),
+        ...Object.fromEntries(STAGE_COUNTS.map((n,i)=>['s'+(i+1),state.firstTryCorrect[i]+'/'+n])),
+
         mistakes: uniqueMistakes
       };
 
       sendRecordToGoogleSheet(record);
 
-      document.getElementById('summaryTitle').textContent = `${state.studentName}，恭喜完成第${LESSON_ID===2?'二':'一'}課挑戰！`;
+      document.getElementById('summaryTitle').textContent = `${state.studentName}，恭喜完成${lessonLabel(LESSON_ID)}挑戰！`;
       document.getElementById('summaryMeta').textContent = `遊玩時間：${timeStr}`;
-      document.getElementById('summaryScore').textContent = String(state.score);
-      document.getElementById('sumS1').textContent = record.s1;
-      document.getElementById('sumS2').textContent = record.s2;
-      document.getElementById('sumS3').textContent = record.s3;
-      document.getElementById('sumS4').textContent = record.s4;
+      document.getElementById('summaryAccuracy').textContent=accuracyText(record.correct,record.total);
+      STAGE_COUNTS.forEach((n,i)=>{
+        document.getElementById('sumS'+(i+1)).textContent=accuracyText(state.firstTryCorrect[i],n);
+      });
 
       const listEl = document.getElementById('summaryMistakesList');
       const reviewBtn = document.getElementById('startReviewQuizBtn');
@@ -2104,12 +2348,7 @@ function renderCurrentQuestion() {
 
     window.addEventListener('DOMContentLoaded', () => {
       if(document.documentElement.dataset.page !== 'lesson') return;
-      if(CURRENT_LESSON===2){
-        document.title='來！學華語 第二課「我有兩個弟弟」';
-        const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let node;
-        while(node=walker.nextNode()){if(node.parentElement.closest('script,style,#portal'))continue;node.nodeValue=node.nodeValue.replaceAll('第一課','第二課').replaceAll('您好','我有兩個弟弟').replaceAll('Lesson 1: Hello!','Lesson 2: I Have Two Younger Brothers').replaceAll('生詞、短語、專有名詞、補充生詞、對話與語法 1–3','生詞、短語、補充生詞、對話與語法 1–4');}
-        const badge=document.querySelector('body > header .shrink-0');if(badge&&badge.textContent.trim()==='一')badge.textContent='二';
-      }
+
       const back = new URL(location.href); back.search=''; back.hash=''; back.searchParams.set('page','courses');
       back.searchParams.set('mode', IS_STUDENT_VIEW ? 'student' : 'teacher');
       // Returning to course selection enters free practice; assignment is restricted to its original lesson.
@@ -2125,7 +2364,7 @@ function renderCurrentQuestion() {
       const template=document.getElementById('templateCopyLink');
       if(template && /^https:\/\/docs\.google\.com\/spreadsheets\/d\/[A-Za-z0-9_-]+\/copy$/.test(TEMPLATE_COPY_URL)){template.href=TEMPLATE_COPY_URL;template.classList.remove('hidden');document.getElementById('templateUnavailable').classList.add('hidden');}
       const notice=document.getElementById('classConnectionStatus');
-      notice.textContent=ACTIVE_CLASS?'班級：'+ACTIVE_CLASS.className+'｜教師：'+ACTIVE_CLASS.teacherName+'（完成後嘗試自動收分）':IS_STUDENT_VIEW&&['api','teacher','class'].some(k=>roleParams.has(k))?'班級連結不完整或格式錯誤，請向老師索取新版連結；目前不會傳送成績。':'自由練習模式：未連接教師試算表。正式作業請使用老師提供的班級連結。';
+      notice.textContent=ACTIVE_CLASS?'班級：'+ACTIVE_CLASS.className+'｜教師：'+ACTIVE_CLASS.teacherName+'（完成後嘗試自動收件）':IS_STUDENT_VIEW&&['api','teacher','class'].some(k=>roleParams.has(k))?'班級連結不完整或格式錯誤，請向老師索取新版連結；目前不會傳送成績。':'自由練習模式：未連接教師試算表。正式作業請使用老師提供的班級連結。';
       try {
         if ('speechSynthesis' in window) {
           window.speechSynthesis.getVoices();
