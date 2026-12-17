@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>來！學華語 第一課「您好」精修版 — 聽音·挖空·拼音選字·重組與教師紀錄</title>
+  <title>來！學華語 第一課「您好」— 聽音·挖空·拼音選字·重組與教師紀錄</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts -->
@@ -140,7 +140,7 @@
             </span>
           </div>
           <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">
-            第一課：您好 <span class="font-normal text-slate-500 text-sm">/ Lesson 1: Hello! (精修版)</span>
+            第一課：您好 <span class="font-normal text-slate-500 text-sm">/ Lesson 1: Hello!</span>
           </h1>
         </div>
       </div>
@@ -731,9 +731,103 @@
 
     /**
      * =========================================================================
-     * 3. GOOGLE SHEETS SYNC (雲端自動收分)
+     * 3. GOOGLE SHEETS SYNC & CLASSROOM LINK GENERATOR (雲端自動收分與派發連結)
      * =========================================================================
      */
+    const SCRIPT_URL_STORAGE_KEY = 'mandarin_l1_teacher_script_url';
+
+    function getActiveGoogleScriptUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const paramUrl = params.get('api');
+      if (paramUrl && paramUrl.trim().startsWith('http')) {
+        return paramUrl.trim();
+      }
+      try {
+        const saved = localStorage.getItem(SCRIPT_URL_STORAGE_KEY);
+        if (saved && saved.trim().startsWith('http')) {
+          return saved.trim();
+        }
+      } catch (e) {
+        console.warn('localStorage read failed:', e);
+      }
+      return '';
+    }
+
+    function openShareLinkModal() {
+      const input = document.getElementById('teacherScriptUrlInput');
+      if (input) {
+        input.value = getActiveGoogleScriptUrl();
+      }
+      document.getElementById('copyLinkToast')?.classList.add('hidden');
+      updateGeneratedShareLink();
+      document.getElementById('shareLinkModal').classList.remove('hidden');
+    }
+
+    function closeShareLinkModal() {
+      document.getElementById('shareLinkModal').classList.add('hidden');
+    }
+
+    function updateGeneratedShareLink() {
+      const input = document.getElementById('teacherScriptUrlInput');
+      const output = document.getElementById('generatedStudentLink');
+      if (!output) return;
+
+      const scriptUrl = (input?.value || '').trim();
+      if (scriptUrl) {
+        try {
+          localStorage.setItem(SCRIPT_URL_STORAGE_KEY, scriptUrl);
+        } catch (e) {
+          console.warn('localStorage save failed:', e);
+        }
+      }
+
+      const baseUrl = window.location.href.split('?')[0].split('#')[0];
+      output.value = scriptUrl
+        ? `${baseUrl}?api=${encodeURIComponent(scriptUrl)}`
+        : baseUrl;
+    }
+
+    function copyGeneratedShareLink() {
+      const output = document.getElementById('generatedStudentLink');
+      const toast = document.getElementById('copyLinkToast');
+      if (!output || !output.value) return;
+
+      output.select();
+      output.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        if (toast) {
+          toast.classList.remove('hidden');
+          setTimeout(() => toast.classList.add('hidden'), 3000);
+        }
+      } catch (err) {
+        console.warn('Copy failed:', err);
+      }
+    }
+
+    function toggleHints() {
+      state.showHints = !state.showHints;
+      const btn = document.getElementById('toggleHintsBtn');
+      const label = document.getElementById('hintBtnLabel');
+
+      if (state.showHints) {
+        btn.className = 'flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-indigo-50 text-indigo-700 border-indigo-200 hover:bg-indigo-100';
+        label.textContent = '提示：開';
+      } else {
+        btn.className = 'flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200';
+        label.textContent = '提示：關';
+      }
+
+      // 若目前正在遊戲畫面中，立即重新渲染當前題目以套用提示開關
+      const gameScreen = document.getElementById('gameSessionScreen');
+      if (gameScreen && !gameScreen.classList.contains('hidden')) {
+        if (state.stageIdx === 0) renderStage1();
+        else if (state.stageIdx === 1) renderStage2();
+        else if (state.stageIdx === 2) renderStage3Pinyin();
+        else if (state.stageIdx === 3) renderStage4Tiles();
+      }
+    }
+
     async function sendRecordToGoogleSheet(record) {
       const badge = document.getElementById('cloudSyncStatusBadge');
       const url = getActiveGoogleScriptUrl();
@@ -988,7 +1082,8 @@
         options: shuffle([q.answer, ...q.distractors])
       }));
 
-      const pinyinVocabPool = VOCAB_DATA.filter(v => v.cat !== '專有名詞' && v.zh && v.zh !== '呢');
+      // 關卡 3 排除專有名詞、「呢」以及與「他」同音同拼的「她」
+      const pinyinVocabPool = VOCAB_DATA.filter(v => v.cat !== '專有名詞' && v.zh && v.zh !== '呢' && v.zh !== '她');
       state.s3Questions = shuffle(pinyinVocabPool).slice(0, STAGE_COUNTS[2]).map(target => {
         const distractors = shuffle(pinyinVocabPool.filter(v => v.id !== target.id)).slice(0, 3);
         return { target, options: shuffle([target, ...distractors]) };
