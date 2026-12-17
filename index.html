@@ -592,12 +592,14 @@
           <label class="text-sm font-bold">班級名稱<input id="classNameInput" maxlength="60" oninput="updateGeneratedShareLink()" class="block w-full border rounded-xl p-2 mt-1" placeholder="華語初級 A 班"></label>
         </div>
         <label class="block text-sm font-bold">② 貼上 Apps Script 部署網址<input id="teacherScriptUrlInput" type="url" oninput="updateGeneratedShareLink()" placeholder="https://script.google.com/macros/s/…/exec" class="block w-full border rounded-xl p-2 mt-1 text-xs"></label>
+        <p id="teacherInputStatus" role="status" class="text-sm font-semibold text-slate-700" aria-live="polite"></p>
         <button id="teacherTestBtn" type="button" onclick="testTeacherConnection()" class="w-full bg-sky-700 text-white rounded-xl p-2 font-bold disabled:opacity-40" disabled>測試寫入試算表</button>
+        <button type="button" onclick="openReceiverCheck()" class="w-full border border-sky-700 text-sky-800 rounded-xl p-2 font-bold">開啟接收網址（檢查部署）</button>
         <p id="teacherTestStatus" role="status" class="text-sm text-slate-700"></p>
         <label class="block text-sm font-bold">③ 學生專屬連結<input id="generatedStudentLink" type="text" readonly class="block w-full border rounded-xl p-2 mt-1 text-xs bg-emerald-50"></label>
         <div class="flex flex-wrap gap-2">
           <button id="copyStudentBtn" type="button" onclick="copyGeneratedShareLink()" class="bg-emerald-700 text-white rounded-xl px-4 py-2 font-bold disabled:opacity-40" disabled>複製學生連結</button>
-          <button id="openStudentBtn" type="button" onclick="openStudentLink()" class="border rounded-xl px-4 py-2 font-bold disabled:opacity-40" disabled>開啟學生頁面</button>
+          <button id="openStudentBtn" type="button" onclick="openStudentLink()" class="border rounded-xl px-4 py-2 font-bold disabled:opacity-40" disabled>開啟學生頁面／本機預覽</button>
         </div>
         <p id="copyLinkToast" class="hidden text-xs text-emerald-700">已複製連結！</p>
         <p id="teacherLinkNotice" class="text-xs text-slate-600"></p>
@@ -732,10 +734,18 @@
     // 教材提供者可選填一次：公開可檢視的空白 Google 試算表範本 /copy 網址。老師不須改此處。
     const TEMPLATE_COPY_URL = '';
     const TEACHER_SETTINGS_KEY = 'mandarin_l1_teacher_B_settings';
-    const validScriptUrl = u => /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(u);
+    function normalizeScriptUrl(raw) {
+      try {
+        const u=new URL(String(raw||'').trim());
+        if(u.protocol!=='https:' || u.hostname!=='script.google.com' || u.port || u.username || u.password)return '';
+        const m=u.pathname.match(/^\/macros\/s\/([A-Za-z0-9_-]+)\/exec\/?$/);
+        return m?'https://script.google.com/macros/s/'+m[1]+'/exec':'';
+      } catch(e){return '';}
+    }
+    const validScriptUrl = u => !!normalizeScriptUrl(u);
     function readClassLink() {
       const p = new URLSearchParams(location.search);
-      const api = (p.get('api') || '').trim(), teacherName = (p.get('teacher') || '').trim(), className = (p.get('class') || '').trim();
+      const api = normalizeScriptUrl(p.get('api')), teacherName = (p.get('teacher') || '').trim(), className = (p.get('class') || '').trim();
       return validScriptUrl(api) && teacherName && className && teacherName.length<=60 && className.length<=60 ? {api,teacherName,className}:null;
     }
     // Only the actual student link controls the destination. Never use teacher localStorage for submission.
@@ -743,7 +753,7 @@
     let currentRecord = null, cloudBusy = false, testRecord = null;
     function newReceipt() { return Array.from(crypto.getRandomValues(new Uint8Array(16)), b=>b.toString(16).padStart(2,'0')).join(''); }
     function teacherFields() {
-      return {api:document.getElementById('teacherScriptUrlInput').value.trim(),teacherName:document.getElementById('teacherNameInput').value.trim(),className:document.getElementById('classNameInput').value.trim()};
+      return {api:normalizeScriptUrl(document.getElementById('teacherScriptUrlInput').value),teacherName:document.getElementById('teacherNameInput').value.trim(),className:document.getElementById('classNameInput').value.trim()};
     }
     function openShareLinkModal() {
       let saved={}; try { saved=JSON.parse(localStorage.getItem(TEACHER_SETTINGS_KEY)||'{}')||{}; } catch(e) {}
@@ -759,11 +769,14 @@
       const hosted=location.protocol==='https:' || location.protocol==='http:';
       const u=new URL(location.href); u.search=''; u.hash='';
       if(valid) { u.searchParams.set('api',f.api); u.searchParams.set('teacher',f.teacherName); u.searchParams.set('class',f.className); }
-      document.getElementById('generatedStudentLink').value=valid&&hosted?u.href:'';
+      document.getElementById('generatedStudentLink').value=valid?u.href:'';
       document.getElementById('copyStudentBtn').disabled=!(valid&&hosted);
-      document.getElementById('openStudentBtn').disabled=!(valid&&hosted);
-      document.getElementById('teacherTestBtn').disabled=!valid;
-      document.getElementById('teacherLinkNotice').textContent=!hosted?'目前是本機檔案：請由教材提供者將 HTML 發布至公開 HTTPS 網站，才能產生可分享連結。':!valid?'請填寫教師、班級及正確的 /exec 網址。':'請使用測試功能確認收件；不要直接分享不含班級參數的首頁。';
+      document.getElementById('openStudentBtn').disabled=!valid;
+      document.getElementById('teacherTestBtn').disabled=false;
+      const raw=document.getElementById('teacherScriptUrlInput').value.trim();
+      const hint=!raw?'請貼上部署網址（不是試算表網址）。':!f.api?(raw.includes('/dev')?'目前是 /dev 測試網址，請改用正式部署的 /exec 網址。':'網址格式不符：請從管理部署複製完整的 https://script.google.com/macros/s/…/exec 網址。'):!f.teacherName||!f.className?'網址格式正確，請填寫教師與班級名稱。':'網址格式正確，可以測試寫入；尚未確認伺服器收件。';
+      const status=document.getElementById('teacherInputStatus');status.textContent=hint;status.className='text-sm font-semibold '+(valid?'text-emerald-800':'text-red-700');
+      document.getElementById('teacherLinkNotice').textContent=!hosted?'目前是本機檔案：可測試寫入及開啟學生預覽，但不可分享本機連結。請將 HTML 發布至公開 HTTPS 網站後再複製學生連結。':!valid?'請填寫教師、班級及正確的 /exec 網址。':'請使用測試功能確認收件；不要直接分享不含班級參數的首頁。';
       document.getElementById('teacherTestStatus').textContent='';
       document.getElementById('copyLinkToast').classList.add('hidden');
       try { localStorage.setItem(TEACHER_SETTINGS_KEY,JSON.stringify(f)); } catch(e) {}
@@ -791,15 +804,16 @@
       for(let i=0;i<2;i++){ if(i)await new Promise(r=>setTimeout(r,1200)); if(await confirmReceipt(api,record.id))return 'confirmed'; }
       return 'unknown';
     }
+    function openReceiverCheck(){const f=teacherFields();if(!f.api){document.getElementById('teacherTestStatus').textContent='請先貼上正確的 /exec 網址。';return;}window.open(f.api,'_blank','noopener,noreferrer');}
     async function testTeacherConnection() {
-      const f=teacherFields(); if(!validScriptUrl(f.api)||!f.teacherName||!f.className)return;
+      const f=teacherFields(); if(!validScriptUrl(f.api)||!f.teacherName||!f.className){document.getElementById('teacherTestStatus').textContent=document.getElementById('teacherInputStatus').textContent;return;}
       const btn=document.getElementById('teacherTestBtn'), msg=document.getElementById('teacherTestStatus');
       btn.disabled=true; msg.textContent='正在測試寫入，請勿關閉頁面…';
       const key=JSON.stringify(f);
       if(!testRecord||testRecord.key!==key) testRecord={key,record:{id:newReceipt(),timestamp:new Date().toISOString(),studentName:'【連線測試】',score:1800,s1:'5/5',s2:'5/5',s3:'4/4',s4:'4/4',mistakes:[],teacherName:f.teacherName,className:f.className,type:'test'}};
       try {const result=await submitRecord(f.api,testRecord.record); if(JSON.stringify(teacherFields())!==key)return;
         msg.textContent=result==='confirmed'?'測試成功：伺服器已確認寫入。請查看「第一課作答紀錄」的測試列。':result==='rejected'?'伺服器拒絕寫入：請確認初始化、版本及部署權限。':'無法自動確認收件。請到試算表查找【連線測試】，收件編號 '+testRecord.record.id+'；若沒有該列，請檢查部署及 Apps Script 執行紀錄。';
-      } catch(e){msg.textContent='測試無法完成，請檢查網路與部署。';} finally {btn.disabled=!(validScriptUrl(teacherFields().api)&&teacherFields().teacherName&&teacherFields().className);}
+      } catch(e){msg.textContent='測試無法完成，請檢查網路與部署。';} finally {btn.disabled=false;}
     }
 
     function toggleHints() {
