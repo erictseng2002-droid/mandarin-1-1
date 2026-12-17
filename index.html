@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>來！學華語 第一課「您好」— 聽音·挖空·拼音選字·重組與教師紀錄</title>
+<script>(function(){const p=new URLSearchParams(location.search),assigned=['api','teacher','class'].some(k=>p.has(k)),role=assigned||p.get('mode')==='student'?'student':'teacher';let page=p.get('page');if(!['home','courses','lesson'].includes(page))page=assigned?'lesson':p.has('mode')?'courses':'home';if(assigned&&page==='home')page='lesson';document.documentElement.dataset.page=page;document.documentElement.dataset.role=role;document.documentElement.dataset.class=assigned?'yes':'no';})();</script>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts -->
@@ -14,7 +15,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
   <script>
-    tailwind.config = {
+    if (typeof tailwind !== "undefined") tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
@@ -121,8 +122,12 @@
       box-shadow: 0 16px 28px -6px rgba(13, 148, 136, 0.35), 0 6px 12px -3px rgba(0, 0, 0, 0.12);
     }
   </style>
-</head>
+<style>
+html[data-role=student] #teacherAreaBtn,html[data-role=student] #shareLinkModal{display:none!important}#portal{display:none;min-height:100vh;background:linear-gradient(135deg,#f0fdfa,#eff6ff);color:#173b39;font-family:system-ui,'Noto Sans TC',sans-serif}html[data-page=home] #portal,html[data-page=courses] #portal{display:block}html:not([data-page=lesson]) body > :not(#portal):not(script){display:none!important}html:not([data-page=home]) #portal-home,html:not([data-page=courses]) #portal-courses{display:none!important}html[data-role=teacher] .student-only,html[data-role=student] .teacher-only{display:none!important}html[data-page=home] #portal-home-link,html[data-class=yes] #portal-home-link{display:none!important}
+#portal *{box-sizing:border-box}#portal a{text-decoration:none;color:inherit}#portal a:focus-visible{outline:3px solid #d97706;outline-offset:4px}#portal header{max-width:1100px;margin:auto;padding:24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}#portal .brand{font-size:22px;font-weight:900}#portal main{max-width:1100px;margin:auto;padding:12px 24px 40px}#portal .hero{background:#075e58;color:white;padding:36px 30px;border-radius:24px}html[data-role=student][data-page=courses] #portal .hero{background:#235d9e}#portal h1{font-size:clamp(30px,5vw,48px);font-weight:900;margin:8px 0}#portal h2{font-size:24px;font-weight:800;margin:0}#portal h3{font-size:22px;font-weight:800;margin:0}#portal p{line-height:1.65;margin:8px 0}#portal .roles,#portal .lesson-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0}#portal .lesson-grid{grid-template-columns:repeat(3,minmax(0,1fr))}#portal .role,#portal .lesson{background:white;border:1px solid #d5e7e5;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px}#portal .role:hover,#portal a.lesson:hover{border-color:#0d9488;background:#f0fdfa}#portal .symbol{font-size:34px}#portal .action{background:#087d70;color:white;padding:12px;border-radius:10px;text-align:center;font-weight:800}#portal .student .action,html[data-role=student] #portal .lesson .action{background:#235d9e}#portal .notice{background:white;padding:16px;border:1px solid #d5e7e5;border-radius:14px;margin:20px 0}#portal .pending{background:#f8fafc;color:#64748b}#portal .number{font-size:13px;font-weight:700;color:#55716d}#portal footer{text-align:center;padding:16px;color:#587571;font-size:13px}#portal .summary{display:flex;justify-content:space-between;align-items:center;gap:10px}#portal .back{font-weight:700;color:#176d65}@media(max-width:700px){#portal .lesson-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){#portal .roles,#portal .lesson-grid{grid-template-columns:1fr}#portal main{padding:8px 16px 24px}#portal .hero{padding:24px 20px}}
+</style></head>
 <body class="text-slate-800 antialiased flex flex-col">
+<div id="portal"><header><div class="brand">來！學華語</div><a id="portal-home-link" class="back" href="?page=home">← 返回身分選擇</a><span>第一冊 · Book 1</span></header><main><section id="portal-home"><div class="hero"><div>互動華語學習平台 · MANDARIN LEARNING</div><h1>一起來學華語！</h1><p>從第一冊開始，透過聽音、詞彙、拼音與句型挑戰學習華語。</p><p>請選擇你的身分。Choose your role.</p></div><div class="roles"><a class="role" href="?page=courses&amp;mode=teacher"><span class="symbol">👩‍🏫</span><h2>我是老師 · Teacher</h2><p>選擇課程、設定試算表、派發作業。</p><span class="action">進入教師版 →</span></a><a class="role student" href="?page=courses&amp;mode=student"><span class="symbol">🎒</span><h2>我是學生 · Student</h2><p>選擇課程、互動練習、錯題複習。</p><span class="action">進入學生版 →</span></a></div><div class="notice">正式作業請使用老師分享的班級專屬連結；從首頁進入學生版為自由練習。</div></section><section id="portal-courses"><div class="hero"><div class="teacher-only">教師版 · TEACHER</div><div class="student-only">學生版 · STUDENT</div><h1>第一冊｜Book 1</h1><p>選擇課程，開始互動學習。</p></div><div id="portal-notice" class="notice"><span class="teacher-only">進入課程後，使用教師專區設定收分及派發。</span><span class="student-only">自由練習不會傳送成績；正式作業請使用班級連結。</span></div><div class="summary"><h2>選擇課程 · Lessons</h2><span>已開放 1 / 10 課</span></div><div class="lesson-grid"><a id="portal-lesson1" class="lesson" href="?page=lesson&amp;mode=teacher"><span class="number">LESSON 01 · 第一課</span><h3>您好</h3><p>聽音・挖空・拼音・句子重組</p><span class="action">進入課程 →</span></a><article class="lesson pending" aria-disabled="true"><span class="number">LESSON 02 · 第二課</span><h3>課程準備中</h3><p>教材尚未開放 · Coming soon</p></article><article class="lesson pending" aria-disabled="true"><span class="number">LESSON 03 · 第三課</span><h3>課程準備中</h3><p>教材尚未開放 · Coming soon</p></article><article class="lesson pending" aria-disabled="true"><span class="number">LESSON 04 · 第四課</span><h3>課程準備中</h3><p>教材尚未開放 · Coming soon</p></article><article class="lesson pending" aria-disabled="true"><span class="number">LESSON 05 · 第五課</span><h3>課程準備中</h3><p>教材尚未開放 · Coming soon</p></article><article class="lesson pending" aria-disabled="true"><span class="number">LESSON 06 · 第六課</span><h3>課程準備中</h3><p>教材尚未開放 · Coming soon</p></article><article class="lesson pending" aria-disabled="true"><span class="number">LESSON 07 · 第七課</span><h3>課程準備中</h3><p>教材尚未開放 · Coming soon</p></article><article class="lesson pending" aria-disabled="true"><span class="number">LESSON 08 · 第八課</span><h3>課程準備中</h3><p>教材尚未開放 · Coming soon</p></article><article class="lesson pending" aria-disabled="true"><span class="number">LESSON 09 · 第九課</span><h3>課程準備中</h3><p>教材尚未開放 · Coming soon</p></article><article class="lesson pending" aria-disabled="true"><span class="number">LESSON 10 · 第十課</span><h3>課程準備中</h3><p>教材尚未開放 · Coming soon</p></article></div></section></main><footer>來！學華語 · 第一冊互動教材</footer></div><script>(function(){const p=new URLSearchParams(location.search),u=new URL(location.href);u.search='';u.hash='';u.searchParams.set('page','lesson');u.searchParams.set('mode',document.documentElement.dataset.role);for(const k of ['api','teacher','class'])if(p.has(k))u.searchParams.set(k,p.get(k));document.getElementById('portal-lesson1').href=u.href;if(document.documentElement.dataset.class==='yes')document.getElementById('portal-notice').textContent='班級：'+(p.get('class')||'未提供')+'｜教師：'+(p.get('teacher')||'未提供')+'。請使用老師指定課程。';})();</script>
 
   <!-- Top Navigation Bar -->
   <header class="bg-white/95 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30 shadow-xs">
@@ -133,6 +138,7 @@
         </div>
         <div>
           <div class="flex items-center gap-2 flex-wrap">
+        <a id="courseBackLink" href="?page=courses&amp;mode=teacher" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 bg-white text-slate-700"><i class="fa-solid fa-arrow-left"></i> 返回選課</a>
             <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-brand-100 text-brand-800">來！學華語 第一冊 · 第一課</span>
             <span id="studentBadge" class="hidden text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800"></span>
             <span id="reviewModeBadge" class="hidden text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800">
@@ -158,7 +164,7 @@
           <span>生詞句型表</span>
         </button>
 
-        <button type="button" onclick="openShareLinkModal()"
+        <button id="teacherAreaBtn" hidden style="display:none" type="button" onclick="openShareLinkModal()"
           class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs transition-all"
           title="設定 Google 試算表自動收分，並產生 Google Classroom 派發連結">
           <i class="fa-solid fa-link"></i>
@@ -750,12 +756,15 @@
     }
     // Only the actual student link controls the destination. Never use teacher localStorage for submission.
     const ACTIVE_CLASS = readClassLink();
+    const roleParams = new URLSearchParams(location.search);
+    const IS_STUDENT_VIEW = roleParams.get('mode') === 'student' || ['api','teacher','class'].some(key => roleParams.has(key));
     let currentRecord = null, cloudBusy = false, testRecord = null;
     function newReceipt() { return Array.from(crypto.getRandomValues(new Uint8Array(16)), b=>b.toString(16).padStart(2,'0')).join(''); }
     function teacherFields() {
       return {api:normalizeScriptUrl(document.getElementById('teacherScriptUrlInput').value),teacherName:document.getElementById('teacherNameInput').value.trim(),className:document.getElementById('classNameInput').value.trim()};
     }
     function openShareLinkModal() {
+      if (IS_STUDENT_VIEW) return;
       let saved={}; try { saved=JSON.parse(localStorage.getItem(TEACHER_SETTINGS_KEY)||'{}')||{}; } catch(e) {}
       const f=ACTIVE_CLASS||saved;
       document.getElementById('teacherScriptUrlInput').value=f.api||'';
@@ -765,10 +774,11 @@
     }
     function closeShareLinkModal() { document.getElementById('shareLinkModal').classList.add('hidden'); }
     function updateGeneratedShareLink() {
+      if (IS_STUDENT_VIEW) return;
       const f=teacherFields(), valid=validScriptUrl(f.api)&&f.teacherName&&f.className;
       const hosted=location.protocol==='https:' || location.protocol==='http:';
       const u=new URL(location.href); u.search=''; u.hash='';
-      if(valid) { u.searchParams.set('api',f.api); u.searchParams.set('teacher',f.teacherName); u.searchParams.set('class',f.className); }
+      if(valid) { u.searchParams.set('page','lesson'); u.searchParams.set('mode','student'); u.searchParams.set('api',f.api); u.searchParams.set('teacher',f.teacherName); u.searchParams.set('class',f.className); }
       document.getElementById('generatedStudentLink').value=valid?u.href:'';
       document.getElementById('copyStudentBtn').disabled=!(valid&&hosted);
       document.getElementById('openStudentBtn').disabled=!valid;
@@ -806,6 +816,7 @@
     }
     function openReceiverCheck(){const f=teacherFields();if(!f.api){document.getElementById('teacherTestStatus').textContent='請先貼上正確的 /exec 網址。';return;}window.open(f.api,'_blank','noopener,noreferrer');}
     async function testTeacherConnection() {
+      if (IS_STUDENT_VIEW) return;
       const f=teacherFields(); if(!validScriptUrl(f.api)||!f.teacherName||!f.className){document.getElementById('teacherTestStatus').textContent=document.getElementById('teacherInputStatus').textContent;return;}
       const btn=document.getElementById('teacherTestBtn'), msg=document.getElementById('teacherTestStatus');
       btn.disabled=true; msg.textContent='正在測試寫入，請勿關閉頁面…';
@@ -2061,10 +2072,23 @@ function renderCurrentQuestion() {
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      if(document.documentElement.dataset.page !== 'lesson') return;
+      const back = new URL(location.href); back.search=''; back.hash=''; back.searchParams.set('page','courses');
+      back.searchParams.set('mode', IS_STUDENT_VIEW ? 'student' : 'teacher');
+      if (IS_STUDENT_VIEW) for (const key of ['api','teacher','class']) if(roleParams.has(key)) back.searchParams.set(key, roleParams.get(key));
+      document.getElementById('courseBackLink').href = back.href;
+      const teacherButton = document.getElementById('teacherAreaBtn');
+      if (IS_STUDENT_VIEW) {
+        teacherButton.remove();
+        document.getElementById('shareLinkModal').remove();
+      } else {
+        teacherButton.hidden = false;
+        teacherButton.style.removeProperty('display');
+      }
       const template=document.getElementById('templateCopyLink');
-      if(/^https:\/\/docs\.google\.com\/spreadsheets\/d\/[A-Za-z0-9_-]+\/copy$/.test(TEMPLATE_COPY_URL)){template.href=TEMPLATE_COPY_URL;template.classList.remove('hidden');document.getElementById('templateUnavailable').classList.add('hidden');}
+      if(template && /^https:\/\/docs\.google\.com\/spreadsheets\/d\/[A-Za-z0-9_-]+\/copy$/.test(TEMPLATE_COPY_URL)){template.href=TEMPLATE_COPY_URL;template.classList.remove('hidden');document.getElementById('templateUnavailable').classList.add('hidden');}
       const notice=document.getElementById('classConnectionStatus');
-      notice.textContent=ACTIVE_CLASS?'班級：'+ACTIVE_CLASS.className+'｜教師：'+ACTIVE_CLASS.teacherName+'（完成後嘗試自動收分）':new URLSearchParams(location.search).has('api')?'班級連結不完整或格式錯誤，請向老師索取新版連結；目前不會傳送成績。':'自由練習模式：未連接教師試算表。正式作業請使用老師提供的班級連結。';
+      notice.textContent=ACTIVE_CLASS?'班級：'+ACTIVE_CLASS.className+'｜教師：'+ACTIVE_CLASS.teacherName+'（完成後嘗試自動收分）':IS_STUDENT_VIEW&&['api','teacher','class'].some(k=>roleParams.has(k))?'班級連結不完整或格式錯誤，請向老師索取新版連結；目前不會傳送成績。':'自由練習模式：未連接教師試算表。正式作業請使用老師提供的班級連結。';
       try {
         if ('speechSynthesis' in window) {
           window.speechSynthesis.getVoices();
