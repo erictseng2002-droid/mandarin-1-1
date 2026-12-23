@@ -125,9 +125,64 @@
     }
   </style>
 <style>
-html[data-role=student] #teacherAreaBtn,html[data-role=student] #shareLinkModal{display:none!important}#portal{display:none;min-height:100vh;background:linear-gradient(135deg,#f0fdfa,#eff6ff);color:#173b39;font-family:system-ui,'Noto Sans TC',sans-serif}html[data-page=home] #portal,html[data-page=courses] #portal{display:block}html:not([data-page=lesson]) body > :not(#portal):not(script){display:none!important}html:not([data-page=home]) #portal-home,html:not([data-page=courses]) #portal-courses{display:none!important}html[data-role=teacher] .student-only,html[data-role=student] .teacher-only{display:none!important}html[data-page=home] #portal-home-link,html[data-class=yes] #portal-home-link{display:none!important}
+#portal{display:none;min-height:100vh;background:linear-gradient(135deg,#f0fdfa,#eff6ff);color:#173b39;font-family:system-ui,'Noto Sans TC',sans-serif}html[data-page=home] #portal,html[data-page=courses] #portal{display:block}html:not([data-page=lesson]) body > :not(#portal):not(script){display:none!important}html:not([data-page=home]) #portal-home,html:not([data-page=courses]) #portal-courses{display:none!important}html[data-role=teacher] .student-only,html[data-role=student] .teacher-only{display:none!important}html[data-page=home] #portal-home-link,html[data-class=yes] #portal-home-link{display:none!important}
 #portal *{box-sizing:border-box}#portal a{text-decoration:none;color:inherit}#portal a:focus-visible{outline:3px solid #d97706;outline-offset:4px}#portal header{max-width:1100px;margin:auto;padding:24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}#portal .brand{font-size:22px;font-weight:900}#portal main{max-width:1100px;margin:auto;padding:12px 24px 40px}#portal .hero{background:#075e58;color:white;padding:36px 30px;border-radius:24px}html[data-role=student][data-page=courses] #portal .hero{background:#235d9e}#portal h1{font-size:clamp(30px,5vw,48px);font-weight:900;margin:8px 0}#portal h2{font-size:24px;font-weight:800;margin:0}#portal h3{font-size:22px;font-weight:800;margin:0}#portal p{line-height:1.65;margin:8px 0}#portal .roles,#portal .lesson-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0}#portal .lesson-grid{grid-template-columns:repeat(3,minmax(0,1fr))}#portal .role,#portal .lesson{background:white;border:1px solid #d5e7e5;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px}#portal .role:hover,#portal a.lesson:hover{border-color:#0d9488;background:#f0fdfa}#portal .symbol{font-size:34px}#portal .action{background:#087d70;color:white;padding:12px;border-radius:10px;text-align:center;font-weight:800}#portal .student .action,html[data-role=student] #portal .lesson .action{background:#235d9e}#portal .notice{background:white;padding:16px;border:1px solid #d5e7e5;border-radius:14px;margin:20px 0}#portal .pending{background:#f8fafc;color:#64748b}#portal .number{font-size:13px;font-weight:700;color:#55716d}#portal footer{text-align:center;padding:16px;color:#587571;font-size:13px}#portal .summary{display:flex;justify-content:space-between;align-items:center;gap:10px}#portal .back{font-weight:700;color:#176d65}@media(max-width:700px){#portal .lesson-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){#portal .roles,#portal .lesson-grid{grid-template-columns:1fr}#portal main{padding:8px 16px 24px}#portal .hero{padding:24px 20px}}
-</style></head>
+</style><style>
+html[data-page=lesson][data-role=teacher] body>:not(#teacherSetup):not(script){display:none!important}
+#teacherSetup{display:none}
+html[data-page=lesson][data-role=teacher] #teacherSetup{display:block}
+#teacherSetup{width:100%;max-width:1020px;margin:auto;padding:24px 20px 64px;color:#18334b;font:16px/1.75 system-ui,"Noto Sans TC",sans-serif}
+#teacherSetup *{box-sizing:border-box;min-width:0}
+#teacherSetup .top,#teacherSetup .row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#teacherSetup .top{margin-bottom:18px;color:#08695f;font-weight:700}
+#teacherSetup a:hover,#teacherSetup summary:hover{text-decoration:underline}
+#teacherSetup .sheet{border:1px solid #dbe6ec;border-radius:22px;background:white;box-shadow:0 10px 28px #164e630c;overflow:hidden}
+#teacherSetup .hero{background:linear-gradient(110deg,#065f53,#0d9488);padding:26px 32px;color:white}
+#teacherSetup h1{font-size:clamp(22px,4vw,30px);font-weight:800;margin:0}
+#teacherSetup .hero p{color:#d6fffa;margin:4px 0 0}
+#teacherSetup nav{display:grid;grid-template-columns:repeat(5,1fr);background:#f6fafb;border-bottom:1px solid #dae7ec}
+#teacherSetup nav button{border-bottom:3px solid transparent;color:#496075;font-weight:bold;padding:16px 4px;font-size:15px}
+#teacherSetup nav button[aria-current],#teacherSetup nav button:hover{color:#00695f;background:#e5f7f3;border-color:#0d9488}
+#teacherSetup nav b{display:inline-grid;place-items:center;border-radius:50%;width:26px;height:26px;background:#e2ebef;margin-right:6px}
+#teacherSetup nav [aria-current] b{background:#08776d;color:white}
+#teacherSetup section{padding:30px 32px}
+#teacherSetup [hidden]{display:none!important}
+#teacherSetup h2{font-size:23px;font-weight:800;margin:0 0 14px;color:#142c42}
+#teacherSetup section:focus{outline:none}
+#teacherSetup .pair{display:grid;grid-template-columns:1.12fr 1fr;gap:28px;align-items:start}
+#teacherSetup ol{list-style:decimal;padding-left:22px;margin:0 0 18px}
+#teacherSetup li{margin-bottom:12px}
+#teacherSetup li::marker{color:#08786e;font-weight:bold}
+#teacherSetup .action,#teacherSetup .back{display:inline-block;border-radius:11px;background:#05786c;color:white;padding:10px 18px;font-weight:bold;text-align:center}
+#teacherSetup .action:hover{background:#065f53}
+#teacherSetup .back{background:#eaf1f6;color:#24435b}
+#teacherSetup .tip{background:#eff8fa;color:#295563;border-radius:12px;padding:14px 16px;margin-top:20px;font-size:14px}
+#teacherSetup summary{cursor:pointer;font-weight:bold}
+#teacherSetup footer{border-top:1px solid #dae7ec;padding:18px 32px;background:#fbfdfe}
+#teacherSetup figure{border:1px solid #c9d8e2;background:#f4f8fb;padding:14px;border-radius:16px;margin:0;font-size:14px;overflow-wrap:anywhere}
+#teacherSetup figcaption{color:#47647c;font-size:13px;margin-bottom:10px;font-weight:bold}
+#teacherSetup .window{background:white;border-radius:9px;box-shadow:0 2px 9px #28496b16;overflow:hidden;border:1px solid #d8e3e8}
+#teacherSetup .bar{background:#e6edf4;padding:9px 12px;font-weight:bold}
+#teacherSetup .mock{padding:14px;line-height:2}
+#teacherSetup mark{background:#d6f5ec;color:#096457;border:1px solid #52b8a1;border-radius:6px;padding:3px 7px;font-weight:bold}
+#teacherSetup .cells{height:80px;background:repeating-linear-gradient(#dfe7ec 0 1px,transparent 1px 24px),repeating-linear-gradient(90deg,#dfe7ec 0 1px,transparent 1px 66px)}
+#teacherSetup .menu{background:white;border:1px solid #dae3eb;border-radius:7px;box-shadow:0 4px 8px #213b531a;padding:8px;margin:4px 0 0 auto;width:fit-content}
+#teacherSetup .blue{background:#1765c1;color:white;border-radius:6px;padding:3px 10px}
+#teacherSetup textarea{width:100%;height:235px;padding:14px;background:#132c43;color:#e2f8f5;font:13px/1.6 monospace;white-space:pre;border-radius:12px}
+#teacherSetup input,#teacherSetup select{padding:10px;border:1px solid #cbd9e4;font-size:15px}
+#teacherSetup section p:not(:empty){font-size:15px}
+#teacherSetup button:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:720px){
+#teacherSetup{padding:12px 9px 32px;font-size:15px}
+#teacherSetup section,#teacherSetup .hero,#teacherSetup footer{padding:18px 15px}
+#teacherSetup .pair{grid-template-columns:1fr;gap:16px}
+#teacherSetup nav button{font-size:12px;padding:10px 0}
+#teacherSetup nav b{display:grid;margin:0 auto 5px}
+#teacherSetup .top{font-size:13px}
+#teacherSetup h2{font-size:20px}
+}
+</style>
+</head>
 <body class="text-slate-800 antialiased flex flex-col">
 <div id="portal"><header><div class="brand">來！學華語</div><a id="portal-home-link" class="back" href="?page=home">← 返回身分選擇</a><span>第一冊 · Book 1</span></header><main><section id="portal-home"><div class="hero"><div>互動華語學習平台 · MANDARIN LEARNING</div><h1>一起來學華語！</h1><p>從第一冊開始，透過聽音、詞彙、拼音與句型挑戰學習華語。</p><p>請選擇你的身分。Choose your role.</p></div><div class="roles"><a class="role" href="?page=courses&amp;mode=teacher"><span class="symbol">👩‍🏫</span><h2>我是老師 · Teacher</h2><p>選擇課程、設定試算表、派發作業。</p><span class="action">進入教師版 →</span></a><a class="role student" href="?page=courses&amp;mode=student"><span class="symbol">🎒</span><h2>我是學生 · Student</h2><p>選擇課程、互動練習、錯題複習。</p><span class="action">進入學生版 →</span></a></div><div class="notice">正式作業請使用老師分享的班級專屬連結；從首頁進入學生版為自由練習。</div></section><section id="portal-courses"><div class="hero"><div class="teacher-only">教師版 · TEACHER</div><div class="student-only">學生版 · STUDENT</div><h1>第一冊｜Book 1</h1><p>選擇課程，開始互動學習。</p></div><div id="portal-notice" class="notice"><span class="teacher-only">進入課程後，使用教師專區設定收件及派發。</span><span class="student-only">自由練習不會傳送成績；正式作業請使用班級連結。</span></div><div class="summary"><h2>選擇課程 · Lessons</h2><span id="openCount"></span></div><div class="lesson-grid" id="courseGrid"></div></section></main><footer>來！學華語 · 第一冊互動教材</footer></div>
 
@@ -166,12 +221,7 @@ html[data-role=student] #teacherAreaBtn,html[data-role=student] #shareLinkModal{
           <span>生詞句型表</span>
         </button>
 
-        <button id="teacherAreaBtn" hidden style="display:none" type="button" onclick="openShareLinkModal()"
-          class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs transition-all"
-          title="設定 Google 試算表自動收件，並產生 Google Classroom 派發連結">
-          <i class="fa-solid fa-link"></i>
-          <span>教師專區</span>
-        </button>
+
       </div>
     </div>
   </header>
@@ -572,57 +622,122 @@ html[data-role=student] #teacherAreaBtn,html[data-role=student] #shareLinkModal{
     </div>
   </div>
 
-  <!-- MODAL 2: Teacher Auto-Setup & Shareable Link Generator -->
-  <div id="shareLinkModal" class="fixed inset-0 z-50 hidden bg-slate-900/55 backdrop-blur-2xs flex items-center justify-center p-3 sm:p-6">
-    <div class="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
-      <div class="px-5 py-4 bg-gradient-to-r from-emerald-700 to-teal-600 text-white flex items-center justify-between">
-        <div>
-          <h2 class="text-lg font-bold flex items-center gap-2">
-            <i class="fa-solid fa-chalkboard-user"></i> Google Classroom 派發＋試算表自動收件
-          </h2>
-          <p class="text-xs text-emerald-100">在 Classroom 派發專屬連結，學生作答後成績自動寫入您的 Google 試算表</p>
-        </div>
-        <button type="button" onclick="closeShareLinkModal()" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center">
-          <i class="fa-solid fa-xmark text-lg"></i>
-        </button>
-      </div>
-
-      <div class="p-5 sm:p-6 space-y-4 overflow-y-auto">
-        <div class="text-sm bg-emerald-50 rounded-xl p-3 space-y-2">
-          <strong>① 首次設定或從計分版升級</strong>
-          <p>建立主辦者提供的 Google 試算表範本副本，重新整理後點選「來學華語 → 首次設定／升級 V3」，完成授權。既有試算表請先更新 Apps Script，再執行同一選單並更新部署。</p>
-          <p>進入擴充功能 → Apps Script → 部署 → 新增部署 → 網頁應用程式；執行身分選「我」，存取權選「任何人」，複製以 /exec 結尾的網址。</p>
-          <p id="templateUnavailable">若尚未取得範本，請向教材提供者索取。無須修改程式碼。</p>
-          <a id="templateCopyLink" class="hidden block font-bold text-emerald-800 underline" target="_blank" rel="noopener noreferrer">建立我的 Google 試算表副本</a>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+<div id="teacherSetup">
+  <div class="top"><a href="?page=courses&mode=teacher">← 返回選課</a><span>第一冊 · <span data-course="label"></span>「<span data-course="title"></span>」</span></div>
+  <div class="sheet">
+    <div class="hero"><h1>教師設定與作業派發</h1><p>用 Google 試算表收取作答紀錄，再到 Classroom 派發本課連結。</p></div>
+    <nav aria-label="設定步驟"><button onclick="setupStep(0)"><b>1</b>試算表</button><button onclick="setupStep(1)"><b>2</b>程式碼</button><button onclick="setupStep(2)"><b>3</b>部署</button><button onclick="setupStep(3)"><b>4</b>班級測試</button><button onclick="setupStep(4)"><b>5</b>派發</button></nav>
+    <section tabindex="-1">
+      <h2>建立一份 Google 試算表</h2>
+      <div class="pair"><div><ol>
+      <li>在電腦上登入老師自己的 Google 帳戶，按下方按鈕建立空白試算表。</li>
+      <li>點左上角的檔名，改成「來學華語－教師學習紀錄」。保留空白工作表即可，程式會建立欄位並依班級、課次分類。</li>
+      <li>從上方選單點「擴充功能」→「Apps Script」。保留兩個分頁，回到這裡按「下一步」。</li>
+      </ol><a class="action" href="https://sheets.new" target="_blank" rel="noopener noreferrer">建立空白試算表 ↗</a></div>
+      <figure><figcaption>操作示意圖 · Google 試算表</figcaption><div class="window"><div class="bar">▦　來學華語－教師學習紀錄</div><div class="mock">檔案　編輯　工具　<mark>擴充功能 ▾</mark>
+      <div class="menu">外掛程式　 ›<br><mark>↳ Apps Script</mark></div></div><div class="cells"></div></div></figure></div>
+      <div class="tip row"><span>已經有可用的 /exec 網址？所有班級和課次可共用同一份試算表。</span><button class="back" onclick="setupStep(3)">直接設定班級 →</button></div>
+      <details class="tip"><summary>我有舊版試算表，要怎麼升級？</summary>先建立備份，確認「全體作答紀錄」和班級工作表的 W 欄空白或已是「首次答對題數」。從原試算表開啟 Apps Script，依步驟 2 更新收件程式並重新初始化。步驟 3 請更新既有部署，保留原網址。</details>
+    </section>
+    <section hidden tabindex="-1">
+      <h2>貼上程式碼，初始化試算表</h2>
+      <div class="pair"><div><ol>
+      <li>按「複製完整程式碼」，切到剛才的 Apps Script 分頁。在「程式碼.gs」或「Code.gs」中全選預設範例，貼上取代。保留其他用途的程式碼，請勿重複加入兩份收件程式。</li>
+      <li>按儲存，再回到 Google 試算表重新整理。等候「來學華語」選單出現，點「首次設定／升級 V3」。</li>
+      <li>首次執行時選擇老師帳戶，核對專案與要求的權限後再授權。若學校限制使用，請洽管理員。</li>
+      <li>看到「V3 初始化完成」後，確認下方有「全體作答紀錄」和「教學統計總覽」。</li>
+      </ol></div>
+      <figure><figcaption>操作示意圖 · 先儲存，再切回試算表</figcaption><div class="window"><div class="bar">Apps Script　 <mark>儲存專案</mark></div><div class="mock">程式碼.gs　 │　貼上完整內容</div></div><div style="text-align:center;padding:10px">↓　重新整理試算表</div><div class="window"><div class="bar">擴充功能　說明　<mark>來學華語 ▾</mark></div><div class="mock"><mark>首次設定／升級 V3</mark><br>重建分類與統計</div></div></figure></div>
+      <button class="action" onclick="copyReceiver()">複製完整程式碼</button>
+      <span id="receiverStatus" role="status"></span>
+      <details class="tip" id="receiverPreview"><summary>查看完整 Apps Script ／ 手動複製</summary><textarea id="receiverText" readonly spellcheck="false" aria-label="完整收件程式碼"></textarea></details>
+      <p class="tip">選單沒出現？確認已儲存，在 Apps Script 上方的函式清單選擇 <b>initializeTeacherSheet</b>，按「執行」，再切回試算表查看訊息。</p>
+    </section>
+    <section hidden tabindex="-1">
+      <h2>部署為網頁應用程式</h2>
+      <div class="pair"><div><ol>
+      <li>切回 Apps Script，按右上角「部署」→「新增部署」。點「選取類型」旁的齒輪，選「網頁應用程式」。</li>
+      <li>說明填「華語作業收件」，執行身分選「我」。要讓未登入的學生交作業，存取權選「任何人」。</li>
+      <li>按「部署」，依提示完成授權。複製「網頁應用程式」下方以 <b>/exec</b> 結尾的網址，留待下一步貼上。部署 ID 和 /dev 測試網址無法收正式作業。</li>
+      </ol></div><figure><figcaption>操作示意圖 · Apps Script 部署視窗</figcaption><div class="window"><div class="bar">新增部署　 ›　網頁應用程式</div><div class="mock">執行身分　 <mark>我 ▾</mark><br>存取權限　 <mark>任何人 ▾</mark><div style="text-align:right"><span class="blue">部署</span></div></div></div><div style="padding-top:12px">網頁應用程式網址<br>https://script.google.com/macros/s/…<mark>/exec</mark></div></figure></div>
+      <p class="tip">試算表請保持私人。持有收件網址的人可以提交資料，請只在班級內派發，建議使用座號。若找不到「任何人」，請向學校管理員確認。<a href="https://developers.google.com/apps-script/guides/web?hl=zh-tw" target="_blank" rel="noopener noreferrer"><u>Google 部署說明 ↗</u></a></p>
+      <details class="tip"><summary>更新原有部署，沿用舊網址</summary>點「部署」→「管理部署」→ 選原部署 → 點鉛筆「編輯」→ 版本選「新版本」→「部署」。確認網址與原本相同，再重新測試。</details>
+    </section>
+    <section hidden tabindex="-1" class="space-y-4">
+      <h2>設定班級並測試收件</h2>
+      <p>選取已儲存的班級，或填入教師名稱、班級和部署網址。按「儲存班級」會記在這台裝置的瀏覽器中。</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <label class="text-sm font-bold">教師名稱<input id="teacherNameInput" maxlength="60" oninput="updateGeneratedShareLink()" class="block w-full border rounded-xl p-2 mt-1" placeholder="王老師"></label>
           <label class="text-sm font-bold">班級名稱<input id="classNameInput" maxlength="60" oninput="updateGeneratedShareLink()" class="block w-full border rounded-xl p-2 mt-1" placeholder="華語初級 A 班"></label>
         </div>
         <div class="flex gap-2 items-end"><label class="flex-1 text-sm font-bold">已儲存班級<select id="savedClassSelect" onchange="chooseSavedClass()" class="block w-full border rounded-xl p-2 mt-1"></select></label><button type="button" onclick="saveClassChoice()" class="border rounded-xl p-2 font-bold">儲存班級</button></div>
         <p id="classStorageStatus" class="text-xs text-slate-600"></p><p id="classDestination" class="text-sm text-emerald-800 font-bold"></p>
-        <label class="block text-sm font-bold">② 貼上 Apps Script 部署網址<input id="teacherScriptUrlInput" type="url" oninput="updateGeneratedShareLink()" placeholder="https://script.google.com/macros/s/…/exec" class="block w-full border rounded-xl p-2 mt-1 text-xs"></label>
+        <label class="block text-sm font-bold">貼上 Apps Script 部署網址<input id="teacherScriptUrlInput" type="url" oninput="updateGeneratedShareLink()" placeholder="https://script.google.com/macros/s/…/exec" class="block w-full border rounded-xl p-2 mt-1 text-xs"></label>
         <p id="teacherInputStatus" role="status" class="text-sm font-semibold text-slate-700" aria-live="polite"></p>
         <button id="teacherTestBtn" type="button" onclick="testTeacherConnection()" class="w-full bg-sky-700 text-white rounded-xl p-2 font-bold disabled:opacity-40" disabled>測試寫入試算表</button>
         <button type="button" onclick="openReceiverCheck()" class="w-full border border-sky-700 text-sky-800 rounded-xl p-2 font-bold">開啟接收網址（檢查部署）</button>
         <p id="teacherTestStatus" role="status" class="text-sm text-slate-700"></p>
-        <label class="block text-sm font-bold">③ 學生專屬連結<input id="generatedStudentLink" type="text" readonly class="block w-full border rounded-xl p-2 mt-1 text-xs bg-emerald-50"></label>
+      <figure><figcaption>試算表示意圖 · 請在「全體作答紀錄」確認新增的測試列</figcaption>
+      <div class="window"><div class="bar row"><span>學生姓名</span><span>紀錄類型</span><span>首次答對題數</span></div><div class="mock row"><span>【連線測試】</span><mark>測試</mark><span id="sampleTotal"></span></div></div></figure>
+      <details class="tip"><summary>看到 error 或找不到測試紀錄？</summary>按「開啟接收網址」。看到 ready 代表可連線，仍需確認測試列。看到 error，請在原試算表重新執行「首次設定／升級 V3」，確認 W1 為「首次答對題數」，再更新原部署。若跳出登入畫面，請檢查部署存取權。未確認收件時先查試算表，再決定是否重試。</details>
+    </section>
+    <section hidden tabindex="-1" class="space-y-4">
+      <h2>派發<span data-course="label"></span>「<span data-course="title"></span>」作業</h2>
+      <p id="dispatchStatus" class="tip"></p>
+              <label class="block text-sm font-bold">學生專屬連結<input id="generatedStudentLink" type="text" readonly class="block w-full border rounded-xl p-2 mt-1 text-xs bg-emerald-50"></label>
         <div class="flex flex-wrap gap-2">
           <button id="copyStudentBtn" type="button" onclick="copyGeneratedShareLink()" class="bg-emerald-700 text-white rounded-xl px-4 py-2 font-bold disabled:opacity-40" disabled>複製學生連結</button>
           <button id="openStudentBtn" type="button" onclick="openStudentLink()" class="border rounded-xl px-4 py-2 font-bold disabled:opacity-40" disabled>開啟學生頁面／本機預覽</button>
         </div>
         <p id="copyLinkToast" role="status" aria-live="polite" class="hidden text-xs text-emerald-700">已複製連結！</p>
         <p id="teacherLinkNotice" class="text-xs text-slate-600"></p>
-        <p class="text-xs text-slate-600">請先確認測試列確實出現在試算表，再把連結分享給學生。可用不同班級名稱重複產生連結，資料依班級、冊別及課程自動分類。統計總覽不計入測試資料。</p>
-      </div>
-
-      <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end">
-        <button type="button" onclick="closeShareLinkModal()" class="px-5 py-2 rounded-xl bg-slate-800 text-white text-sm font-semibold">
-          完成
-        </button>
-      </div>
-    </div>
+      <ol><li>確認測試列後按「複製學生連結」。每個班級和課次都有專屬連結。</li><li>到 <a href="https://classroom.google.com/" target="_blank" rel="noopener noreferrer"><u>Google Classroom ↗</u></a> 選擇班級，進入「課堂作業」→「建立」→「作業」，填寫標題，加入連結並貼上，核對班級後指派。</li><li>提醒學生從原連結進入，確認班級及教師名稱。完成後等到「教師試算表已確認收件」再關閉。從首頁自行選課只會自由練習。</li></ol>
+    </section>
+    <footer class="row"><button class="back" id="setupBack"></button><button class="action" id="setupNext"></button></footer>
   </div>
+</div>
+<script type="text/plain" id="receiverSource">// 來學華語 V3：唯一原始資料表 + 公式分類 + 統計總覽
+const MASTER='全體作答紀錄', OLD='第一課作答紀錄', DASH='教學統計總覽', INDEX='班級課程索引';
+const ID_KEY='MANDARIN_SPREADSHEET_ID';
+const HEADERS=['伺服器收件時間','學生遊玩時間','學生姓名','舊版總分（停用）','聽音選生詞','句子挖空','拼音選字','句子重組','首次作答總正確率','弱點分析','班級名稱','教師名稱','紀錄類型','收件編號','冊別','課次','班級識別','分類識別','聽音正確率','挖空正確率','拼音正確率','重組正確率','首次答對題數'];
+// 與網頁教材同步的開放課次和各關題數
+const OPEN_LESSONS = [1,2];
+const STAGE_COUNTS = [5,5,4,4];
+function onOpen(){SpreadsheetApp.getUi().createMenu('來學華語').addItem('首次設定／升級 V3','initializeTeacherSheet').addItem('重建分類與統計','rebuildViews').addToUi();}
+function lockRun_(fn){const l=LockService.getScriptLock();l.waitLock(25000);try{return fn();}finally{l.releaseLock();}}
+function initializeTeacherSheet(){const ss=SpreadsheetApp.getActiveSpreadsheet();if(!ss)throw Error('請由試算表選單執行');lockRun_(()=>{const sh=ensureMaster_(ss);migrate_(ss,sh);rebuild_(ss,sh);PropertiesService.getScriptProperties().setProperty(ID_KEY,ss.getId());SpreadsheetApp.flush();});SpreadsheetApp.getUi().alert('V3 初始化完成。舊工作表保留；請更新既有網頁應用程式部署版本，沿用原 /exec 網址。');}
+function ss_(){const id=PropertiesService.getScriptProperties().getProperty(ID_KEY);if(!id)throw Error('尚未初始化');return SpreadsheetApp.openById(id);}
+function countCorrect_(ratios) {
+  if (ratios.some(v => ratio_(v) === '')) return '';
+  return ratios.reduce((sum, v) => sum + Number(String(v).split('/')[0]), 0);
+}
+function ensureMaster_(ss){let sh=ss.getSheetByName(MASTER);if(!sh)sh=ss.insertSheet(MASTER);if(sh.getMaxColumns()<HEADERS.length)sh.insertColumnsAfter(sh.getMaxColumns(),HEADERS.length-sh.getMaxColumns());if(sh.getLastRow()&&sh.getRange(1,1,1,HEADERS.length).getValues()[0].some((v,i)=>v!==HEADERS[i] && !(i===3 && v==='總分') && !(i===22 && v==='')))throw Error('全體作答紀錄欄位不符，請備份後處理');sh.getRange(1,1,1,HEADERS.length).setValues([HEADERS]);format_(sh);
+  const n=sh.getLastRow()-1;
+  if(n>0){
+    const rows=sh.getRange(2,5,n,4).getDisplayValues();
+    sh.getRange(2,23,n,1).setValues(rows.map(r=>[countCorrect_(r)]));
+  }
+  return sh;}
+function ensureRows_(sh,n){if(sh.getMaxRows()<n)sh.insertRowsAfter(sh.getMaxRows(),Math.max(100,n-sh.getMaxRows()));}
+function format_(sh){sh.hideColumns(4);sh.setFrozenRows(1);sh.getRange(1,1,1,HEADERS.length).setBackground('#0f766e').setFontColor('#ffffff').setFontWeight('bold');sh.getRange('B:C').setNumberFormat('@');sh.getRange('E:H').setNumberFormat('@');sh.getRange('I:I').setNumberFormat('0.0%');sh.getRange('J:N').setNumberFormat('@');sh.getRange('Q:R').setNumberFormat('@');sh.getRange('S:V').setNumberFormat('0.0%');}
+function digest_(s){return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,s,Utilities.Charset.UTF_8).map(b=>('0'+(b&255).toString(16)).slice(-2)).join('');}
+function classId_(cls){return digest_(cls.normalize('NFC').trim()).slice(0,20);}
+function groupId_(cls,b,l){return classId_(cls)+'_'+b+'_'+l;}
+function safe_(v){return typeof v==='string'&&/^\s*[=+\-@]/.test(v)?"'"+v:v;}
+function validId_(id){return typeof id==='string'&&/^[a-f0-9]{32}$/.test(id);}
+function findReceipt_(sh,id){return sh.getLastRow()>1&&!!sh.getRange(2,14,sh.getLastRow()-1,1).createTextFinder(id).matchEntireCell(true).findNext();}
+function ratio_(v){const m=/^(\d+)\/(\d+)$/.exec(String(v));return m&&+m[2]>0&&+m[1]<=+m[2]?+m[1]/+m[2]:'';}
+function migrate_(ss,sh){const old=ss.getSheetByName(OLD);if(!old||old.getLastRow()<2)return;const n=old.getLastRow()-1, raw=old.getRange(2,1,n,14).getValues(), disp=old.getRange(2,1,n,14).getDisplayValues();const existing=new Set(sh.getLastRow()>1?sh.getRange(2,14,sh.getLastRow()-1,1).getValues().flat():[]);const rows=[];raw.forEach((r,i)=>{if(!r[2])return;const id=validId_(r[13])?r[13]:digest_(ss.getId()+':legacy:'+old.getSheetId()+':'+(i+2)).slice(0,32);if(existing.has(id))return;existing.add(id);const cls=String(r[10]||'未分類班級').trim()||'未分類班級';const ratios=disp[i].slice(4,8);const acc=typeof r[8]==='number'?r[8]:'';rows.push([r[0],safe_(disp[i][1]),safe_(String(r[2])),r[3],...ratios.map(safe_),acc,safe_(String(r[9]||'')),safe_(cls),safe_(String(r[11]||'')),r[12]==='測試'?'測試':'正式',id,1,1,classId_(cls),groupId_(cls,1,1),...ratios.map(ratio_),countCorrect_(ratios)]);});if(rows.length){ensureRows_(sh,sh.getLastRow()+rows.length);sh.getRange(sh.getLastRow()+1,1,rows.length,HEADERS.length).setValues(rows);}}
+function viewName_(cls,b,l,id){return cls.replace(/[\[\]*\/\\?:]/g,'_').slice(0,55)+'_冊'+b+'_第'+String(l).padStart(2,'0')+'課_'+id.slice(0,8);}
+function ensureView_(ss,cls,b,l,id){let ix=ss.getSheetByName(INDEX);if(!ix){ix=ss.insertSheet(INDEX);ix.appendRow(['分類識別','班級','冊別','課次','工作表名稱']);ix.setFrozenRows(1);}let hit=ix.getLastRow()>1?ix.getRange(2,1,ix.getLastRow()-1,1).createTextFinder(id).matchEntireCell(true).findNext():null;let name=hit?ix.getRange(hit.getRow(),5).getValue():viewName_(cls,b,l,id);let v=ss.getSheetByName(name);if(!hit&&v)throw Error('分類工作表名稱衝突');if(!v)v=ss.insertSheet(name);if(!hit)ix.appendRow([id,safe_(cls),b,l,name]);if(v.getMaxColumns()<HEADERS.length)v.insertColumnsAfter(v.getMaxColumns(),HEADERS.length-v.getMaxColumns());const master=ss.getSheetByName(MASTER);const groupCount=master.getLastRow()>1?master.getRange(2,18,master.getLastRow()-1,1).createTextFinder(id).matchEntireCell(true).findAll().length:0;ensureRows_(v,groupCount+2);if(v.getRange('A1').getValue()==='' || v.getRange('W1').getValue()!==HEADERS[22]){v.getRange(1,1,1,HEADERS.length).setValues([HEADERS]);format_(v);}const formula='=IFNA(FILTER(\''+MASTER+'\'!A2:W,\''+MASTER+'\'!R2:R="'+id+'"),"")';if(v.getRange('A2').getFormula()!==formula)v.getRange('A2').setFormula(formula);}
+function ensureDashboard_(ss){let d=ss.getSheetByName(DASH);if(!d)d=ss.insertSheet(DASH);d.getRange('A1').setValue('正式作答統計（依作答筆數，不含測試）').setFontWeight('bold');d.getRange('A2').setValue('同一學生多次作答皆計入；分類工作表為自動檢視，請勿在公式展開區輸入。');d.getRange('A4').setFormula('=IFERROR(QUERY(\''+MASTER+'\'!A1:W,"select K,O,P,count(N),avg(W),avg(I),avg(S),avg(T),avg(U),avg(V) where M = \'正式\' group by K,O,P label K \'班級\',O \'冊別\',P \'課次\',count(N) \'作答筆數\',avg(W) \'平均答對題數\',avg(I) \'平均正確率\',avg(S) \'聽音\',avg(T) \'挖空\',avg(U) \'拼音\',avg(V) \'重組\'",1),"尚無正式作答")');d.getRange('A4:J4').setBackground('#0f766e').setFontColor('white').setFontWeight('bold');d.getRange('E5:E').setNumberFormat('0.0');d.getRange('F5:J').setNumberFormat('0.0%');d.setFrozenRows(4);}
+function rebuild_(ss,sh){ensureDashboard_(ss);if(sh.getLastRow()>1){const seen=new Set();sh.getRange(2,1,sh.getLastRow()-1,18).getValues().forEach(r=>{if(r[17]&&!seen.has(r[17])){seen.add(r[17]);ensureView_(ss,r[10],r[14],r[15],r[17]);}});}}
+function rebuildViews(){lockRun_(()=>{const ss=ss_(),sh=ensureMaster_(ss);rebuild_(ss,sh);SpreadsheetApp.flush();});SpreadsheetApp.getUi().alert('分類與統計已更新。');}
+function output_(o){return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);}
+function text_(v,max,required){if(typeof v!=='string'||v.length>max||(required&&!v.trim()))throw Error('文字欄位不符');return v.trim();}
+function doGet(e){const p=e&&e.parameter||{}, version=p.v==='3'||!p.receipt?'V3':'B1';try{const sh=ss_().getSheetByName(MASTER);if(!sh || sh.getRange('W1').getValue()!==HEADERS[22])throw Error('請先升級試算表');return output_({version,status:p.receipt?(validId_(p.receipt)&&findReceipt_(sh,p.receipt)?'received':'not_found'):'ready'});}catch(e){console.error(String(e));return output_({version,status:'error'});}}
+function doPost(e){let version='V3';try{const raw=e&&e.postData&&e.postData.contents;if(!raw||raw.length>24000)throw Error('資料長度不符');const r=JSON.parse(raw);version=r.book===undefined&&r.lesson===undefined?'B1':'V3';const b=r.book===undefined?1:r.book,l=r.lesson===undefined?1:r.lesson;if(!Number.isInteger(b)||!Number.isInteger(l)||b!==1||!OPEN_LESSONS.includes(l))throw Error('課程尚未開放');if(!validId_(r.id))throw Error('收件編號不符');const totals=STAGE_COUNTS, total=totals.reduce((a,b)=>a+b,0);const name=text_(r.studentName,30,true),time=text_(r.timestamp,60,true),teacher=text_(r.teacherName,60,true),cls=text_(r.className,60,true).normalize('NFC');const counts=totals.map((n,i)=>{const m=typeof r['s'+(i+1)]==='string'&&/^(\d+)\/(\d+)$/.exec(r['s'+(i+1)]);if(!m||+m[2]!==n||+m[1]>n)throw Error('題數不符');return +m[1];});const correct=counts.reduce((a,b)=>a+b,0);if(!Array.isArray(r.mistakes)||r.mistakes.length>total)throw Error('弱點格式不符');const mistakes=r.mistakes.map(v=>text_(v,500,false)).join('；');if(!['test','student'].includes(r.type))throw Error('紀錄類型不符');return lockRun_(()=>{const ss=ss_(),sh=ss.getSheetByName(MASTER);if(!sh || sh.getRange('W1').getValue()!==HEADERS[22])throw Error('請先升級試算表');if(findReceipt_(sh,r.id))return output_({status:'ok',version,duplicate:true});const id=groupId_(cls,b,l);ensureView_(ss,cls,b,l,id);ensureDashboard_(ss);const row=[new Date(),safe_(time),safe_(name),'',...counts.map((c,i)=>c+'/'+totals[i]),correct/total,safe_(mistakes),safe_(cls),safe_(teacher),r.type==='test'?'測試':'正式',r.id,b,l,classId_(cls),id,...counts.map((c,i)=>c/totals[i]),correct];ensureRows_(sh,sh.getLastRow()+1);sh.getRange(sh.getLastRow()+1,1,1,row.length).setValues([row]);SpreadsheetApp.flush();return output_({status:'ok',version});});}catch(e){console.error(String(e));return output_({status:'error',version});}}
+</script>
 
   <script>
 
@@ -1199,7 +1314,7 @@ html[data-role=student] #teacherAreaBtn,html[data-role=student] #shareLinkModal{
      * =========================================================================
      */
     // 教材提供者可選填一次：公開可檢視的空白 Google 試算表範本 /copy 網址。老師不須改此處。
-    const TEMPLATE_COPY_URL = '';
+
 
     const CLASS_LIST_KEY='mandarin_v3_classes';
     const TEACHER_SETTINGS_KEY = 'mandarin_l1_teacher_B_settings';
@@ -1230,16 +1345,56 @@ html[data-role=student] #teacherAreaBtn,html[data-role=student] #shareLinkModal{
     function teacherFields() {
       return {api:normalizeScriptUrl(document.getElementById('teacherScriptUrlInput').value),teacherName:document.getElementById('teacherNameInput').value.trim(),className:document.getElementById('classNameInput').value.trim()};
     }
-    function openShareLinkModal() {
+    const byId = id => document.getElementById(id);
+    function setupStep(index,initial=false){
+      const setup=byId('teacherSetup');
+      const panels=setup.querySelectorAll('section');
+      const tabs=setup.querySelectorAll('nav button');
+      if(index<0 || index>=panels.length){
+        location.href='?page=courses&mode=teacher';
+        return;
+      }
+      panels.forEach((panel,i)=>{
+        panel.hidden=i!==index;
+        if(i===index)tabs[i].setAttribute('aria-current','step');
+        else tabs[i].removeAttribute('aria-current');
+      });
+      const back=byId('setupBack'),next=byId('setupNext');
+      back.textContent=index?'← 上一步':'← 返回選課';
+      next.textContent=['下一步 · 複製程式碼 →','下一步 · 部署 →','下一步 · 班級測試 →','下一步 · 派發 →','完成並返回選課'][index];
+      back.onclick=()=>setupStep(index-1);
+      next.onclick=()=>setupStep(index+1);
+      if(index===4){
+        const f=teacherFields();
+        byId('dispatchStatus').textContent=byId('generatedStudentLink').value?
+          f.teacherName+' ｜ '+f.className+' ｜ '+(byId('teacherTestStatus').textContent||'尚未確認收件，請先回到班級測試。'):
+          '請先回到「班級測試」填妥教師、班級和部署網址。';
+      }
+      if(!initial){panels[index].focus({preventScroll:true});window.scrollTo(0,0);}
+    }
+    async function copyReceiver(){
+      const box=byId('receiverText'), status=byId('receiverStatus');
+      try{
+        await navigator.clipboard.writeText(box.value);
+        status.textContent='已複製，請貼到 Apps Script 編輯器。';
+      }catch{
+        byId('receiverPreview').open=true;
+        box.focus();box.select();
+        status.textContent='已全選，請按 Ctrl+C、⌘C 或長按複製。';
+      }
+    }
+    function initTeacherSetup() {
       if (IS_STUDENT_VIEW) return;
       let saved={}; try { saved=JSON.parse(localStorage.getItem(TEACHER_SETTINGS_KEY)||'{}')||{}; } catch(e) {}
       const f=ACTIVE_CLASS||saved; refreshClassChoices();
       document.getElementById('teacherScriptUrlInput').value=f.api||'';
       document.getElementById('teacherNameInput').value=f.teacherName||'';
       document.getElementById('classNameInput').value=f.className||'';
-      document.getElementById('shareLinkModal').classList.remove('hidden'); updateGeneratedShareLink();
+      byId('receiverText').value=byId('receiverSource').textContent;
+      byId('sampleTotal').textContent=STAGE_COUNTS.reduce((a,b)=>a+b,0);
+      updateGeneratedShareLink();
+      setupStep(validScriptUrl(f.api)?3:0,true);
     }
-    function closeShareLinkModal() { document.getElementById('shareLinkModal').classList.add('hidden'); }
     function updateGeneratedShareLink() {
       if (IS_STUDENT_VIEW) return;
       const f=teacherFields(), valid=validScriptUrl(f.api)&&f.teacherName&&f.className;
@@ -1250,7 +1405,7 @@ html[data-role=student] #teacherAreaBtn,html[data-role=student] #shareLinkModal{
       document.getElementById('classDestination').textContent=f.className?'紀錄分類：'+f.className+'｜第 1 冊・第 '+String(LESSON_ID).padStart(2,'0')+' 課（工作表自動建立）':'';
       document.getElementById('copyStudentBtn').disabled=!valid;
       document.getElementById('openStudentBtn').disabled=!valid;
-      document.getElementById('teacherTestBtn').disabled=false;
+      document.getElementById('teacherTestBtn').disabled=!valid;
       const raw=document.getElementById('teacherScriptUrlInput').value.trim();
       const hint=!raw?'請貼上部署網址（不是試算表網址）。':!f.api?(raw.includes('/dev')?'目前是 /dev 測試網址，請改用正式部署的 /exec 網址。':'網址格式不符：請從管理部署複製完整的 https://script.google.com/macros/s/…/exec 網址。'):!f.teacherName||!f.className?'網址格式正確，請填寫教師與班級名稱。':'網址格式正確，可以測試寫入；尚未確認伺服器收件。';
       const status=document.getElementById('teacherInputStatus');status.textContent=hint;status.className='text-sm font-semibold '+(valid?'text-emerald-800':'text-red-700');
@@ -1305,8 +1460,9 @@ html[data-role=student] #teacherAreaBtn,html[data-role=student] #shareLinkModal{
       const key=JSON.stringify(f);
       testRecord={key,record:{id:newReceipt(),timestamp:new Date().toISOString(),studentName:'【連線測試】',...Object.fromEntries(STAGE_COUNTS.map((n,i)=>['s'+(i+1),n+'/'+n])),mistakes:[],teacherName:f.teacherName,className:f.className,type:'test',book:BOOK_ID,lesson:LESSON_ID}};
       try {const result=await submitRecord(f.api,testRecord.record); if(JSON.stringify(teacherFields())!==key)return;
+        if(result==='confirmed')byId('teacherInputStatus').textContent='已確認收件，請核對測試列。';
         msg.textContent=result==='confirmed'?'測試成功：伺服器已確認寫入。請查看班級課程工作表的測試列及「教學統計總覽」。':result==='rejected'?'伺服器拒絕寫入：請確認初始化、版本及部署權限。':'無法自動確認收件。請到試算表查找【連線測試】，收件編號 '+testRecord.record.id+'；若沒有該列，請檢查部署及 Apps Script 執行紀錄。';
-      } catch(e){msg.textContent='測試無法完成，請檢查網路與部署。';} finally {btn.disabled=false;}
+      } catch(e){msg.textContent='測試無法完成，請檢查網路與部署。';} finally {btn.disabled=!byId('generatedStudentLink').value;}
     }
 
     function toggleHints() {
@@ -2354,16 +2510,13 @@ function renderCurrentQuestion() {
       back.searchParams.set('mode', IS_STUDENT_VIEW ? 'student' : 'teacher');
       // Returning to course selection enters free practice; assignment is restricted to its original lesson.
       document.getElementById('courseBackLink').href = back.href;
-      const teacherButton = document.getElementById('teacherAreaBtn');
-      if (IS_STUDENT_VIEW) {
-        teacherButton.remove();
-        document.getElementById('shareLinkModal').remove();
-      } else {
-        teacherButton.hidden = false;
-        teacherButton.style.removeProperty('display');
+      if (!IS_STUDENT_VIEW) {
+        document.title='教師設定 · '+lessonLabel(LESSON_ID)+' '+lesson.title;
+        initTeacherSetup();
+        return;
       }
-      const template=document.getElementById('templateCopyLink');
-      if(template && /^https:\/\/docs\.google\.com\/spreadsheets\/d\/[A-Za-z0-9_-]+\/copy$/.test(TEMPLATE_COPY_URL)){template.href=TEMPLATE_COPY_URL;template.classList.remove('hidden');document.getElementById('templateUnavailable').classList.add('hidden');}
+      byId('teacherSetup').remove();
+      byId('receiverSource').remove();
       const notice=document.getElementById('classConnectionStatus');
       notice.textContent=ACTIVE_CLASS?'班級：'+ACTIVE_CLASS.className+'｜教師：'+ACTIVE_CLASS.teacherName+'（完成後嘗試自動收件）':IS_STUDENT_VIEW&&['api','teacher','class'].some(k=>roleParams.has(k))?'班級連結不完整或格式錯誤，請向老師索取新版連結；目前不會傳送成績。':'自由練習模式：未連接教師試算表。正式作業請使用老師提供的班級連結。';
       try {
